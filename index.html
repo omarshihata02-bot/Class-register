@@ -153,6 +153,75 @@ header {
   padding: 6px;
 }
 
+/* Subtle Cloud Sync Status Pill */
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sync-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mute);
+  flex-shrink: 0;
+}
+
+.sync-badge[data-state="synced"] {
+  background: var(--gr-bg);
+  border-color: var(--gr);
+  color: var(--gr);
+}
+
+.sync-badge[data-state="synced"] .sync-dot {
+  background: var(--gr);
+}
+
+.sync-badge[data-state="saving"] {
+  background: var(--ok-bg);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.sync-badge[data-state="saving"] .sync-dot {
+  background: var(--teal);
+  animation: syncPulse 1.1s ease-in-out infinite;
+}
+
+.sync-badge[data-state="offline"] {
+  background: var(--ex-bg);
+  border-color: var(--ex);
+  color: var(--ex);
+}
+
+.sync-badge[data-state="offline"] .sync-dot {
+  background: var(--ex);
+}
+
+.sync-badge[data-state="error"] {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.sync-badge[data-state="error"] .sync-dot {
+  background: var(--bad);
+}
+
+@keyframes syncPulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.65; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
 .brand-kicker {
   font: 700 12px/1.15 var(--bd);
   letter-spacing: 0.08em;
@@ -1090,7 +1159,13 @@ dialog input, dialog select, dialog textarea {
         <p class="sub" id="today"></p>
       </div>
     </div>
-    <button class="btn" id="add">Add students</button>
+    <div class="acts">
+      <span class="sync-badge" id="syncStatus" data-state="saving" role="status" aria-live="polite" title="Cloud sync status">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="syncText">Connecting…</span>
+      </span>
+      <button class="btn" id="add">Add students</button>
+    </div>
   </header>
 
   <div class="clocks">
@@ -1231,8 +1306,24 @@ dialog input, dialog select, dialog textarea {
   var collapsed = {};
   var noteId = "";
   var okFn = null;
+  var cloudHooks = null;
+  var suppressRemoteEcho = false;
 
   var $ = function(id){ return document.getElementById(id); };
+
+  function setSyncState(state, detailText){
+    var badge = $("syncStatus");
+    var labelEl = $("syncText");
+    if(!badge || !labelEl) return;
+    var defaults = {
+      synced: "Synced",
+      saving: "Saving…",
+      offline: "Offline",
+      error: "Sync error"
+    };
+    badge.setAttribute("data-state", state);
+    labelEl.textContent = detailText || defaults[state] || "Synced";
+  }
 
   function cloneData(obj){
     return JSON.parse(JSON.stringify(obj));
@@ -1547,12 +1638,18 @@ dialog input, dialog select, dialog textarea {
     else students[idx] = norm;
     lsSet();
     if(!skipRender) render();
+    if(cloudHooks && typeof cloudHooks.upsertStudent === "function"){
+      cloudHooks.upsertStudent(norm);
+    }
   }
 
   function removeStudent(id){
     students = students.filter(function(x){ return x.id !== id; });
     lsSet();
     render();
+    if(cloudHooks && typeof cloudHooks.deleteStudent === "function"){
+      cloudHooks.deleteStudent(id);
+    }
   }
 
   /* ==========================================================================
@@ -1695,7 +1792,9 @@ dialog input, dialog select, dialog textarea {
     renderStu();
     renderCal();
     renderArch();
-    $("mode").textContent = "Records are saved locally in your browser on this device.";
+    $("mode").textContent = cloudHooks
+      ? "Synced in real time with Cloud Firestore (tet-class-register) with local browser cache fallback."
+      : "Records are saved locally in your browser on this device.";
   }
 
   function renderReg(date){
@@ -2448,6 +2547,15 @@ dialog input, dialog select, dialog textarea {
     }
   }catch(e){}
 
+  function persistZoneSetting(){
+    try{
+      localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
+    }catch(e){}
+    if(cloudHooks && typeof cloudHooks.saveSettings === "function"){
+      cloudHooks.saveSettings({n: zName, tz: zTz});
+    }
+  }
+
   function zf(tz){
     var d = new Date();
     var off = "";
@@ -2490,7 +2598,7 @@ dialog input, dialog select, dialog textarea {
     if(found){
       zTz = found.tz;
       zName = found.label;
-      try{ localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz})); }catch(e){}
+      persistZoneSetting();
       tick();
     }
   });
@@ -2500,7 +2608,7 @@ dialog input, dialog select, dialog textarea {
       zTz = found.tz;
       zName = found.label;
       this.value = zName;
-      try{ localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz})); }catch(e){}
+      persistZoneSetting();
       tick();
     } else {
       this.value = zName;
@@ -2508,6 +2616,50 @@ dialog input, dialog select, dialog textarea {
   });
   $("zp").addEventListener("focus", function(){ this.select(); });
   $("zp").addEventListener("blur", function(){ this.value = zName; });
+
+  /* ==========================================================================
+     Cloud Firestore Real-Time Bridge (Modular ES SDK v13.5.1)
+     ========================================================================== */
+  window.__TET_REGISTER_BRIDGE__ = {
+    applyRemoteStudents: function(remoteList){
+      suppressRemoteEcho = true;
+      try{
+        students = Array.isArray(remoteList) ? remoteList.map(normalizeStudent) : [];
+        lsSet();
+        render();
+      }finally{
+        suppressRemoteEcho = false;
+      }
+    },
+    applyRemoteSettings: function(settings){
+      if(!settings || typeof settings !== "object") return;
+      if(settings.tz){
+        var resolved = resolveZone(settings.n || settings.tz) || {
+          label: formatZoneOption(settings.tz),
+          tz: settings.tz
+        };
+        zTz = resolved.tz;
+        zName = resolved.label;
+        $("zp").value = zName;
+        try{
+          localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
+        }catch(e){}
+        tick();
+      }
+    },
+    getLocalSnapshot: function(){
+      return {
+        students: students.map(normalizeStudent),
+        settings: {n: zName, tz: zTz}
+      };
+    },
+    setStatus: function(state, text){
+      setSyncState(state, text);
+    },
+    registerHooks: function(hooks){
+      cloudHooks = hooks;
+    }
+  };
 
   /* ==========================================================================
      Initialize Application
@@ -2530,6 +2682,196 @@ dialog input, dialog select, dialog textarea {
   tick();
   setInterval(tick, 1000);
 })();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    setDoc,
+    deleteDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyANZT2kuncc7y5pztg3qJa_94ahXJErPEU",
+    authDomain: "tet-class-register.firebaseapp.com",
+    projectId: "tet-class-register",
+    storageBucket: "tet-class-register.firebasestorage.app",
+    messagingSenderId: "802518030275",
+    appId: "1:802518030275:web:2785ee24ac3455b31fcf76",
+    measurementId: "G-R1TEC9DN0R"
+  };
+
+  const bridge = window.__TET_REGISTER_BRIDGE__;
+
+  // Optional Analytics guarded against unsupported/blocked environments (e.g., private windows or file://)
+  import("https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js")
+    .then(({ getAnalytics, isSupported }) => {
+      if (typeof isSupported === "function") {
+        isSupported().then((ok) => {
+          if (ok) {
+            const appForAnalytics = initializeApp(firebaseConfig, "tet-analytics");
+            getAnalytics(appForAnalytics);
+          }
+        }).catch(() => {});
+      }
+    })
+    .catch(() => {});
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Teacher workspace paths inside Firestore
+  const TEACHER_WORKSPACE = "trusted_english_trainers_teacher";
+  const studentsCol = collection(db, "registers", TEACHER_WORKSPACE, "students");
+  const settingsDoc = doc(db, "registers", TEACHER_WORKSPACE, "meta", "clock_settings");
+
+  let pendingWrites = 0;
+
+  function updateOnlineState() {
+    if (!bridge) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      bridge.setStatus("offline", "Offline");
+    } else if (pendingWrites > 0) {
+      bridge.setStatus("saving", "Saving…");
+    } else {
+      bridge.setStatus("synced", "Synced");
+    }
+  }
+
+  window.addEventListener("online", updateOnlineState);
+  window.addEventListener("offline", () => {
+    if (bridge) bridge.setStatus("offline", "Offline");
+  });
+
+  async function upsertStudentToCloud(studentObj) {
+    if (!studentObj || !studentObj.id) return;
+    pendingWrites += 1;
+    bridge?.setStatus("saving", "Saving…");
+    try {
+      const ref = doc(db, "registers", TEACHER_WORKSPACE, "students", String(studentObj.id));
+      await setDoc(ref, JSON.parse(JSON.stringify(studentObj)));
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      updateOnlineState();
+    } catch (err) {
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        bridge?.setStatus("offline", "Offline");
+      } else {
+        bridge?.setStatus("error", "Sync error");
+      }
+    }
+  }
+
+  async function deleteStudentFromCloud(studentId) {
+    if (!studentId) return;
+    pendingWrites += 1;
+    bridge?.setStatus("saving", "Saving…");
+    try {
+      const ref = doc(db, "registers", TEACHER_WORKSPACE, "students", String(studentId));
+      await deleteDoc(ref);
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      updateOnlineState();
+    } catch (err) {
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        bridge?.setStatus("offline", "Offline");
+      } else {
+        bridge?.setStatus("error", "Sync error");
+      }
+    }
+  }
+
+  async function saveSettingsToCloud(settingsObj) {
+    if (!settingsObj || !settingsObj.tz) return;
+    pendingWrites += 1;
+    bridge?.setStatus("saving", "Saving…");
+    try {
+      await setDoc(settingsDoc, {
+        n: String(settingsObj.n || ""),
+        tz: String(settingsObj.tz || ""),
+        updatedAt: Date.now()
+      }, { merge: true });
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      updateOnlineState();
+    } catch (err) {
+      pendingWrites = Math.max(0, pendingWrites - 1);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        bridge?.setStatus("offline", "Offline");
+      } else {
+        bridge?.setStatus("error", "Sync error");
+      }
+    }
+  }
+
+  bridge?.registerHooks({
+    upsertStudent: upsertStudentToCloud,
+    deleteStudent: deleteStudentFromCloud,
+    saveSettings: saveSettingsToCloud
+  });
+
+  // Seed initial local students/settings if Firestore is completely empty on first connection
+  let seededIfEmpty = false;
+
+  onSnapshot(
+    studentsCol,
+    (snapshot) => {
+      const remoteStudents = [];
+      snapshot.forEach((d) => {
+        const data = d.data() || {};
+        if (!data.id) data.id = d.id;
+        remoteStudents.push(data);
+      });
+
+      const snapLocal = bridge?.getLocalSnapshot();
+      if (!seededIfEmpty && snapshot.empty && snapLocal && snapLocal.students.length > 0) {
+        seededIfEmpty = true;
+        snapLocal.students.forEach((st) => {
+          upsertStudentToCloud(st);
+        });
+      } else {
+        seededIfEmpty = true;
+        bridge?.applyRemoteStudents(remoteStudents);
+      }
+
+      if (pendingWrites === 0) {
+        updateOnlineState();
+      }
+    },
+    () => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        bridge?.setStatus("offline", "Offline");
+      } else {
+        bridge?.setStatus("error", "Sync error");
+      }
+    }
+  );
+
+  onSnapshot(
+    settingsDoc,
+    (docSnap) => {
+      if (docSnap.exists()) {
+        bridge?.applyRemoteSettings(docSnap.data());
+      } else {
+        const snapLocal = bridge?.getLocalSnapshot();
+        if (snapLocal && snapLocal.settings && snapLocal.settings.tz) {
+          saveSettingsToCloud(snapLocal.settings);
+        }
+      }
+      if (pendingWrites === 0) {
+        updateOnlineState();
+      }
+    },
+    () => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        bridge?.setStatus("offline", "Offline");
+      } else {
+        bridge?.setStatus("error", "Sync error");
+      }
+    }
+  );
 </script>
 </body>
 </html>

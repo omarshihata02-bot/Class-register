@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRUSTED ENGLISH TRAINERS — Class register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* ==========================================================================
+   Color Palette & Theme Tokens
+   ========================================================================== */
+:root {
+  --bg: #EAF1FF;
+  --surface: #FFFFFF;
+  --ink: #0B1F4D;
+  --mute: #5B6577;
+  --line: #c9d8f5;
+  --teal: #0A57F2;
+  --teal-ink: #FFFFFF;
+  --gold: #F2BA1D;
+  --head: #0A57F2;
+  --focus: #0A57F2;
+  --warn: #0B1F4D;
+  --warn-bg: #F2BA1D;
+  --bad: #b3261e;
+  --bad-bg: #fbe3e0;
+  --ok-bg: #dce8ff;
+  --ex: #b45309;
+  --ex-bg: #fde5c8;
+  --gr: #1b7f4b;
+  --gr-bg: #d3efdf;
+  --hd: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --bd: "Public Sans", system-ui, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071433;
+    --surface: #0B1F4D;
+    --ink: #EAF1FF;
+    --mute: #a7b4d0;
+    --line: #243a6e;
+    --teal: #2F6FF5;
+    --teal-ink: #FFFFFF;
+    --gold: #F2BA1D;
+    --head: #EAF1FF;
+    --focus: #F2BA1D;
+    --warn: #0B1F4D;
+    --warn-bg: #F2BA1D;
+    --bad: #ff9d94;
+    --bad-bg: #4a2326;
+    --ok-bg: #16306b;
+    --ex: #ffb86b;
+    --ex-bg: #43300f;
+    --gr: #6fdc9d;
+    --gr-bg: #123a28;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #071433;
+  --surface: #0B1F4D;
+  --ink: #EAF1FF;
+  --mute: #a7b4d0;
+  --line: #243a6e;
+  --teal: #2F6FF5;
+  --teal-ink: #FFFFFF;
+  --gold: #F2BA1D;
+  --head: #EAF1FF;
+  --focus: #F2BA1D;
+  --warn: #0B1F4D;
+  --warn-bg: #F2BA1D;
+  --bad: #ff9d94;
+  --bad-bg: #4a2326;
+  --ok-bg: #16306b;
+  --ex: #ffb86b;
+  --ex-bg: #43300f;
+  --gr: #6fdc9d;
+  --gr-bg: #123a28;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--bd);
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+h1 {
+  font: 700 28px/1.1 var(--hd);
+  margin: 0;
+  color: var(--head);
+}
+
+h2 {
+  font: 700 20px/1.2 var(--hd);
+  margin: 0;
+  color: var(--head);
+}
+
+/* ==========================================================================
+   Header & Dual Clocks
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  border-bottom: 5px solid var(--gold);
+  padding: 16px 20px;
+  box-shadow: 0 4px 16px rgba(10, 87, 242, 0.08);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-emblem {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.brand-kicker {
+  font: 700 12px/1.15 var(--bd);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+
+header h1 {
+  color: var(--head);
+  font-size: 26px;
+}
+
+header .sub {
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+header .btn {
+  background: var(--gold);
+  color: #0B1F4D;
+  border: 1.5px solid #d4a111;
+}
+
+.sub {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.clocks {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.clk {
+  flex: 1 1 260px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clk b {
+  font: 700 26px/1.15 var(--hd);
+  font-variant-numeric: tabular-nums;
+  color: var(--head);
+}
+
+.clk .cl {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.clk .sub {
+  margin: 0;
+}
+
+.clk input {
+  min-height: 38px;
+  width: 100%;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Stats Bar & Celebratory Full-Width Hero Banner
+   ========================================================================== */
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.stat {
+  flex: 1 1 140px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 125px;
+}
+
+.stat b {
+  display: block;
+  font: 700 26px/1.1 var(--hd);
+}
+
+.stat span {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+/* Celebratory Full-Width Total Students Banner */
+@keyframes heroSheen {
+  0%, 100% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  50% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) rotate(12deg) scale(1.18);
+  }
+}
+
+@keyframes badgeCelebrationBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-6deg) scale(1.07);
+  }
+  50% {
+    transform: translateY(-1px) rotate(5deg) scale(1.04);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-3deg) scale(1.06);
+  }
+}
+
+@keyframes trophyIconPulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-8deg) scale(1.12);
+  }
+  65% {
+    transform: rotate(8deg) scale(1.12);
+  }
+}
+
+@keyframes confettiDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-4px) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+.hero-total {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 100%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(125deg, #0A57F2 0%, #093CA8 52%, #0B1F4D 100%);
+  color: #FFFFFF;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 24px rgba(10, 87, 242, 0.22), 0 0 0 3px rgba(242, 186, 29, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-total::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(242, 186, 29, 0.18), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-total:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 87, 242, 0.28), 0 0 0 4px rgba(242, 186, 29, 0.34);
+}
+
+.hero-total:hover::before {
+  animation: heroSheen 1.25s ease forwards;
+}
+
+.hero-confetti-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-sparkle {
+  transform-origin: center;
+  animation: sparkleFloat 2.4s ease-in-out infinite;
+}
+
+.hero-sparkle:nth-child(even) {
+  animation-delay: 0.8s;
+}
+
+.hero-confetti-piece {
+  transform-origin: center;
+  animation: confettiDrift 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-total,
+  .hero-total::before,
+  .hero-sparkle,
+  .hero-badge,
+  .hero-badge-svg,
+  .hero-confetti-piece {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-total:hover {
+    transform: none;
+  }
+}
+
+.hero-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #F2BA1D 0%, #FFD447 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(11, 31, 77, 0.35), 0 0 0 3px rgba(242, 186, 29, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: badgeCelebrationBounce 2.6s ease-in-out infinite;
+}
+
+.hero-total:hover .hero-badge {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.hero-badge-svg {
+  transform-origin: center;
+  animation: trophyIconPulse 2.6s ease-in-out infinite;
+}
+
+.hero-title {
+  font: 700 20px/1.15 var(--hd);
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(7, 20, 51, 0.45);
+}
+
+.hero-sub {
+  font-size: 13.5px;
+  color: #EAF1FF;
+  margin-top: 3px;
+}
+
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(11, 31, 77, 0.55);
+  border: 2px solid var(--gold);
+  font: 700 34px/1 var(--hd);
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  text-shadow: 0 2px 6px rgba(7, 20, 51, 0.5);
+}
+
+/* ==========================================================================
+   Navigation Tabs, Controls & Buttons
+   ========================================================================== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.tab {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 14px;
+  font: 600 15px var(--bd);
+  color: var(--mute);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--teal);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+input, select, textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  min-height: 42px;
+}
+
+.btn {
+  background: var(--teal);
+  color: var(--teal-ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+.btn.ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn.sm {
+  padding: 5px 11px;
+  min-height: 34px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Student Rows, Pills, Status Buttons & Session Strip (S1-S8)
+   ========================================================================== */
+.row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.row.done {
+  border-left: 5px solid var(--gr);
+}
+
+.row.left {
+  border-left: 5px solid var(--bad);
+}
+
+.row.repeat {
+  border-left: 5px solid var(--ex);
+}
+
+.nm {
+  font-weight: 600;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta {
+  color: var(--mute);
+  font-size: 14px;
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--ok-bg);
+  color: var(--ink);
+}
+
+.pill.low {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.pill.zero {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 1px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.acts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mk {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.mk.p[aria-pressed="true"] {
+  background: var(--gr-bg);
+  color: var(--gr);
+  border-color: var(--gr);
+}
+
+.mk.a[aria-pressed="true"] {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.mk.e[aria-pressed="true"] {
+  background: var(--ex-bg);
+  color: var(--ex);
+  border-color: var(--ex);
+}
+
+.mk.sm {
+  padding: 4px 10px;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.mk.c {
+  color: var(--gr);
+}
+
+.mk.l {
+  color: var(--bad);
+}
+
+.mk.r {
+  color: var(--ex);
+}
+
+.mk.c[aria-pressed="true"] {
+  background: var(--gr-bg);
+  border-color: var(--gr);
+}
+
+.mk.l[aria-pressed="true"] {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+}
+
+.mk.r[aria-pressed="true"] {
+  background: var(--ex-bg);
+  border-color: var(--ex);
+}
+
+.sb {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.sess-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 7px;
+}
+
+.sess-btn {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 9px;
+  min-width: 38px;
+  min-height: 30px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sess-btn:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.sess-btn.att {
+  background: var(--gr-bg);
+  color: var(--gr);
+  border-color: var(--gr);
+}
+
+.sess-btn.abs {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+/* High-contrast Note Icon */
+.ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--teal);
+  background: var(--ok-bg);
+  color: var(--teal);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 8px;
+  line-height: 0;
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ic:hover {
+  background: var(--teal);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ic.has-notes {
+  background: var(--gold);
+  color: #0B1F4D;
+  border-color: #0B1F4D;
+  box-shadow: 0 0 0 2px rgba(242, 186, 29, 0.35);
+}
+
+.ic.has-notes:hover {
+  background: #e0aa10;
+  color: #0B1F4D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ic {
+    background: rgba(242, 186, 29, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  :root:not([data-theme="light"]) .ic:hover {
+    background: var(--gold);
+    color: #0B1F4D;
+  }
+  :root:not([data-theme="light"]) .ic.has-notes {
+    background: var(--gold);
+    color: #0B1F4D;
+    border-color: #FFFFFF;
+  }
+}
+
+/* ==========================================================================
+   Group & Day Headers, Calendar & Empty States
+   ========================================================================== */
+.gh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.gh h3 {
+  font: 700 17px var(--hd);
+  margin: 0;
+  color: var(--head);
+}
+
+.gh .sub {
+  font: 400 13px var(--bd);
+  color: var(--mute);
+  margin: 0 0 0 6px;
+}
+
+.gt {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  min-height: 36px;
+}
+
+.dh {
+  font: 700 20px var(--hd);
+  color: #fff;
+  background: var(--teal);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin: 28px 0 2px;
+}
+
+.dh .sub {
+  color: #dbe6ff;
+  font: 400 13px var(--bd);
+  margin-left: 8px;
+}
+
+.cal {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gd {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.wd {
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+  padding-bottom: 2px;
+}
+
+.dy {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 46px;
+  gap: 2px;
+}
+
+.dy.n {
+  border: 0;
+}
+
+.dy.s {
+  border-style: dashed;
+  color: var(--mute);
+}
+
+.dy.P {
+  background: var(--gr-bg);
+  color: var(--gr);
+  border-color: var(--gr);
+}
+
+.dy.A {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.dy.E {
+  background: var(--ex-bg);
+  color: var(--ex);
+  border-color: var(--ex);
+}
+
+.dy-tag {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(11, 31, 77, 0.12);
+  color: var(--ink);
+}
+
+button.dy {
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--surface);
+  color: inherit;
+}
+
+.cal2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .cal2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.sw {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid var(--line);
+}
+
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding: 36px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* ==========================================================================
+   Dialogs & Forms
+   ========================================================================== */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 20px;
+  width: min(480px, 94vw);
+}
+
+dialog::backdrop {
+  background: rgba(7, 20, 51, 0.55);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+dialog input, dialog select, dialog textarea {
+  width: 100%;
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .g2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.days {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.days label {
+  margin: 0;
+  font-weight: 500;
+}
+
+.days input {
+  display: none;
+}
+
+.days span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.days input:checked + span {
+  background: var(--teal);
+  color: var(--teal-ink);
+  border-color: var(--teal);
+}
+
+.days input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.nw {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .nw {
+    grid-template-columns: 1fr;
+  }
+}
+
+.np {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 0 10px 10px;
+}
+
+.np label {
+  margin-top: 8px;
+}
+
+.np textarea {
+  resize: vertical;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 18px;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .acts {
+    justify-content: flex-start;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand-lockup">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 6.5C5 4.84315 6.34315 3.5 8 3.5H33C34.6569 3.5 36 4.84315 36 6.5V12.5C36 14.1569 34.6569 15.5 33 15.5H15.5L11.2 19.3C10.2 20.18 8.6 19.47 8.6 18.14V15.5H8C6.34315 15.5 5 14.1569 5 12.5V6.5Z" fill="#F2BA1D"/>
+          <rect x="5" y="17.5" width="31" height="10.5" rx="3" fill="#0A57F2"/>
+          <path d="M5 30.5C5 29.1193 6.11929 28 7.5 28H14.2L18.4 24.1C19.4 23.18 21 23.89 21 25.25V28H33.5C34.8807 28 36 29.1193 36 30.5V34.5C36 35.8807 34.8807 37 33.5 37H7.5C6.11929 37 5 35.8807 5 34.5V30.5Z" fill="#0A57F2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-kicker">TRUSTED ENGLISH TRAINERS</div>
+        <h1>Class register</h1>
+        <p class="sub" id="today"></p>
+      </div>
+    </div>
+    <button class="btn" id="add">Add students</button>
+  </header>
+
+  <div class="clocks">
+    <div class="clk">
+      <span class="cl">Cairo (Egypt)</span>
+      <b id="ck1">--:--:--</b>
+      <span class="sub" id="cd1"></span>
+    </div>
+    <div class="clk">
+      <label class="cl" for="zp" style="margin:0">Second clock: type a country, city, or time zone</label>
+      <input id="zp" list="zl" autocomplete="off">
+      <b id="ck2">--:--:--</b>
+      <span class="sub" id="cd2"></span>
+    </div>
+  </div>
+  <datalist id="zl"></datalist>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-selected="true">Register</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false">All students</button>
+    <button class="tab" role="tab" id="t3" aria-selected="false">Calendar</button>
+    <button class="tab" role="tab" id="t4" aria-selected="false">Passed (0)</button>
+    <button class="tab" role="tab" id="t6" aria-selected="false">Repeated the level (0)</button>
+    <button class="tab" role="tab" id="t5" aria-selected="false">Left without completing (0)</button>
+  </div>
+
+  <section id="reg">
+    <div class="bar">
+      <input type="date" id="date" aria-label="Date">
+      <select id="rg" aria-label="Filter by group"></select>
+      <label style="margin:0;font-weight:500">
+        <input type="checkbox" id="all" style="min-height:0;width:auto"> Show students not scheduled this day
+      </label>
+    </div>
+    <div id="regList"></div>
+  </section>
+
+  <section id="stu" hidden>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search by name" aria-label="Search by name">
+      <select id="fl" aria-label="Filter by level"></select>
+      <select id="fg2" aria-label="Filter by group"></select>
+    </div>
+    <div id="stuList"></div>
+  </section>
+
+  <section id="cal" hidden>
+    <div class="bar">
+      <select id="cs" aria-label="Student"></select>
+    </div>
+    <div id="calBody"></div>
+  </section>
+
+  <section id="ar1" hidden><div id="doneList"></div></section>
+  <section id="ar2" hidden><div id="leftList"></div></section>
+  <section id="ar3" hidden><div id="repeatList"></div></section>
+
+  <p class="note" id="mode"></p>
+</main>
+
+<!-- Add / Edit Student Dialog -->
+<dialog id="dlg">
+  <h2 id="dt">Add students</h2>
+  <label for="fn" id="fnl">Student names</label>
+  <textarea id="fn" rows="3" placeholder="One name per line"></textarea>
+  <label for="fg">Group</label>
+  <input id="fg" list="gl" placeholder="For example: Evening A1.1 group">
+  <datalist id="gl"></datalist>
+  <div class="g2">
+    <div><label for="fl2">Level</label><select id="fl2"></select></div>
+    <div><label for="ft">Class time</label><input type="time" id="ft" value="17:00"></div>
+  </div>
+  <label>Class days</label>
+  <div class="days" id="fd"></div>
+  <div class="g2">
+    <div><label for="fs">Sessions paid for</label><input type="number" id="fs" min="0" value="12"></div>
+    <div><label for="fr">Registration date</label><input type="date" id="fr"></div>
+  </div>
+  <p id="err" style="color:var(--bad);margin:10px 0 0;min-height:1.2em"></p>
+  <div class="acts" style="margin-top:8px">
+    <button class="btn ghost" id="cx">Cancel</button>
+    <button class="btn" id="sv">Save student</button>
+  </div>
+</dialog>
+
+<!-- Three-Column Notes Dialog -->
+<dialog id="dlg3" style="width:min(780px,94vw)">
+  <h2 id="n3t">Notes</h2>
+  <div class="nw">
+    <div class="np">
+      <label for="n3i">Personal information</label>
+      <textarea id="n3i" rows="7"></textarea>
+    </div>
+    <div class="np" style="border-top-color:var(--gr)">
+      <label for="n3g">Good things</label>
+      <textarea id="n3g" rows="7"></textarea>
+    </div>
+    <div class="np" style="border-top-color:var(--bad)">
+      <label for="n3b">Bad things</label>
+      <textarea id="n3b" rows="7"></textarea>
+    </div>
+  </div>
+  <div class="acts" style="margin-top:12px">
+    <button class="btn ghost" id="n3c">Cancel</button>
+    <button class="btn" id="n3s">Save notes</button>
+  </div>
+</dialog>
+
+<!-- Action / Session / Calendar Day Modal -->
+<dialog id="dlg2">
+  <h2 id="d2t"></h2>
+  <p id="d2p" style="color:var(--mute)"></p>
+  <div id="d2in"></div>
+  <div class="acts" style="margin-top:14px">
+    <button class="btn ghost" id="d2c">Cancel</button>
+    <button class="btn" id="d2ok"></button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+
+  var LEVELS = ["A0"];
+  ["A1", "A2", "B1", "B2", "C1"].forEach(function(l){
+    for(var i = 1; i <= 3; i++) LEVELS.push(l + "." + i);
+  });
+
+  var DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+  var JS2D = {6: "Sat", 0: "Sun", 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri"};
+  var STORAGE_KEY = "acad_students";
+  var ZONE_STORAGE_KEY = "acad_zone";
+
+  var students = [];
+  var editing = null;
+  var collapsed = {};
+  var noteId = "";
+  var okFn = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function cloneData(obj){
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function esc(x){
+    return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+
+  function iso(d){
+    var m = d.getMonth() + 1, x = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (x < 10 ? "0" : "") + x;
+  }
+
+  function dayOf(s){
+    var dt = new Date((s || iso(new Date())) + "T12:00:00");
+    return JS2D[dt.getDay()];
+  }
+
+  function t12(t){
+    var p = (t || "00:00").split(":");
+    var h = parseInt(p[0], 10) || 0;
+    var min = p[1] || "00";
+    return (h % 12 || 12) + ":" + min + (h < 12 ? " AM" : " PM");
+  }
+
+  function fmtD(d){
+    return d
+      ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})
+      : "date not set";
+  }
+
+  function normalizeStudent(raw){
+    var s = cloneData(raw || {});
+    s.id = s.id || ("s" + Date.now().toString(36) + Math.floor(Math.random() * 1e4));
+    s.name = String(s.name || "").trim();
+    s.level = s.level || LEVELS[0];
+    s.time = s.time || "17:00";
+    s.days = Array.isArray(s.days) ? s.days.slice() : [];
+    s.total = Math.max(0, parseInt(s.total, 10) || 0);
+    s.reg = s.reg || iso(new Date());
+    s.group = String(s.group || "").trim();
+    s.status = s.status || "";
+    s.att = (s.att && typeof s.att === "object") ? s.att : {};
+    s.sessions = (s.sessions && typeof s.sessions === "object") ? s.sessions : {};
+    s.sessDates = (s.sessDates && typeof s.sessDates === "object") ? s.sessDates : {};
+    s.notes = (s.notes && typeof s.notes === "object")
+      ? {
+          info: String(s.notes.info || ""),
+          good: String(s.notes.good || ""),
+          bad: String(s.notes.bad || "")
+        }
+      : {info: "", good: "", bad: ""};
+    return s;
+  }
+
+  /* ==========================================================================
+     Session Counts & Two-Way S1..S8 <-> Calendar/Register Sync
+     ========================================================================== */
+  function getLinkedSessionDatesMap(s){
+    var map = {};
+    var sd = s.sessDates || {};
+    var ss = s.sessions || {};
+    for(var n = 1; n <= 8; n++){
+      var k = String(n);
+      if(sd[k] && (ss[k] === "P" || ss[k] === "A")){
+        map[sd[k]] = {slot: n, mark: ss[k]};
+      }
+    }
+    return map;
+  }
+
+  function cnt(s, mark){
+    var count = 0;
+    var att = s.att || {};
+    var linkedDates = getLinkedSessionDatesMap(s);
+    for(var d in att){
+      if(!Object.prototype.hasOwnProperty.call(att, d)) continue;
+      if(linkedDates[d]) continue;
+      if(att[d] === mark) count++;
+    }
+    var ss = s.sessions || {};
+    for(var n = 1; n <= 8; n++){
+      if(ss[String(n)] === mark) count++;
+    }
+    return count;
+  }
+
+  function used(s){
+    return cnt(s, "P") + cnt(s, "A");
+  }
+
+  function left(s){
+    return (s.total || 0) - used(s);
+  }
+
+  function exc(s){
+    var n = 0;
+    var att = s.att || {};
+    for(var k in att){
+      if(Object.prototype.hasOwnProperty.call(att, k) && att[k] === "E") n++;
+    }
+    return n;
+  }
+
+  function sessNo(s, d){
+    var n = 0;
+    var att = s.att || {};
+    for(var k in att){
+      if(Object.prototype.hasOwnProperty.call(att, k) && k < d && (att[k] === "P" || att[k] === "A")){
+        n++;
+      }
+    }
+    return n + 1;
+  }
+
+  function over(s, n){
+    return n > (s.total || 0) ? " (over paid sessions)" : "";
+  }
+
+  function tagDay(s, d){
+    var t = iso(new Date());
+    var v = (s.att || {})[d];
+    var n = sessNo(s, d);
+    var x;
+    if(v === "E") x = "Exception given, no session used";
+    else if(d === t) x = "Today is session " + n + over(s, n);
+    else if(d < t) x = "That day was session " + n + over(s, n);
+    else x = "That day will be session " + n + over(s, n);
+    return '<span class="tag">' + esc(x) + "</span>";
+  }
+
+  function tagWeek(s, dy){
+    var K = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var now = new Date();
+    var t = iso(now);
+    var k = K.indexOf(dy);
+    var d = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + k - now.getDay()));
+    var v = (s.att || {})[d];
+    var n = sessNo(s, d);
+    var x;
+    if(d < t) x = v === "E" ? "Exception given that day" : v ? ("The session was " + n + over(s, n)) : "Session not marked";
+    else if(d === t) x = v === "E" ? "Exception given today" : ("Today is session " + n + over(s, n));
+    else x = "Next session is " + n + over(s, n);
+    return '<span class="tag">' + esc(x) + "</span>";
+  }
+
+  function pill(s){
+    var l = left(s);
+    var cls = l <= 0 ? " zero" : l <= 2 ? " low" : "";
+    var txt = l <= 0 ? "No sessions left" : (l + (l === 1 ? " session left" : " sessions left"));
+    return '<span class="pill' + cls + '">' + txt + "</span>";
+  }
+
+  function defaultSessionDate(s, slotNum){
+    var sd = (s.sessDates || {})[String(slotNum)];
+    if(sd) return sd;
+    var regSec = $("reg");
+    var regDate = ($("date") && $("date").value) || iso(new Date());
+    if(regSec && !regSec.hidden){
+      var usedElsewhere = false;
+      for(var n = 1; n <= 8; n++){
+        if(n !== slotNum && (s.sessDates || {})[String(n)] === regDate){
+          usedElsewhere = true;
+          break;
+        }
+      }
+      if(!usedElsewhere) return regDate;
+    }
+    var base = new Date((s.reg || iso(new Date())) + "T12:00:00");
+    var schedDays = Array.isArray(s.days) && s.days.length ? s.days : DAYS;
+    var matches = 0;
+    for(var i = 0; i < 180; i++){
+      var cand = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      var dName = JS2D[cand.getDay()];
+      if(schedDays.indexOf(dName) > -1){
+        matches++;
+        if(matches === slotNum) return iso(cand);
+      }
+    }
+    return regDate;
+  }
+
+  function applyMarkToDateAndSync(copyStudent, dateStr, newMark){
+    copyStudent.att = copyStudent.att || {};
+    copyStudent.sessions = copyStudent.sessions || {};
+    copyStudent.sessDates = copyStudent.sessDates || {};
+
+    if(newMark){
+      copyStudent.att[dateStr] = newMark;
+    } else {
+      delete copyStudent.att[dateStr];
+    }
+
+    for(var n = 1; n <= 8; n++){
+      var k = String(n);
+      if(copyStudent.sessDates[k] === dateStr){
+        if(newMark === "P" || newMark === "A"){
+          copyStudent.sessions[k] = newMark;
+        } else {
+          delete copyStudent.sessions[k];
+          delete copyStudent.sessDates[k];
+        }
+      }
+    }
+  }
+
+  function sessionStrip(s){
+    var ss = s.sessions || {};
+    var sd = s.sessDates || {};
+    var html = '<div class="sess-row" role="group" aria-label="Sessions S1 to S8 for ' + esc(s.name) + '">';
+    for(var n = 1; n <= 8; n++){
+      var k = String(n);
+      var st = ss[k] || "";
+      var dt = sd[k] || "";
+      var cls = "sess-btn" + (st === "P" ? " att" : st === "A" ? " abs" : "");
+      var stateLabel = st === "P" ? "Attended" : st === "A" ? "Absent" : "Unmarked";
+      var title = "S" + n + " (" + stateLabel + (dt ? " · " + fmtD(dt) : "") + ") — Click to set";
+      html += '<button type="button" class="' + cls + '" data-sess="' + n + '" data-id="' + esc(s.id) + '" title="' + esc(title) + '" aria-label="Session ' + n + ' for ' + esc(s.name) + ': ' + stateLabel + '">S' + n + '</button>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function openSessionDialog(studentId, slotNum){
+    var s = students.find(function(x){ return x.id === studentId; });
+    if(!s) return;
+    var k = String(slotNum);
+    var curMark = (s.sessions || {})[k] || "";
+    var curDate = defaultSessionDate(s, slotNum);
+
+    ask(
+      s.name + " — Session S" + slotNum,
+      "Choose a date and mark session S" + slotNum + " as Attended, Absent, or Clear.",
+      '<label for="d2sessDate" style="margin-top:0">Session date</label>' +
+      '<input type="date" id="d2sessDate" value="' + esc(curDate) + '" style="margin-bottom:12px">' +
+      '<div class="acts" style="justify-content:flex-start">' +
+        '<button type="button" class="mk p" data-sess-set="P" aria-pressed="' + (curMark === "P") + '">Attended</button>' +
+        '<button type="button" class="mk a" data-sess-set="A" aria-pressed="' + (curMark === "A") + '">Absent</button>' +
+        '<button type="button" class="mk" data-sess-set="">Clear</button>' +
+      '</div>',
+      "Done",
+      function(){ return true; }
+    );
+
+    $("d2in").onclick = function(e){
+      var btn = e.target.closest("button[data-sess-set]");
+      if(!btn) return;
+      var chosenMark = btn.getAttribute("data-sess-set");
+      var chosenDate = ($("d2sessDate") && $("d2sessDate").value) || curDate || iso(new Date());
+      var latest = students.find(function(x){ return x.id === studentId; });
+      if(!latest) return;
+
+      var c = cloneData(latest);
+      c.sessions = c.sessions || {};
+      c.sessDates = c.sessDates || {};
+      c.att = c.att || {};
+
+      for(var other = 1; other <= 8; other++){
+        var ok = String(other);
+        if(other !== slotNum && c.sessDates[ok] === chosenDate){
+          delete c.sessDates[ok];
+          delete c.sessions[ok];
+        }
+      }
+
+      if(chosenMark === "P" || chosenMark === "A"){
+        c.sessions[k] = chosenMark;
+        c.sessDates[k] = chosenDate;
+        c.att[chosenDate] = chosenMark;
+      } else {
+        delete c.sessions[k];
+        if(c.sessDates[k]){
+          var prevDate = c.sessDates[k];
+          delete c.sessDates[k];
+          delete c.att[prevDate];
+        }
+        if(c.att[chosenDate]){
+          delete c.att[chosenDate];
+        }
+      }
+
+      save(c);
+      if($("dlg2").open) $("dlg2").close();
+    };
+  }
+
+  /* ==========================================================================
+     Storage (localStorage with safe try/catch)
+     ========================================================================== */
+  function lsGet(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(raw) ? raw.map(normalizeStudent) : [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function lsSet(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+    }catch(e){}
+  }
+
+  function save(s, skipRender){
+    var norm = normalizeStudent(s);
+    var idx = students.findIndex(function(x){ return x.id === norm.id; });
+    if(idx < 0) students.push(norm);
+    else students[idx] = norm;
+    lsSet();
+    if(!skipRender) render();
+  }
+
+  function removeStudent(id){
+    students = students.filter(function(x){ return x.id !== id; });
+    lsSet();
+    render();
+  }
+
+  /* ==========================================================================
+     Grouping, Notes & Status Controls
+     ========================================================================== */
+  function active(){
+    return students.filter(function(s){ return !s.status; });
+  }
+
+  function groups(list){
+    var m = {}, o = [];
+    list.forEach(function(s){
+      var g = s.group || "";
+      if(!m[g]){
+        m[g] = [];
+        o.push(g);
+      }
+      m[g].push(s);
+    });
+    o.sort(function(a, b){
+      return (a === "" ? 1 : 0) - (b === "" ? 1 : 0) || a.localeCompare(b);
+    });
+    return o.map(function(g){ return {name: g, list: m[g]}; });
+  }
+
+  function gHead(g, reg, key, col){
+    var n = g.list.length;
+    var titleHtml = key
+      ? '<button type="button" class="gt" data-gk="' + esc(key) + '" aria-expanded="' + (!col) + '"><span aria-hidden="true">' + (col ? "▸" : "▾") + "</span> " + esc(g.name || "No group") + "</button>"
+      : esc(g.name || "No group");
+    var bulkHtml = reg
+      ? '<div class="acts"><button type="button" class="btn sm ghost" data-gm="P" data-g="' + esc(g.name) + '">All present</button><button type="button" class="btn sm ghost" data-gm="A" data-g="' + esc(g.name) + '">All absent</button><button type="button" class="btn sm ghost" data-gm="E" data-g="' + esc(g.name) + '">All exception</button></div>'
+      : "";
+    return '<div class="gh"><h3>' + titleHtml + '<span class="sub">' + n + (n === 1 ? " student" : " students") + "</span></h3>" + bulkHtml + "</div>";
+  }
+
+  function hasNotes(s){
+    var n = s.notes || {};
+    return !!((n.info || "").trim() || (n.good || "").trim() || (n.bad || "").trim());
+  }
+
+  function noteBtn(s){
+    var h = hasNotes(s);
+    var fill = h ? "#0B1F4D" : "none";
+    return '<button type="button" class="ic' + (h ? " has-notes" : "") + '" data-n="' + esc(s.id) + '" title="Notes" aria-label="Notes for ' + esc(s.name) + (h ? " (has notes)" : "") + '">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + fill + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>' +
+      '<path d="M14 3v6h6"/>' +
+      '<line x1="8" y1="13" x2="16" y2="13"/>' +
+      '<line x1="8" y1="17" x2="13" y2="17"/>' +
+      "</svg></button>";
+  }
+
+  function statBtns(s){
+    return '<div class="sb">' +
+      '<button type="button" class="mk sm c" data-s="done" data-id="' + esc(s.id) + '" aria-pressed="' + (s.status === "done") + '">Passed</button>' +
+      '<button type="button" class="mk sm r" data-s="repeat" data-id="' + esc(s.id) + '" aria-pressed="' + (s.status === "repeat") + '">Repeated the level</button>' +
+      '<button type="button" class="mk sm l" data-s="left" data-id="' + esc(s.id) + '" aria-pressed="' + (s.status === "left") + '">Left without completing</button>' +
+      "</div>";
+  }
+
+  /* ==========================================================================
+     Rendering Views
+     ========================================================================== */
+  function fillLevels(sel, includeAll){
+    sel.innerHTML = (includeAll ? '<option value="">All levels</option>' : "") +
+      LEVELS.map(function(l){ return "<option>" + esc(l) + "</option>"; }).join("");
+  }
+
+  function fillGroups(){
+    var gs = [];
+    active().forEach(function(s){
+      if(s.group && gs.indexOf(s.group) < 0) gs.push(s.group);
+    });
+    gs.sort(function(a, b){ return a.localeCompare(b); });
+    ["rg", "fg2"].forEach(function(id){
+      var el = $(id);
+      var cur = el.value;
+      el.innerHTML = '<option value="">All groups</option>' +
+        gs.map(function(g){ return "<option>" + esc(g) + "</option>"; }).join("");
+      el.value = cur;
+      if(el.value !== cur) el.value = "";
+    });
+    $("gl").innerHTML = gs.map(function(g){ return '<option value="' + esc(g) + '">'; }).join("");
+  }
+
+  function render(){
+    var date = $("date").value || iso(new Date());
+    var actList = active();
+    var nr = students.filter(function(s){ return s.status === "repeat"; }).length;
+    var nd = students.filter(function(s){ return s.status === "done"; }).length;
+    var nl = students.filter(function(s){ return s.status === "left"; }).length;
+
+    var heroBanner =
+      '<div class="hero-total" role="status" aria-label="Total number of students: ' + students.length + '">' +
+        '<svg class="hero-confetti-bg" viewBox="0 0 960 110" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path class="hero-confetti-piece" d="M90 12 C115 26, 85 48, 110 66" stroke="#F2BA1D" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>' +
+          '<path class="hero-confetti-piece" d="M240 84 C270 68, 255 38, 285 22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>' +
+          '<path class="hero-confetti-piece" d="M510 18 C540 34, 515 62, 545 82" stroke="#F2BA1D" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>' +
+          '<path class="hero-confetti-piece" d="M720 82 C745 60, 725 32, 755 16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>' +
+          '<rect class="hero-confetti-piece" x="165" y="20" width="9" height="5" rx="1.5" transform="rotate(24 165 20)" fill="#F2BA1D" opacity="0.75"/>' +
+          '<rect class="hero-confetti-piece" x="360" y="74" width="9" height="5" rx="1.5" transform="rotate(-30 360 74)" fill="#FFFFFF" opacity="0.6"/>' +
+          '<rect class="hero-confetti-piece" x="625" y="26" width="9" height="5" rx="1.5" transform="rotate(35 625 26)" fill="#F2BA1D" opacity="0.7"/>' +
+          '<rect class="hero-confetti-piece" x="815" y="68" width="9" height="5" rx="1.5" transform="rotate(-22 815 68)" fill="#FFFFFF" opacity="0.6"/>' +
+          '<g class="hero-sparkle"><polygon points="195,68 197.5,73.5 203,76 197.5,78.5 195,84 192.5,78.5 187,76 192.5,73.5" fill="#F2BA1D" opacity="0.9"/></g>' +
+          '<g class="hero-sparkle"><polygon points="445,24 447,28.5 451.5,30.5 447,32.5 445,37 443,32.5 438.5,30.5 443,28.5" fill="#FFFFFF" opacity="0.85"/></g>' +
+          '<g class="hero-sparkle"><polygon points="675,72 677.5,77.5 683,80 677.5,82.5 675,88 672.5,82.5 667,80 672.5,77.5" fill="#F2BA1D" opacity="0.9"/></g>' +
+        "</svg>" +
+        '<div class="hero-left">' +
+          '<div class="hero-badge" aria-hidden="true">' +
+            '<svg class="hero-badge-svg" width="34" height="34" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<path d="M9 7H23V13.5C23 17.366 19.866 20.5 16 20.5C12.134 20.5 9 17.366 9 13.5V7Z" fill="#0B1F4D"/>' +
+              '<path d="M9 9.5H6C6 12.8 7.8 15 10.2 15.6" stroke="#0B1F4D" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<path d="M23 9.5H26C26 12.8 24.2 15 21.8 15.6" stroke="#0B1F4D" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<path d="M16 20.5V24.5M11.5 26.5H20.5" stroke="#0B1F4D" stroke-width="2.4" stroke-linecap="round"/>' +
+              '<polygon points="16,9.5 17.2,12 20,12.4 18,14.3 18.5,17 16,15.7 13.5,17 14,14.3 12,12.4 14.8,12" fill="#F2BA1D"/>' +
+              '<circle cx="26.5" cy="6.5" r="2.5" fill="#FFFFFF" stroke="#0B1F4D" stroke-width="1.4"/>' +
+              '<circle cx="5.5" cy="6.5" r="2" fill="#FFFFFF" stroke="#0B1F4D" stroke-width="1.4"/>' +
+            "</svg>" +
+          "</div>" +
+          "<div>" +
+            '<div class="hero-title">Total number of students</div>' +
+            '<div class="hero-sub">Celebrating every learner you teach in TRUSTED ENGLISH TRAINERS</div>' +
+          "</div>" +
+        "</div>" +
+        '<div class="hero-right">' +
+          '<span class="hero-count">' + students.length + "</span>" +
+        "</div>" +
+      "</div>";
+
+    $("stats").innerHTML =
+      heroBanner +
+      '<div class="stat" style="border-left-color:var(--teal)"><b>' + actList.length + "</b><span>Active students</span></div>" +
+      '<div class="stat" style="border-left-color:var(--gr)"><b>' + nd + "</b><span>Passed</span></div>" +
+      '<div class="stat" style="border-left-color:var(--ex)"><b>' + nr + "</b><span>Repeated the level</span></div>" +
+      '<div class="stat" style="border-left-color:var(--bad)"><b>' + nl + "</b><span>Left without completing</span></div>";
+
+    fillGroups();
+    renderReg(date);
+    renderStu();
+    renderCal();
+    renderArch();
+    $("mode").textContent = "Records are saved locally in your browser on this device.";
+  }
+
+  function renderReg(date){
+    var all = $("all").checked;
+    var rg = $("rg").value;
+    var dName = dayOf(date);
+    var list = active().filter(function(s){
+      return (all || (s.days || []).indexOf(dName) > -1) && (!rg || (s.group || "") === rg);
+    }).sort(function(a, b){
+      return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
+    });
+
+    if(!list.length){
+      $("regList").innerHTML = '<div class="empty">' +
+        (students.length
+          ? "No classes scheduled on " + esc(dName) + ". Pick another date or show all students."
+          : "No students yet. Select Add students to start your register.") +
+        "</div>";
+      return;
+    }
+
+    var rowf = function(s){
+      var v = (s.att || {})[date];
+      return '<div class="row ' + esc(s.status || "") + '">' +
+        "<div>" +
+          '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
+          '<div class="meta"><span>' + esc(s.level) + "</span><span>" + t12(s.time) + "</span>" + pill(s) + tagDay(s, date) + "</div>" +
+          statBtns(s) +
+          sessionStrip(s) +
+        "</div>" +
+        '<div class="acts">' +
+          '<button type="button" class="mk p" data-m="P" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "P") + '">Present</button>' +
+          '<button type="button" class="mk a" data-m="A" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "A") + '">Absent</button>' +
+          '<button type="button" class="mk e" data-m="E" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "E") + '" title="Absent, to be made up later">Exception</button>' +
+        "</div>" +
+      "</div>";
+    };
+
+    $("regList").innerHTML = groups(list).map(function(g){
+      return gHead(g, true) + g.list.map(rowf).join("");
+    }).join("");
+  }
+
+  function renderStu(){
+    var q = $("q").value.trim().toLowerCase();
+    var lv = $("fl").value;
+    var grp = $("fg2").value;
+
+    var list = active().filter(function(s){
+      return (!q || s.name.toLowerCase().indexOf(q) > -1) &&
+        (!lv || s.level === lv) &&
+        (!grp || (s.group || "") === grp);
+    }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+
+    if(!list.length){
+      $("stuList").innerHTML = '<div class="empty">' +
+        (students.length ? "No students match your search." : "No students yet. Select Add students to begin.") +
+        "</div>";
+      return;
+    }
+
+    var rowf = function(s, dy){
+      var exCount = exc(s);
+      return '<div class="row ' + esc(s.status || "") + '">' +
+        "<div>" +
+          '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
+          '<div class="meta">' +
+            "<span>" + esc(s.level) + "</span>" +
+            "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
+            "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
+            (exCount ? "<span>" + exCount + (exCount > 1 ? " exceptions given" : " exception given") + "</span>" : "") +
+            pill(s) +
+            tagWeek(s, dy) +
+            "<span>Registered " + fmtD(s.reg) + "</span>" +
+          "</div>" +
+          statBtns(s) +
+          sessionStrip(s) +
+        "</div>" +
+        '<div class="acts">' +
+          '<button type="button" class="btn sm" data-a="renew" data-id="' + esc(s.id) + '">Add sessions</button>' +
+          '<button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button>' +
+          '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
+        "</div>" +
+      "</div>";
+    };
+
+    var FULL = {
+      Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday",
+      Thu: "Thursday", Fri: "Friday", Sat: "Saturday"
+    };
+    var out = "";
+
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function(dy){
+      var dl = list.filter(function(s){ return (s.days || []).indexOf(dy) > -1; }).sort(function(a, b){
+        return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
+      });
+      if(!dl.length) return;
+      var dc = !!collapsed["day:" + dy];
+      out += '<h2 class="dh"><button type="button" class="gt" data-gk="day:' + dy + '" aria-expanded="' + (!dc) + '"><span aria-hidden="true">' + (dc ? "▸" : "▾") + "</span> " + FULL[dy] + '</button><span class="sub">' + dl.length + (dl.length === 1 ? " student" : " students") + "</span></h2>";
+      if(dc) return;
+      groups(dl).forEach(function(g){
+        var key = dy + "|" + g.name;
+        var col = !!collapsed[key];
+        out += gHead(g, false, key, col) + (col ? "" : g.list.map(function(s){ return rowf(s, dy); }).join(""));
+      });
+    });
+
+    $("stuList").innerHTML = out || '<div class="empty">No students have class days set.</div>';
+  }
+
+  /* ==========================================================================
+     Calendar View & Two-Way Session Sync
+     ========================================================================== */
+  var calM = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
+  var calId = "";
+
+  function renderCal(){
+    var sel = $("cs");
+    var cur = sel.value || calId;
+    var list = students.slice().sort(function(a, b){ return a.name.localeCompare(b.name); });
+    sel.innerHTML = list.map(function(x){
+      return '<option value="' + esc(x.id) + '">' + esc(x.name) + " (" + esc(x.level) + ")</option>";
+    }).join("");
+    if(list.some(function(x){ return x.id === cur; })) sel.value = cur;
+    calId = sel.value;
+
+    var s = students.find(function(x){ return x.id === calId; });
+    if(!s){
+      $("calBody").innerHTML = '<div class="empty">Add a student to see their calendar.</div>';
+      return;
+    }
+
+    var c = {P: 0, A: 0, E: 0};
+    var names = {P: "Present", A: "Absent", E: "Exception"};
+    var linkedByDate = {};
+    var sd = s.sessDates || {};
+    var ss = s.sessions || {};
+    for(var n = 1; n <= 8; n++){
+      var k = String(n);
+      if(sd[k] && (ss[k] === "P" || ss[k] === "A")){
+        linkedByDate[sd[k]] = "S" + n;
+      }
+    }
+
+    function mon(dt){
+      var y = dt.getFullYear(), m = dt.getMonth();
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var off = (new Date(y, m, 1).getDay() + 1) % 7;
+      var cells = "", i, d;
+      for(i = 0; i < off; i++) cells += '<div class="dy n"></div>';
+      for(d = 1; d <= daysInMonth; d++){
+        var ds = iso(new Date(y, m, d));
+        var v = (s.att || {})[ds];
+        var sc = (s.days || []).indexOf(dayOf(ds)) > -1;
+        var sBadge = linkedByDate[ds] || "";
+        if(v) c[v]++;
+        var ariaLbl = "Edit " + ds + (v ? ", " + names[v] : sc ? ", scheduled" : "") + (sBadge ? ", linked to " + sBadge : "");
+        cells += '<button type="button" class="dy' + (v ? " " + v : sc ? " s" : "") + '" data-date="' + esc(ds) + '" aria-label="' + esc(ariaLbl) + '">' +
+          "<span>" + d + "</span>" +
+          (sBadge ? '<span class="dy-tag">' + esc(sBadge) + "</span>" : "") +
+          "</button>";
+      }
+      return '<div class="cal"><h2 style="margin:0 0 10px">' + esc(dt.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + '</h2><div class="gd">' +
+        DAYS.map(function(w){ return '<div class="wd">' + w + "</div>"; }).join("") +
+        cells +
+        "</div></div>";
+    }
+
+    var m2 = new Date(calM.getFullYear(), calM.getMonth() + 1, 1);
+    $("calBody").innerHTML =
+      '<div class="cal" style="margin-bottom:12px">' +
+        '<div class="ch">' +
+          '<button type="button" class="btn sm ghost" data-nav="-1" aria-label="Previous month">Previous</button>' +
+          "<h2>" + esc(calM.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + " to " + esc(m2.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + "</h2>" +
+          '<button type="button" class="btn sm ghost" data-nav="1" aria-label="Next month">Next</button>' +
+        "</div>" +
+        '<p class="sub" style="margin:0 0 10px">' + esc(s.level) + " · " + esc((s.days || []).join(", ")) + " at " + t12(s.time) + " · " + left(s) + " sessions left</p>" +
+        '<p class="sub" style="margin:0 0 8px">All time: ' + cnt(s, "P") + " present, " + cnt(s, "A") + " absent, " + cnt(s, "E") + (cnt(s, "E") === 1 ? " exception" : " exceptions") + " · " + s.total + " sessions paid</p>" +
+        sessionStrip(s) +
+      "</div>" +
+      '<div class="cal2">' + mon(calM) + mon(m2) + "</div>" +
+      '<div class="lg">' +
+        '<span><i class="sw" style="background:var(--gr-bg);border-color:var(--gr)"></i>Present (' + c.P + ")</span>" +
+        '<span><i class="sw" style="background:var(--bad-bg);border-color:var(--bad)"></i>Absent (' + c.A + ")</span>" +
+        '<span><i class="sw" style="background:var(--ex-bg);border-color:var(--ex)"></i>Exception (' + c.E + ")</span>" +
+        '<span><i class="sw" style="border-style:dashed"></i>Scheduled, not marked</span>' +
+      "</div>";
+  }
+
+  function dayDlg(ds){
+    var s = students.find(function(x){ return x.id === calId; });
+    if(!s) return;
+    var v = (s.att || {})[ds] || "";
+    ask(
+      fmtD(ds) + " (" + dayOf(ds) + ")",
+      s.name,
+      '<div class="acts" style="justify-content:flex-start">' +
+        '<button type="button" class="mk p" data-set="P" aria-pressed="' + (v === "P") + '">Present</button>' +
+        '<button type="button" class="mk a" data-set="A" aria-pressed="' + (v === "A") + '">Absent</button>' +
+        '<button type="button" class="mk e" data-set="E" aria-pressed="' + (v === "E") + '">Exception</button>' +
+        '<button type="button" class="mk" data-set="">Clear</button>' +
+      "</div>",
+      "Close",
+      function(){ return true; }
+    );
+
+    $("d2in").onclick = function(e){
+      var b = e.target.closest("button[data-set]");
+      if(!b) return;
+      var latest = students.find(function(x){ return x.id === calId; });
+      if(!latest) return;
+      var c = cloneData(latest);
+      applyMarkToDateAndSync(c, ds, b.getAttribute("data-set") || "");
+      save(c);
+      if($("dlg2").open) $("dlg2").close();
+    };
+  }
+
+  function archRow(s){
+    return '<div class="row ' + esc(s.status) + '">' +
+      "<div>" +
+        '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
+        '<div class="meta">' +
+          "<span>" + esc(s.level) + "</span>" +
+          "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
+          "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
+          "<span>Registered " + fmtD(s.reg) + "</span>" +
+        "</div>" +
+      "</div>" +
+      '<div class="acts">' +
+        '<button type="button" class="btn sm ghost" data-s="' + esc(s.status) + '" data-id="' + esc(s.id) + '">Move back to active students</button>' +
+        '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
+      "</div>" +
+    "</div>";
+  }
+
+  function renderArch(){
+    [
+      ["done", "doneList", "t4", "Passed", "No students have passed yet. When you mark a student as passed, they move here."],
+      ["repeat", "repeatList", "t6", "Repeated the level", "No students have repeated a level. When you mark a student that way, they move here."],
+      ["left", "leftList", "t5", "Left without completing", "No students have left without completing. When you mark a student that way, they move here."]
+    ].forEach(function(cfg){
+      var l = students.filter(function(s){ return s.status === cfg[0]; }).sort(function(a, b){
+        return a.name.localeCompare(b.name);
+      });
+      $(cfg[1]).innerHTML = l.length
+        ? groups(l).map(function(g){ return gHead(g, false) + g.list.map(archRow).join(""); }).join("")
+        : '<div class="empty">' + esc(cfg[4]) + "</div>";
+      $(cfg[2]).textContent = cfg[3] + " (" + l.length + ")";
+    });
+  }
+
+  function noteDlg(id){
+    var s = students.find(function(x){ return x.id === id; });
+    if(!s) return;
+    noteId = id;
+    var n = s.notes || {};
+    $("n3t").textContent = "Notes: " + s.name;
+    $("n3i").value = n.info || "";
+    $("n3g").value = n.good || "";
+    $("n3b").value = n.bad || "";
+    $("dlg3").showModal();
+  }
+
+  function rowAct(e){
+    var sessBtn = e.target.closest("button[data-sess]");
+    if(sessBtn){
+      openSessionDialog(sessBtn.getAttribute("data-id"), parseInt(sessBtn.getAttribute("data-sess"), 10));
+      return true;
+    }
+    var n = e.target.closest("button[data-n]");
+    if(n){
+      noteDlg(n.getAttribute("data-n"));
+      return true;
+    }
+    var b = e.target.closest("button[data-s]");
+    if(b){
+      var s = students.find(function(x){ return x.id === b.getAttribute("data-id"); });
+      if(s){
+        var c = cloneData(s);
+        var targetStatus = b.getAttribute("data-s");
+        c.status = c.status === targetStatus ? "" : targetStatus;
+        save(c);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function ask(title, promptText, innerHtml, okLabel, fn){
+    $("d2t").textContent = title;
+    $("d2p").textContent = promptText;
+    $("d2in").innerHTML = innerHtml;
+    $("d2in").onclick = null;
+    $("d2ok").textContent = okLabel;
+    okFn = fn;
+    $("dlg2").showModal();
+  }
+
+  function openForm(s){
+    editing = s || null;
+    $("dt").textContent = s ? "Edit student" : "Add students";
+    $("fnl").textContent = s ? "Student name" : "Student names (one per line to add several at once)";
+    $("fg").value = s && s.group ? s.group : "";
+    $("err").textContent = "";
+    $("fn").value = s ? s.name : "";
+    $("fl2").value = s ? s.level : LEVELS[0];
+    if(!$("fl2").value) $("fl2").value = LEVELS[0];
+    $("ft").value = s ? s.time : "17:00";
+    $("fs").value = s ? s.total : 12;
+    $("fr").value = s && s.reg ? s.reg : iso(new Date());
+    [].forEach.call(document.querySelectorAll("#fd input"), function(inp){
+      inp.checked = !!(s && (s.days || []).indexOf(inp.value) > -1);
+    });
+    $("dlg").showModal();
+  }
+
+  /* ==========================================================================
+     Event Listeners
+     ========================================================================== */
+  function setTab(n){
+    ["reg", "stu", "cal", "ar1", "ar2", "ar3"].forEach(function(id, idx){
+      $(id).hidden = n !== idx + 1;
+      $("t" + (idx + 1)).setAttribute("aria-selected", String(n === idx + 1));
+    });
+    if(n === 3) renderCal();
+  }
+
+  [1, 2, 3, 4, 5, 6].forEach(function(n){
+    $("t" + n).onclick = function(){ setTab(n); };
+  });
+
+  $("date").onchange = render;
+  $("all").onchange = render;
+  $("rg").onchange = render;
+  $("fg2").onchange = renderStu;
+  $("q").oninput = renderStu;
+  $("fl").onchange = renderStu;
+  $("cs").onchange = function(){ calId = this.value; renderCal(); };
+
+  $("calBody").addEventListener("click", function(e){
+    var sessBtn = e.target.closest("button[data-sess]");
+    if(sessBtn){
+      openSessionDialog(sessBtn.getAttribute("data-id"), parseInt(sessBtn.getAttribute("data-sess"), 10));
+      return;
+    }
+    var d = e.target.closest("button[data-date]");
+    if(d){
+      dayDlg(d.getAttribute("data-date"));
+      return;
+    }
+    var b = e.target.closest("button[data-nav]");
+    if(!b) return;
+    calM = new Date(calM.getFullYear(), calM.getMonth() + parseInt(b.getAttribute("data-nav"), 10), 1);
+    renderCal();
+  });
+
+  $("regList").addEventListener("click", function(e){
+    if(rowAct(e)) return;
+    var gb = e.target.closest("button[data-gm]");
+    if(gb){
+      var d0 = $("date").value || iso(new Date());
+      var gn = gb.getAttribute("data-g");
+      var rg = $("rg").value;
+      var all = $("all").checked;
+      var mark = gb.getAttribute("data-gm");
+      var tg = active().filter(function(s){
+        return (s.group || "") === gn &&
+          (all || (s.days || []).indexOf(dayOf(d0)) > -1) &&
+          (!rg || s.group === rg);
+      });
+      tg.forEach(function(s, k){
+        var c = cloneData(s);
+        applyMarkToDateAndSync(c, d0, mark);
+        save(c, k < tg.length - 1);
+      });
+      return;
+    }
+    var b = e.target.closest("button[data-m]");
+    if(!b) return;
+    var s = students.find(function(x){ return x.id === b.getAttribute("data-id"); });
+    if(!s) return;
+    var d = $("date").value || iso(new Date());
+    var cp = cloneData(s);
+    var m = b.getAttribute("data-m");
+    var nextMark = (cp.att || {})[d] === m ? "" : m;
+    applyMarkToDateAndSync(cp, d, nextMark);
+    save(cp);
+  });
+
+  $("stuList").addEventListener("click", function(e){
+    if(rowAct(e)) return;
+    var gt = e.target.closest("button[data-gk]");
+    if(gt){
+      var gk = gt.getAttribute("data-gk");
+      collapsed[gk] = !collapsed[gk];
+      renderStu();
+      return;
+    }
+    var b = e.target.closest("button[data-a]");
+    if(!b) return;
+    var s = students.find(function(x){ return x.id === b.getAttribute("data-id"); });
+    if(!s) return;
+    var act = b.getAttribute("data-a");
+    if(act === "edit"){
+      openForm(s);
+    } else if(act === "renew"){
+      ask(
+        "Add sessions",
+        "How many sessions did " + s.name + " pay for?",
+        '<input type="number" id="d2n" min="1" value="12">',
+        "Add sessions",
+        function(){
+          var n = parseInt($("d2n").value, 10);
+          if(!(n > 0)) return false;
+          var c = cloneData(s);
+          c.total = (c.total || 0) + n;
+          save(c);
+          return true;
+        }
+      );
+    } else if(act === "del"){
+      ask(
+        "Remove student",
+        "This permanently deletes " + s.name + " and their attendance history.",
+        "",
+        "Remove student",
+        function(){ removeStudent(s.id); return true; }
+      );
+    }
+  });
+
+  ["doneList", "leftList", "repeatList"].forEach(function(id){
+    $(id).addEventListener("click", function(e){
+      if(rowAct(e)) return;
+      var b = e.target.closest("button[data-a]");
+      if(!b) return;
+      var s = students.find(function(x){ return x.id === b.getAttribute("data-id"); });
+      if(!s) return;
+      ask(
+        "Remove student",
+        "This permanently deletes " + s.name + " and their attendance history.",
+        "",
+        "Remove student",
+        function(){ removeStudent(s.id); return true; }
+      );
+    });
+  });
+
+  $("n3c").onclick = function(){ $("dlg3").close(); };
+  $("n3s").onclick = function(){
+    var s = students.find(function(x){ return x.id === noteId; });
+    if(s){
+      var c = cloneData(s);
+      c.notes = {
+        info: $("n3i").value.trim(),
+        good: $("n3g").value.trim(),
+        bad: $("n3b").value.trim()
+      };
+      save(c);
+    }
+    $("dlg3").close();
+  };
+
+  $("d2ok").onclick = function(){
+    if(okFn && okFn() === false) return;
+    $("dlg2").close();
+  };
+  $("d2c").onclick = function(){ $("dlg2").close(); };
+
+  $("add").onclick = function(){ openForm(null); };
+  $("cx").onclick = function(){ $("dlg").close(); };
+
+  $("sv").onclick = function(){
+    var names = $("fn").value.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+    var name = names[0] || "";
+    var days = [].filter.call(document.querySelectorAll("#fd input"), function(i){ return i.checked; }).map(function(i){ return i.value; });
+
+    if(!name){
+      $("err").textContent = "Enter the student's name.";
+      return;
+    }
+    if(!days.length){
+      $("err").textContent = "Select at least one class day.";
+      return;
+    }
+
+    var baseObj = editing
+      ? cloneData(editing)
+      : {id: "", att: {}, sessions: {}, sessDates: {}, notes: {info: "", good: "", bad: ""}};
+
+    baseObj.name = name;
+    baseObj.level = $("fl2").value;
+    baseObj.time = $("ft").value || "17:00";
+    baseObj.days = days;
+    baseObj.total = Math.max(0, parseInt($("fs").value, 10) || 0);
+    baseObj.reg = $("fr").value || iso(new Date());
+    baseObj.group = $("fg").value.trim();
+
+    if(editing){
+      save(baseObj);
+      $("dlg").close();
+      return;
+    }
+
+    names.forEach(function(nm, k){
+      var c = cloneData(baseObj);
+      c.id = "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e4) + "_" + k;
+      c.name = nm;
+      save(c, k < names.length - 1);
+    });
+    $("dlg").close();
+  };
+
+  /* ==========================================================================
+     Dual Clocks — Country + All IANA Time Zones
+     ========================================================================== */
+  var ZONE_TO_COUNTRY = {
+    "Africa/Abidjan": "Côte d'Ivoire", "Africa/Accra": "Ghana", "Africa/Addis_Ababa": "Ethiopia",
+    "Africa/Algiers": "Algeria", "Africa/Asmara": "Eritrea", "Africa/Bamako": "Mali",
+    "Africa/Bangui": "Central African Republic", "Africa/Banjul": "Gambia", "Africa/Bissau": "Guinea-Bissau",
+    "Africa/Blantyre": "Malawi", "Africa/Brazzaville": "Republic of the Congo", "Africa/Bujumbura": "Burundi",
+    "Africa/Cairo": "Egypt", "Africa/Casablanca": "Morocco", "Africa/Ceuta": "Spain",
+    "Africa/Conakry": "Guinea", "Africa/Dakar": "Senegal", "Africa/Dar_es_Salaam": "Tanzania",
+    "Africa/Djibouti": "Djibouti", "Africa/Douala": "Cameroon", "Africa/El_Aaiun": "Western Sahara",
+    "Africa/Freetown": "Sierra Leone", "Africa/Gaborone": "Botswana", "Africa/Harare": "Zimbabwe",
+    "Africa/Johannesburg": "South Africa", "Africa/Juba": "South Sudan", "Africa/Kampala": "Uganda",
+    "Africa/Khartoum": "Sudan", "Africa/Kigali": "Rwanda", "Africa/Kinshasa": "Democratic Republic of the Congo",
+    "Africa/Lagos": "Nigeria", "Africa/Libreville": "Gabon", "Africa/Lome": "Togo",
+    "Africa/Luanda": "Angola", "Africa/Lubumbashi": "Democratic Republic of the Congo", "Africa/Lusaka": "Zambia",
+    "Africa/Malabo": "Equatorial Guinea", "Africa/Maputo": "Mozambique", "Africa/Maseru": "Lesotho",
+    "Africa/Mbabane": "Eswatini", "Africa/Mogadishu": "Somalia", "Africa/Monrovia": "Liberia",
+    "Africa/Nairobi": "Kenya", "Africa/Ndjamena": "Chad", "Africa/Niamey": "Niger",
+    "Africa/Nouakchott": "Mauritania", "Africa/Ouagadougou": "Burkina Faso", "Africa/Porto-Novo": "Benin",
+    "Africa/Sao_Tome": "São Tomé and Príncipe", "Africa/Tripoli": "Libya", "Africa/Tunis": "Tunisia",
+    "Africa/Windhoek": "Namibia",
+
+    "America/Adak": "United States", "America/Anchorage": "United States", "America/Anguilla": "Anguilla",
+    "America/Antigua": "Antigua and Barbuda", "America/Araguaina": "Brazil", "America/Argentina/Buenos_Aires": "Argentina",
+    "America/Argentina/Catamarca": "Argentina", "America/Argentina/Cordoba": "Argentina", "America/Argentina/Jujuy": "Argentina",
+    "America/Argentina/La_Rioja": "Argentina", "America/Argentina/Mendoza": "Argentina", "America/Argentina/Rio_Gallegos": "Argentina",
+    "America/Argentina/Salta": "Argentina", "America/Argentina/San_Juan": "Argentina", "America/Argentina/San_Luis": "Argentina",
+    "America/Argentina/Tucuman": "Argentina", "America/Argentina/Ushuaia": "Argentina", "America/Aruba": "Aruba",
+    "America/Asuncion": "Paraguay", "America/Atikokan": "Canada", "America/Bahia": "Brazil",
+    "America/Bahia_Banderas": "Mexico", "America/Barbados": "Barbados", "America/Belem": "Brazil",
+    "America/Belize": "Belize", "America/Blanc-Sablon": "Canada", "America/Boa_Vista": "Brazil",
+    "America/Bogota": "Colombia", "America/Boise": "United States", "America/Cambridge_Bay": "Canada",
+    "America/Campo_Grande": "Brazil", "America/Cancun": "Mexico", "America/Caracas": "Venezuela",
+    "America/Cayenne": "French Guiana", "America/Cayman": "Cayman Islands", "America/Chicago": "United States",
+    "America/Chihuahua": "Mexico", "America/Ciudad_Juarez": "Mexico", "America/Costa_Rica": "Costa Rica",
+    "America/Creston": "Canada", "America/Cuiaba": "Brazil", "America/Curacao": "Curaçao",
+    "America/Danmarkshavn": "Greenland", "America/Dawson": "Canada", "America/Dawson_Creek": "Canada",
+    "America/Denver": "United States", "America/Detroit": "United States", "America/Dominica": "Dominica",
+    "America/Edmonton": "Canada", "America/Eirunepe": "Brazil", "America/El_Salvador": "El Salvador",
+    "America/Fort_Nelson": "Canada", "America/Fortaleza": "Brazil", "America/Glace_Bay": "Canada",
+    "America/Goose_Bay": "Canada", "America/Grand_Turk": "Turks and Caicos Islands", "America/Grenada": "Grenada",
+    "America/Guadeloupe": "Guadeloupe", "America/Guatemala": "Guatemala", "America/Guayaquil": "Ecuador",
+    "America/Guyana": "Guyana", "America/Halifax": "Canada", "America/Havana": "Cuba",
+    "America/Hermosillo": "Mexico", "America/Indiana/Indianapolis": "United States", "America/Indiana/Knox": "United States",
+    "America/Indiana/Marengo": "United States", "America/Indiana/Petersburg": "United States", "America/Indiana/Tell_City": "United States",
+    "America/Indiana/Vevay": "United States", "America/Indiana/Vincennes": "United States", "America/Indiana/Winamac": "United States",
+    "America/Inuvik": "Canada", "America/Iqaluit": "Canada", "America/Jamaica": "Jamaica",
+    "America/Juneau": "United States", "America/Kentucky/Louisville": "United States", "America/Kentucky/Monticello": "United States",
+    "America/Kralendijk": "Caribbean Netherlands", "America/La_Paz": "Bolivia", "America/Lima": "Peru",
+    "America/Los_Angeles": "United States", "America/Lower_Princes": "Sint Maarten", "America/Maceio": "Brazil",
+    "America/Managua": "Nicaragua", "America/Manaus": "Brazil", "America/Marigot": "Saint Martin",
+    "America/Martinique": "Martinique", "America/Matamoros": "Mexico", "America/Mazatlan": "Mexico",
+    "America/Menominee": "United States", "America/Merida": "Mexico", "America/Metlakatla": "United States",
+    "America/Mexico_City": "Mexico", "America/Miquelon": "Saint Pierre and Miquelon", "America/Moncton": "Canada",
+    "America/Monterrey": "Mexico", "America/Montevideo": "Uruguay", "America/Montserrat": "Montserrat",
+    "America/Nassau": "Bahamas", "America/New_York": "United States", "America/Nome": "United States",
+    "America/Noronha": "Brazil", "America/North_Dakota/Beulah": "United States", "America/North_Dakota/Center": "United States",
+    "America/North_Dakota/New_Salem": "United States", "America/Nuuk": "Greenland", "America/Ojinaga": "Mexico",
+    "America/Panama": "Panama", "America/Paramaribo": "Suriname", "America/Phoenix": "United States",
+    "America/Port-au-Prince": "Haiti", "America/Port_of_Spain": "Trinidad and Tobago", "America/Porto_Velho": "Brazil",
+    "America/Puerto_Rico": "Puerto Rico", "America/Punta_Arenas": "Chile", "America/Rankin_Inlet": "Canada",
+    "America/Recife": "Brazil", "America/Regina": "Canada", "America/Resolute": "Canada",
+    "America/Rio_Branco": "Brazil", "America/Santarem": "Brazil", "America/Santiago": "Chile",
+    "America/Santo_Domingo": "Dominican Republic", "America/Sao_Paulo": "Brazil", "America/Scoresbysund": "Greenland",
+    "America/Sitka": "United States", "America/St_Barthelemy": "Saint Barthélemy", "America/St_Johns": "Canada",
+    "America/St_Kitts": "Saint Kitts and Nevis", "America/St_Lucia": "Saint Lucia", "America/St_Thomas": "U.S. Virgin Islands",
+    "America/St_Vincent": "Saint Vincent and the Grenadines", "America/Swift_Current": "Canada", "America/Tegucigalpa": "Honduras",
+    "America/Thule": "Greenland", "America/Tijuana": "Mexico", "America/Toronto": "Canada",
+    "America/Tortola": "British Virgin Islands", "America/Vancouver": "Canada", "America/Whitehorse": "Canada",
+    "America/Winnipeg": "Canada", "America/Yakutat": "United States", "America/Yellowknife": "Canada",
+
+    "Antarctica/Casey": "Antarctica", "Antarctica/Davis": "Antarctica", "Antarctica/DumontDUrville": "Antarctica",
+    "Antarctica/Macquarie": "Australia", "Antarctica/Mawson": "Antarctica", "Antarctica/McMurdo": "Antarctica",
+    "Antarctica/Palmer": "Antarctica", "Antarctica/Rothera": "Antarctica", "Antarctica/Syowa": "Antarctica",
+    "Antarctica/Troll": "Antarctica", "Antarctica/Vostok": "Antarctica",
+
+    "Arctic/Longyearbyen": "Norway",
+
+    "Asia/Aden": "Yemen", "Asia/Almaty": "Kazakhstan", "Asia/Amman": "Jordan",
+    "Asia/Anadyr": "Russia", "Asia/Aqtau": "Kazakhstan", "Asia/Aqtobe": "Kazakhstan",
+    "Asia/Ashgabat": "Turkmenistan", "Asia/Atyrau": "Kazakhstan", "Asia/Baghdad": "Iraq",
+    "Asia/Bahrain": "Bahrain", "Asia/Baku": "Azerbaijan", "Asia/Bangkok": "Thailand",
+    "Asia/Barnaul": "Russia", "Asia/Beirut": "Lebanon", "Asia/Bishkek": "Kyrgyzstan",
+    "Asia/Brunei": "Brunei", "Asia/Chita": "Russia", "Asia/Choibalsan": "Mongolia",
+    "Asia/Colombo": "Sri Lanka", "Asia/Damascus": "Syria", "Asia/Dhaka": "Bangladesh",
+    "Asia/Dili": "Timor-Leste", "Asia/Dubai": "United Arab Emirates", "Asia/Dushanbe": "Tajikistan",
+    "Asia/Famagusta": "Cyprus", "Asia/Gaza": "Palestine", "Asia/Harbin": "China",
+    "Asia/Hebron": "Palestine", "Asia/Ho_Chi_Minh": "Vietnam", "Asia/Hong_Kong": "Hong Kong",
+    "Asia/Hovd": "Mongolia", "Asia/Irkutsk": "Russia", "Asia/Jakarta": "Indonesia",
+    "Asia/Jayapura": "Indonesia", "Asia/Jerusalem": "Israel", "Asia/Kabul": "Afghanistan",
+    "Asia/Kamchatka": "Russia", "Asia/Karachi": "Pakistan", "Asia/Kathmandu": "Nepal",
+    "Asia/Khandyga": "Russia", "Asia/Kolkata": "India", "Asia/Krasnoyarsk": "Russia",
+    "Asia/Kuala_Lumpur": "Malaysia", "Asia/Kuching": "Malaysia", "Asia/Kuwait": "Kuwait",
+    "Asia/Macau": "Macau", "Asia/Magadan": "Russia", "Asia/Makassar": "Indonesia",
+    "Asia/Manila": "Philippines", "Asia/Muscat": "Oman", "Asia/Nicosia": "Cyprus",
+    "Asia/Novokuznetsk": "Russia", "Asia/Novosibirsk": "Russia", "Asia/Omsk": "Russia",
+    "Asia/Oral": "Kazakhstan", "Asia/Phnom_Penh": "Cambodia", "Asia/Pontianak": "Indonesia",
+    "Asia/Pyongyang": "North Korea", "Asia/Qatar": "Qatar", "Asia/Qostanay": "Kazakhstan",
+    "Asia/Qyzylorda": "Kazakhstan", "Asia/Riyadh": "Saudi Arabia", "Asia/Sakhalin": "Russia",
+    "Asia/Samarkand": "Uzbekistan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China",
+    "Asia/Singapore": "Singapore", "Asia/Srednekolymsk": "Russia", "Asia/Taipei": "Taiwan",
+    "Asia/Tashkent": "Uzbekistan", "Asia/Tbilisi": "Georgia", "Asia/Tehran": "Iran",
+    "Asia/Thimphu": "Bhutan", "Asia/Tokyo": "Japan", "Asia/Tomsk": "Russia",
+    "Asia/Ulaanbaatar": "Mongolia", "Asia/Urumqi": "China", "Asia/Ust-Nera": "Russia",
+    "Asia/Vientiane": "Laos", "Asia/Vladivostok": "Russia", "Asia/Yakutsk": "Russia",
+    "Asia/Yangon": "Myanmar", "Asia/Yekaterinburg": "Russia", "Asia/Yerevan": "Armenia",
+
+    "Atlantic/Azores": "Portugal", "Atlantic/Bermuda": "Bermuda", "Atlantic/Canary": "Spain",
+    "Atlantic/Cape_Verde": "Cabo Verde", "Atlantic/Faroe": "Faroe Islands", "Atlantic/Madeira": "Portugal",
+    "Atlantic/Reykjavik": "Iceland", "Atlantic/South_Georgia": "South Georgia & South Sandwich Islands",
+    "Atlantic/St_Helena": "Saint Helena", "Atlantic/Stanley": "Falkland Islands",
+
+    "Australia/Adelaide": "Australia", "Australia/Brisbane": "Australia", "Australia/Broken_Hill": "Australia",
+    "Australia/Darwin": "Australia", "Australia/Eucla": "Australia", "Australia/Hobart": "Australia",
+    "Australia/Lindeman": "Australia", "Australia/Lord_Howe": "Australia", "Australia/Melbourne": "Australia",
+    "Australia/Perth": "Australia", "Australia/Sydney": "Australia",
+
+    "Europe/Amsterdam": "Netherlands", "Europe/Andorra": "Andorra", "Europe/Astrakhan": "Russia",
+    "Europe/Athens": "Greece", "Europe/Belgrade": "Serbia", "Europe/Berlin": "Germany",
+    "Europe/Bratislava": "Slovakia", "Europe/Brussels": "Belgium", "Europe/Bucharest": "Romania",
+    "Europe/Budapest": "Hungary", "Europe/Busingen": "Germany", "Europe/Chisinau": "Moldova",
+    "Europe/Copenhagen": "Denmark", "Europe/Dublin": "Ireland", "Europe/Gibraltar": "Gibraltar",
+    "Europe/Guernsey": "Guernsey", "Europe/Helsinki": "Finland", "Europe/Isle_of_Man": "Isle of Man",
+    "Europe/Istanbul": "Turkey", "Europe/Jersey": "Jersey", "Europe/Kaliningrad": "Russia",
+    "Europe/Kirov": "Russia", "Europe/Kyiv": "Ukraine", "Europe/Lisbon": "Portugal",
+    "Europe/Ljubljana": "Slovenia", "Europe/London": "United Kingdom", "Europe/Luxembourg": "Luxembourg",
+    "Europe/Madrid": "Spain", "Europe/Malta": "Malta", "Europe/Mariehamn": "Åland Islands",
+    "Europe/Minsk": "Belarus", "Europe/Monaco": "Monaco", "Europe/Moscow": "Russia",
+    "Europe/Oslo": "Norway", "Europe/Paris": "France", "Europe/Podgorica": "Montenegro",
+    "Europe/Prague": "Czechia", "Europe/Riga": "Latvia", "Europe/Rome": "Italy",
+    "Europe/Samara": "Russia", "Europe/San_Marino": "San Marino", "Europe/Sarajevo": "Bosnia and Herzegovina",
+    "Europe/Saratov": "Russia", "Europe/Simferopol": "Ukraine", "Europe/Skopje": "North Macedonia",
+    "Europe/Sofia": "Bulgaria", "Europe/Stockholm": "Sweden", "Europe/Tallinn": "Estonia",
+    "Europe/Tirane": "Albania", "Europe/Ulyanovsk": "Russia", "Europe/Vaduz": "Liechtenstein",
+    "Europe/Vatican": "Vatican City", "Europe/Vienna": "Austria", "Europe/Vilnius": "Lithuania",
+    "Europe/Volgograd": "Russia", "Europe/Warsaw": "Poland", "Europe/Zagreb": "Croatia",
+    "Europe/Zurich": "Switzerland",
+
+    "Indian/Antananarivo": "Madagascar", "Indian/Chagos": "British Indian Ocean Territory", "Indian/Christmas": "Christmas Island",
+    "Indian/Cocos": "Cocos (Keeling) Islands", "Indian/Comoro": "Comoros", "Indian/Kerguelen": "French Southern Territories",
+    "Indian/Mahe": "Seychelles", "Indian/Maldives": "Maldives", "Indian/Mauritius": "Mauritius",
+    "Indian/Mayotte": "Mayotte", "Indian/Reunion": "Réunion",
+
+    "Pacific/Apia": "Samoa", "Pacific/Auckland": "New Zealand", "Pacific/Bougainville": "Papua New Guinea",
+    "Pacific/Chatham": "New Zealand", "Pacific/Chuuk": "Micronesia", "Pacific/Easter": "Chile",
+    "Pacific/Efate": "Vanuatu", "Pacific/Fakaofo": "Tokelau", "Pacific/Fiji": "Fiji",
+    "Pacific/Funafuti": "Tuvalu", "Pacific/Galapagos": "Ecuador", "Pacific/Gambier": "French Polynesia",
+    "Pacific/Guadalcanal": "Solomon Islands", "Pacific/Guam": "Guam", "Pacific/Honolulu": "United States",
+    "Pacific/Kanton": "Kiribati", "Pacific/Kiritimati": "Kiribati", "Pacific/Kosrae": "Micronesia",
+    "Pacific/Kwajalein": "Marshall Islands", "Pacific/Majuro": "Marshall Islands", "Pacific/Marquesas": "French Polynesia",
+    "Pacific/Midway": "United States Minor Outlying Islands", "Pacific/Nauru": "Nauru", "Pacific/Niue": "Niue",
+    "Pacific/Norfolk": "Norfolk Island", "Pacific/Noumea": "New Caledonia", "Pacific/Pago_Pago": "American Samoa",
+    "Pacific/Palau": "Palau", "Pacific/Pitcairn": "Pitcairn Islands", "Pacific/Pohnpei": "Micronesia",
+    "Pacific/Port_Moresby": "Papua New Guinea", "Pacific/Rarotonga": "Cook Islands", "Pacific/Saipan": "Northern Mariana Islands",
+    "Pacific/Tahiti": "French Polynesia", "Pacific/Tarawa": "Kiribati", "Pacific/Tongatapu": "Tonga",
+    "Pacific/Wake": "United States Minor Outlying Islands", "Pacific/Wallis": "Wallis and Futuna",
+
+    "UTC": "International"
+  };
+
+  var FALLBACK_ZONES = [
+    "Africa/Cairo", "Africa/Casablanca", "Africa/Johannesburg", "Africa/Lagos", "Africa/Nairobi",
+    "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Mexico_City", "America/New_York",
+    "America/Sao_Paulo", "America/Toronto", "Asia/Bangkok", "Asia/Dubai", "Asia/Hong_Kong",
+    "Asia/Jakarta", "Asia/Jerusalem", "Asia/Karachi", "Asia/Kolkata", "Asia/Kuala_Lumpur",
+    "Asia/Manila", "Asia/Riyadh", "Asia/Seoul", "Asia/Shanghai", "Asia/Singapore",
+    "Asia/Taipei", "Asia/Tokyo", "Australia/Melbourne", "Australia/Perth", "Australia/Sydney",
+    "Europe/Berlin", "Europe/Istanbul", "Europe/London", "Europe/Madrid", "Europe/Moscow",
+    "Europe/Paris", "Europe/Rome", "Europe/Zurich", "Pacific/Auckland", "Pacific/Honolulu", "UTC"
+  ];
+
+  function guessCountry(tz){
+    if(ZONE_TO_COUNTRY[tz]) return ZONE_TO_COUNTRY[tz];
+    if(/^Etc\/GMT/i.test(tz)) return "World (GMT Offset)";
+    var parts = tz.split("/");
+    return parts.length > 1 ? parts[0].replace(/_/g, " ") : tz.replace(/_/g, " ");
+  }
+
+  function formatZoneOption(tz){
+    var country = guessCountry(tz);
+    var city = tz.split("/").slice(1).join(" / ").replace(/_/g, " ");
+    if(city && city.toLowerCase() !== country.toLowerCase()){
+      return country + " — " + city + " (" + tz + ")";
+    }
+    return country + " (" + tz + ")";
+  }
+
+  var allZones = Object.keys(ZONE_TO_COUNTRY);
+  FALLBACK_ZONES.forEach(function(fz){
+    if(allZones.indexOf(fz) < 0) allZones.push(fz);
+  });
+  try{
+    if(typeof Intl !== "undefined" && typeof Intl.supportedValuesOf === "function"){
+      Intl.supportedValuesOf("timeZone").forEach(function(z){
+        if(allZones.indexOf(z) < 0) allZones.push(z);
+      });
+    }
+  }catch(e){}
+  if(allZones.indexOf("UTC") < 0) allZones.push("UTC");
+
+  var ZL = {};
+  var zTz = "Europe/London";
+  var zName = formatZoneOption(zTz);
+
+  allZones.forEach(function(tz){
+    var label = formatZoneOption(tz);
+    ZL[label] = tz;
+    if(!ZL[tz]) ZL[tz] = tz;
+  });
+
+  function resolveZone(raw){
+    var val = String(raw || "").trim();
+    if(!val) return null;
+    if(ZL[val]) return {label: val, tz: ZL[val]};
+    var lower = val.toLowerCase();
+    var keys = Object.keys(ZL);
+    for(var i = 0; i < keys.length; i++){
+      if(keys[i].toLowerCase() === lower) return {label: keys[i], tz: ZL[keys[i]]};
+    }
+    var match = keys.find(function(k){ return k.toLowerCase().indexOf(lower) > -1; });
+    if(match) return {label: match, tz: ZL[match]};
+    return null;
+  }
+
+  var sortedZoneLabels = allZones.map(formatZoneOption).sort(function(a, b){ return a.localeCompare(b); });
+  $("zl").innerHTML = sortedZoneLabels.map(function(lbl){
+    return '<option value="' + esc(lbl) + '">';
+  }).join("");
+
+  try{
+    var savedZone = JSON.parse(localStorage.getItem(ZONE_STORAGE_KEY) || "null");
+    if(savedZone && savedZone.tz){
+      zTz = savedZone.tz;
+      zName = savedZone.n && ZL[savedZone.n] ? savedZone.n : formatZoneOption(savedZone.tz);
+    }
+  }catch(e){}
+
+  function zf(tz){
+    var d = new Date();
+    var off = "";
+    var t = d.toLocaleTimeString("en-GB", {
+      timeZone: tz,
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).toUpperCase();
+    var dt = d.toLocaleDateString("en-GB", {
+      timeZone: tz,
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    });
+    try{
+      off = new Intl.DateTimeFormat("en-GB", {timeZone: tz, timeZoneName: "shortOffset"})
+        .formatToParts(d)
+        .filter(function(p){ return p.type === "timeZoneName"; })[0]
+        .value.replace("GMT", "UTC");
+    }catch(e){}
+    return {t: t, d: dt + (off ? " · " + off : "")};
+  }
+
+  function tick(){
+    try{
+      var a = zf("Africa/Cairo");
+      var b = zf(zTz);
+      $("ck1").textContent = a.t;
+      $("cd1").textContent = a.d;
+      $("ck2").textContent = b.t;
+      $("cd2").textContent = b.d;
+    }catch(e){}
+  }
+
+  $("zp").value = zName;
+  $("zp").addEventListener("input", function(){
+    var found = resolveZone(this.value);
+    if(found){
+      zTz = found.tz;
+      zName = found.label;
+      try{ localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz})); }catch(e){}
+      tick();
+    }
+  });
+  $("zp").addEventListener("change", function(){
+    var found = resolveZone(this.value);
+    if(found){
+      zTz = found.tz;
+      zName = found.label;
+      this.value = zName;
+      try{ localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz})); }catch(e){}
+      tick();
+    } else {
+      this.value = zName;
+    }
+  });
+  $("zp").addEventListener("focus", function(){ this.select(); });
+  $("zp").addEventListener("blur", function(){ this.value = zName; });
+
+  /* ==========================================================================
+     Initialize Application
+     ========================================================================== */
+  fillLevels($("fl2"), false);
+  fillLevels($("fl"), true);
+  $("fd").innerHTML = DAYS.map(function(d){
+    return "<label><input type=\"checkbox\" value=\"" + esc(d) + "\"><span>" + esc(d) + "</span></label>";
+  }).join("");
+  $("date").value = iso(new Date());
+  $("today").textContent = new Date().toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  students = lsGet();
+  render();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

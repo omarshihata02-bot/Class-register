@@ -532,18 +532,18 @@ header .btn {
    ========================================================================== */
 .tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
-  overflow-x: auto;
 }
 
 .tab {
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
-  padding: 10px 14px;
-  font: 600 15px var(--bd);
+  padding: 8px 10px;
+  font: 600 13px/1.2 var(--bd);
   color: var(--mute);
   cursor: pointer;
   white-space: nowrap;
@@ -630,6 +630,69 @@ input, select, textarea {
   border-left: 5px solid var(--ex);
 }
 
+/* Collapsible row for ungrouped students */
+.row.ungrouped-collapsed {
+  grid-template-columns: 1fr;
+  padding: 0;
+}
+
+.row.ungrouped-expanded {
+  display: block;
+  padding: 0;
+}
+
+.stu-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 12px 14px;
+  font: 600 17px var(--bd);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.stu-toggle:hover {
+  background: rgba(10, 87, 242, 0.05);
+}
+
+.stu-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stu-chev {
+  display: inline-block;
+  width: 14px;
+  font-size: 13px;
+  color: var(--teal);
+  transition: transform 0.15s ease;
+}
+
+.stu-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 0 14px 12px;
+  border-top: 1px dashed var(--line);
+  margin-top: 2px;
+  padding-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .stu-body {
+    grid-template-columns: 1fr;
+  }
+}
+
 .nm {
   font-weight: 600;
   font-size: 17px;
@@ -680,6 +743,32 @@ input, select, textarea {
   background: var(--surface);
 }
 
+.lvl-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font: 700 12px/1.2 var(--bd);
+  vertical-align: middle;
+  margin-left: 6px;
+  background: var(--ok-bg);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lvl-badge {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(242, 186, 29, 0.14);
+  }
+}
+
+:root[data-theme="dark"] .lvl-badge {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(242, 186, 29, 0.14);
+}
+
 .acts {
   display: flex;
   gap: 6px;
@@ -709,10 +798,24 @@ input, select, textarea {
   border-color: var(--bad);
 }
 
+.mk.e {
+  background: #C2410C;
+  color: #FFFFFF;
+  border-color: #9A3412;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.mk.e:hover {
+  background: #D95B00;
+  border-color: #C2410C;
+  transform: translateY(-1px);
+}
+
 .mk.e[aria-pressed="true"] {
-  background: var(--ex-bg);
-  color: var(--ex);
-  border-color: var(--ex);
+  background: #9A3412;
+  color: #FFFFFF;
+  border-color: #7C2D12;
+  box-shadow: 0 0 0 3px rgba(217, 91, 0, 0.35);
 }
 
 .mk.sm {
@@ -978,6 +1081,21 @@ input, select, textarea {
   color: var(--ink);
 }
 
+.dy-reg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.dy-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
 button.dy {
   font-family: inherit;
   cursor: pointer;
@@ -1003,6 +1121,208 @@ button.dy {
   flex-wrap: wrap;
   font-size: 14px;
   margin-top: 12px;
+}
+
+.cal-day-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.cal-day-col {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+
+.cal-day-hd {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--head);
+  margin: 0 0 8px;
+}
+
+.cal-day-students {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-stu-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cal-stu-btn:hover {
+  border-color: var(--teal);
+}
+
+.cal-stu-btn.active {
+  background: var(--ok-bg);
+  border-color: var(--teal);
+  font-weight: 600;
+}
+
+.cal-day-empty {
+  color: var(--mute);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Weekly Schedule Timetable (10:00 AM to 12:00 AM) */
+.sched-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  overflow-x: auto;
+}
+
+.sched-grid {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+.sched-grid th,
+.sched-grid td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  vertical-align: top;
+}
+
+.sched-grid th {
+  background: var(--bg);
+  color: var(--head);
+  font: 700 14px/1.2 var(--hd);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.sched-grid th.sched-time-col {
+  width: 108px;
+  text-align: left;
+}
+
+.sched-slot-lbl {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+  background: var(--bg);
+}
+
+.sched-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sched-line-btn {
+  border: 1.5px solid #d4a111;
+  background: rgba(242, 186, 29, 0.16);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.sched-line-btn:hover {
+  background: rgba(242, 186, 29, 0.32);
+  transform: translateY(-1px);
+}
+
+.sched-line-btn[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #0B1F4D;
+  background: var(--gold);
+  color: #0B1F4D;
+}
+
+.sched-line-btn:hover {
+  background: var(--bad-bg);
+}
+
+.sched-line-btn[aria-pressed="true"] {
+  border-style: solid;
+  background: var(--bad);
+  color: #FFFFFF;
+}
+
+.sched-row-marked td {
+  background: rgba(242, 186, 29, 0.22);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.sched-row-marked td.sched-slot-lbl {
+  background: rgba(242, 186, 29, 0.34);
+  color: var(--ink);
+}
+
+.sched-cell {
+  min-height: 54px;
+  background: var(--surface);
+}
+
+.sched-chip {
+  display: block;
+  background: var(--ok-bg);
+  border-left: 3px solid var(--teal);
+  border-radius: 7px;
+  padding: 6px 8px;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.sched-chip:last-child {
+  margin-bottom: 0;
+}
+
+.sched-chip-nm {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sched-chip-names {
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.sched-chip-meta {
+  color: var(--mute);
+  font-size: 11.5px;
+  margin-top: 2px;
 }
 
 .sw {
@@ -1186,9 +1506,10 @@ dialog input, dialog select, dialog textarea {
   <div class="stats" id="stats"></div>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t1" aria-selected="true">Register</button>
+    <button class="tab" role="tab" id="t1" aria-selected="true">Today's students</button>
     <button class="tab" role="tab" id="t2" aria-selected="false">All students</button>
     <button class="tab" role="tab" id="t3" aria-selected="false">Calendar</button>
+    <button class="tab" role="tab" id="t7" aria-selected="false">Schedule</button>
     <button class="tab" role="tab" id="t4" aria-selected="false">Passed (0)</button>
     <button class="tab" role="tab" id="t6" aria-selected="false">Repeated the level (0)</button>
     <button class="tab" role="tab" id="t5" aria-selected="false">Left without completing (0)</button>
@@ -1215,10 +1536,25 @@ dialog input, dialog select, dialog textarea {
   </section>
 
   <section id="cal" hidden>
-    <div class="bar">
-      <select id="cs" aria-label="Student"></select>
+    <div class="bar" id="calSelectors" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+      <div>
+        <label for="csPassed" style="margin:0 0 4px">Passed students</label>
+        <select id="csPassed" aria-label="Passed students"></select>
+      </div>
+      <div>
+        <label for="csRepeat" style="margin:0 0 4px">Repeated the level</label>
+        <select id="csRepeat" aria-label="Repeated the level"></select>
+      </div>
+      <div>
+        <label for="csLeft" style="margin:0 0 4px">Left without completing</label>
+        <select id="csLeft" aria-label="Left without completing"></select>
+      </div>
     </div>
     <div id="calBody"></div>
+  </section>
+
+  <section id="sch" hidden>
+    <div id="schedBody"></div>
   </section>
 
   <section id="ar1" hidden><div id="doneList"></div></section>
@@ -1242,9 +1578,8 @@ dialog input, dialog select, dialog textarea {
   </div>
   <label>Class days</label>
   <div class="days" id="fd"></div>
-  <div class="g2">
-    <div><label for="fs">Sessions paid for</label><input type="number" id="fs" min="0" value="12"></div>
-    <div><label for="fr">Registration date</label><input type="date" id="fr"></div>
+  <div>
+    <label for="fr">Registration date</label><input type="date" id="fr">
   </div>
   <p id="err" style="color:var(--bad);margin:10px 0 0;min-height:1.2em"></p>
   <div class="acts" style="margin-top:8px">
@@ -1304,6 +1639,12 @@ dialog input, dialog select, dialog textarea {
   var students = [];
   var editing = null;
   var collapsed = {};
+  var expandedDays = {};
+  var expandedGroups = {};
+  var expandedUngrouped = {};
+  var expandedRegGroups = {};
+  var expandedStuDetails = {};
+  var markedScheduleSlots = {};
   var noteId = "";
   var okFn = null;
   var cloudHooks = null;
@@ -1365,7 +1706,7 @@ dialog input, dialog select, dialog textarea {
     s.level = s.level || LEVELS[0];
     s.time = s.time || "17:00";
     s.days = Array.isArray(s.days) ? s.days.slice() : [];
-    s.total = Math.max(0, parseInt(s.total, 10) || 0);
+    s.total = (s.total === undefined || s.total === null || s.total === "") ? 8 : Math.max(0, parseInt(s.total, 10) || 0);
     s.reg = s.reg || iso(new Date());
     s.group = String(s.group || "").trim();
     s.status = s.status || "";
@@ -1520,14 +1861,33 @@ dialog input, dialog select, dialog textarea {
       delete copyStudent.att[dateStr];
     }
 
+    // Exception is purely a cosmetic calendar date color: do not alter any S1-S8 icons or sessDates links
+    if(newMark === "E"){
+      return;
+    }
+
+    var matchedSlot = null;
     for(var n = 1; n <= 8; n++){
       var k = String(n);
       if(copyStudent.sessDates[k] === dateStr){
+        matchedSlot = k;
         if(newMark === "P" || newMark === "A"){
           copyStudent.sessions[k] = newMark;
         } else {
+          // Clear the highlight only when the date mark is cleared
           delete copyStudent.sessions[k];
-          delete copyStudent.sessDates[k];
+        }
+      }
+    }
+
+    // If marking Present/Absent on an unlinked date, assign it to the next available S1-S8 slot
+    if(!matchedSlot && (newMark === "P" || newMark === "A")){
+      for(var slot = 1; slot <= 8; slot++){
+        var sk = String(slot);
+        if(!copyStudent.sessDates[sk] && !copyStudent.sessions[sk]){
+          copyStudent.sessDates[sk] = dateStr;
+          copyStudent.sessions[sk] = newMark;
+          break;
         }
       }
     }
@@ -1662,26 +2022,50 @@ dialog input, dialog select, dialog textarea {
   function groups(list){
     var m = {}, o = [];
     list.forEach(function(s){
-      var g = s.group || "";
+      var g = String(s.group || "").trim();
+      if(!g) return;
       if(!m[g]){
         m[g] = [];
         o.push(g);
       }
       m[g].push(s);
     });
-    o.sort(function(a, b){
-      return (a === "" ? 1 : 0) - (b === "" ? 1 : 0) || a.localeCompare(b);
-    });
+    o.sort(function(a, b){ return a.localeCompare(b); });
     return o.map(function(g){ return {name: g, list: m[g]}; });
+  }
+
+  function soloStudents(list){
+    return (list || []).filter(function(s){
+      return !String(s.group || "").trim();
+    }).sort(function(a, b){
+      return (a.name || "").localeCompare(b.name || "");
+    });
+  }
+
+  function getGroupLevel(g){
+    if(!g || !Array.isArray(g.list)) return "";
+    for(var i = 0; i < g.list.length; i++){
+      var st = g.list[i];
+      if(st && st.level) return String(st.level).trim();
+    }
+    return "";
+  }
+
+  function levelBadge(lvl){
+    var clean = String(lvl || "").trim();
+    if(!clean) return "";
+    return '<span class="lvl-badge">' + esc(clean) + "</span>";
   }
 
   function gHead(g, reg, key, col){
     var n = g.list.length;
+    var grpLvl = getGroupLevel(g);
+    var labelText = esc(g.name) + levelBadge(grpLvl);
     var titleHtml = key
-      ? '<button type="button" class="gt" data-gk="' + esc(key) + '" aria-expanded="' + (!col) + '"><span aria-hidden="true">' + (col ? "▸" : "▾") + "</span> " + esc(g.name || "No group") + "</button>"
-      : esc(g.name || "No group");
+      ? '<button type="button" class="gt" data-gk="' + esc(key) + '" aria-expanded="' + (!col) + '"><span aria-hidden="true">' + (col ? "▸" : "▾") + "</span> " + labelText + "</button>"
+      : labelText;
     var bulkHtml = reg
-      ? '<div class="acts"><button type="button" class="btn sm ghost" data-gm="P" data-g="' + esc(g.name) + '">All present</button><button type="button" class="btn sm ghost" data-gm="A" data-g="' + esc(g.name) + '">All absent</button><button type="button" class="btn sm ghost" data-gm="E" data-g="' + esc(g.name) + '">All exception</button></div>'
+      ? '<div class="acts"><button type="button" class="btn sm ghost" data-gm="P" data-g="' + esc(g.name) + '">All present</button><button type="button" class="btn sm ghost" data-gm="A" data-g="' + esc(g.name) + '">All absent</button><button type="button" class="btn sm ghost" data-gm="E" data-g="' + esc(g.name) + '">All exception</button><button type="button" class="btn sm ghost" data-gm="" data-g="' + esc(g.name) + '">Clear all</button></div>'
       : "";
     return '<div class="gh"><h3>' + titleHtml + '<span class="sub">' + n + (n === 1 ? " student" : " students") + "</span></h3>" + bulkHtml + "</div>";
   }
@@ -1791,6 +2175,7 @@ dialog input, dialog select, dialog textarea {
     renderReg(date);
     renderStu();
     renderCal();
+    renderSched();
     renderArch();
     $("mode").textContent = cloudHooks
       ? "Synced in real time with Cloud Firestore (tet-class-register) with local browser cache fallback."
@@ -1818,6 +2203,29 @@ dialog input, dialog select, dialog textarea {
 
     var rowf = function(s){
       var v = (s.att || {})[date];
+      var isUngrouped = !String(s.group || "").trim();
+      var soloBadge = isUngrouped ? levelBadge(s.level) : "";
+      if(isUngrouped){
+        var isOpen = !!expandedUngrouped[s.id];
+        return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
+          '<button type="button" class="stu-toggle" data-ug="' + esc(s.id) + '" aria-expanded="' + isOpen + '">' +
+            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + "</span>" +
+          "</button>" +
+          (isOpen
+            ? '<div class="stu-body">' +
+                "<div>" +
+                  '<div class="nm">' + noteBtn(s) + "</div>" +
+                  '<div class="meta"><span>' + esc(s.level) + "</span><span>" + t12(s.time) + "</span>" + pill(s) + tagDay(s, date) + "</div>" +
+                  statBtns(s) +
+                  sessionStrip(s) +
+                "</div>" +
+                '<div class="acts">' +
+                  '<button type="button" class="mk e" data-m="E" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "E") + '" title="Absent, to be made up later">Exception</button>' +
+                "</div>" +
+              "</div>"
+            : "") +
+        "</div>";
+      }
       return '<div class="row ' + esc(s.status || "") + '">' +
         "<div>" +
           '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
@@ -1826,16 +2234,72 @@ dialog input, dialog select, dialog textarea {
           sessionStrip(s) +
         "</div>" +
         '<div class="acts">' +
-          '<button type="button" class="mk p" data-m="P" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "P") + '">Present</button>' +
-          '<button type="button" class="mk a" data-m="A" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "A") + '">Absent</button>' +
           '<button type="button" class="mk e" data-m="E" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "E") + '" title="Absent, to be made up later">Exception</button>' +
         "</div>" +
       "</div>";
     };
 
-    $("regList").innerHTML = groups(list).map(function(g){
-      return gHead(g, true) + g.list.map(rowf).join("");
+    var regGroupsHtml = groups(list).map(function(g){
+      var regKey = "reg|" + g.name;
+      var isExpanded = !!expandedRegGroups[regKey];
+      var col = !isExpanded;
+      return gHead(g, true, regKey, col) + (col ? "" : g.list.map(rowf).join(""));
     }).join("");
+
+    var regSoloList = soloStudents(list);
+    var regSoloHtml = regSoloList.length
+      ? '<div class="gh"><h3>Solo students<span class="sub">' + regSoloList.length + (regSoloList.length === 1 ? " student" : " students") + "</span></h3></div>" + regSoloList.map(rowf).join("")
+      : "";
+
+    $("regList").innerHTML = regGroupsHtml + regSoloHtml;
+  }
+
+  function buildStudentInlineCalendar(s){
+    var m1 = new Date(calM.getFullYear(), calM.getMonth(), 1);
+    var m2 = new Date(calM.getFullYear(), calM.getMonth() + 1, 1);
+    var linkedByDate = {};
+    var sd = s.sessDates || {};
+    var ss = s.sessions || {};
+    for(var n = 1; n <= 8; n++){
+      var k = String(n);
+      if(sd[k] && (ss[k] === "P" || ss[k] === "A")){
+        linkedByDate[sd[k]] = "S" + n;
+      }
+    }
+    var names = {P: "Present", A: "Absent", E: "Exception"};
+
+    function renderMonthCard(dt){
+      var y = dt.getFullYear(), m = dt.getMonth();
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var off = (new Date(y, m, 1).getDay() + 1) % 7;
+      var cells = "", i, d;
+      for(i = 0; i < off; i++) cells += '<div class="dy n"></div>';
+      for(d = 1; d <= daysInMonth; d++){
+        var ds = iso(new Date(y, m, d));
+        var v = (s.att || {})[ds];
+        var sc = (s.days || []).indexOf(dayOf(ds)) > -1;
+        var isReg = !!(s.reg && s.reg === ds);
+        var sBadge = linkedByDate[ds] || "";
+        var ariaLbl = "Edit " + ds + " for " + s.name + (isReg ? ", registered this day" : "") + (v ? ", " + names[v] : sc ? ", scheduled" : "") + (sBadge ? ", linked to " + sBadge : "");
+        cells += '<button type="button" class="dy' + (v ? " " + v : sc ? " s" : "") + '" data-stu-cal-id="' + esc(s.id) + '" data-date="' + esc(ds) + '" aria-label="' + esc(ariaLbl) + '">' +
+          '<span class="dy-top"><span>' + d + "</span>" + (isReg ? '<span class="dy-reg-dot" title="Registered on this date" aria-hidden="true"></span>' : "") + "</span>" +
+          (sBadge ? '<span class="dy-tag">' + esc(sBadge) + "</span>" : "") +
+          "</button>";
+      }
+      return '<div class="cal"><h3 style="margin:0 0 8px;font:700 15px/1.2 var(--hd);color:var(--head)">' + esc(dt.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + '</h3><div class="gd">' +
+        DAYS.map(function(w){ return '<div class="wd">' + w + "</div>"; }).join("") +
+        cells +
+        "</div></div>";
+    }
+
+    return '<div style="grid-column:1 / -1;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)">' +
+      '<div class="ch" style="margin-bottom:8px">' +
+        '<button type="button" class="btn sm ghost" data-stu-nav="-1" aria-label="Previous month">Previous</button>' +
+        '<span style="font-weight:700;font-size:14px;color:var(--head)">' + esc(s.name) + " — " + esc(m1.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + " to " + esc(m2.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + "</span>" +
+        '<button type="button" class="btn sm ghost" data-stu-nav="1" aria-label="Next month">Next</button>' +
+      "</div>" +
+      '<div class="cal2">' + renderMonthCard(m1) + renderMonthCard(m2) + "</div>" +
+    "</div>";
   }
 
   function renderStu(){
@@ -1858,23 +2322,61 @@ dialog input, dialog select, dialog textarea {
 
     var rowf = function(s, dy){
       var exCount = exc(s);
-      return '<div class="row ' + esc(s.status || "") + '">' +
+      var isUngrouped = !(s.group || "").trim();
+      var soloBadge = isUngrouped ? levelBadge(s.level) : "";
+      var ugKey = dy + ":" + s.id;
+      var detailKey = dy + ":" + s.id;
+      if(isUngrouped){
+        var isOpen = !!expandedUngrouped[ugKey];
+        return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
+          '<button type="button" class="stu-toggle" data-ug="' + esc(ugKey) + '" aria-expanded="' + isOpen + '">' +
+            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + "</span>" +
+          "</button>" +
+          (isOpen
+            ? '<div class="stu-body">' +
+                "<div>" +
+                  '<div class="nm">' + noteBtn(s) + "</div>" +
+                  '<div class="meta">' +
+                    "<span>" + esc(s.level) + "</span>" +
+                    "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
+                    "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
+                    (exCount ? "<span>" + exCount + (exCount > 1 ? " exceptions given" : " exception given") + "</span>" : "") +
+                    pill(s) +
+                    tagWeek(s, dy) +
+                    "<span>Registered " + fmtD(s.reg) + "</span>" +
+                  "</div>" +
+                  statBtns(s) +
+                  sessionStrip(s) +
+                "</div>" +
+                '<div class="acts">' +
+                  '<button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button>' +
+                  '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
+                "</div>" +
+                buildStudentInlineCalendar(s) +
+              "</div>"
+            : "") +
+        "</div>";
+      }
+      var isDetailOpen = !!expandedStuDetails[detailKey];
+      return '<div class="row ' + esc(s.status || "") + (isDetailOpen ? " ungrouped-expanded" : "") + '">' +
         "<div>" +
-          '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
-          '<div class="meta">' +
-            "<span>" + esc(s.level) + "</span>" +
-            "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
-            "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
-            (exCount ? "<span>" + exCount + (exCount > 1 ? " exceptions given" : " exception given") + "</span>" : "") +
-            pill(s) +
-            tagWeek(s, dy) +
-            "<span>Registered " + fmtD(s.reg) + "</span>" +
-          "</div>" +
-          statBtns(s) +
-          sessionStrip(s) +
+          '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isDetailOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isDetailOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + noteBtn(s) + "</div>" +
+          (isDetailOpen
+            ? '<div class="meta">' +
+                "<span>" + esc(s.level) + "</span>" +
+                "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
+                "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
+                (exCount ? "<span>" + exCount + (exCount > 1 ? " exceptions given" : " exception given") + "</span>" : "") +
+                pill(s) +
+                tagWeek(s, dy) +
+                "<span>Registered " + fmtD(s.reg) + "</span>" +
+              "</div>" +
+              statBtns(s) +
+              sessionStrip(s) +
+              buildStudentInlineCalendar(s)
+            : "") +
         "</div>" +
         '<div class="acts">' +
-          '<button type="button" class="btn sm" data-a="renew" data-id="' + esc(s.id) + '">Add sessions</button>' +
           '<button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button>' +
           '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
         "</div>" +
@@ -1892,14 +2394,20 @@ dialog input, dialog select, dialog textarea {
         return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
       });
       if(!dl.length) return;
-      var dc = !!collapsed["day:" + dy];
-      out += '<h2 class="dh"><button type="button" class="gt" data-gk="day:' + dy + '" aria-expanded="' + (!dc) + '"><span aria-hidden="true">' + (dc ? "▸" : "▾") + "</span> " + FULL[dy] + '</button><span class="sub">' + dl.length + (dl.length === 1 ? " student" : " students") + "</span></h2>";
+      var dayKey = "day:" + dy;
+      var dc = !expandedDays[dayKey];
+      out += '<h2 class="dh"><button type="button" class="gt" data-gk="' + dayKey + '" aria-expanded="' + (!dc) + '"><span aria-hidden="true">' + (dc ? "▸" : "▾") + "</span> " + FULL[dy] + '</button><span class="sub">' + dl.length + (dl.length === 1 ? " student" : " students") + "</span></h2>";
       if(dc) return;
       groups(dl).forEach(function(g){
         var key = dy + "|" + g.name;
-        var col = !!collapsed[key];
+        var col = !expandedGroups[key];
         out += gHead(g, false, key, col) + (col ? "" : g.list.map(function(s){ return rowf(s, dy); }).join(""));
       });
+      var daySolo = soloStudents(dl);
+      if(daySolo.length){
+        out += '<div class="gh"><h3>Solo students<span class="sub">' + daySolo.length + (daySolo.length === 1 ? " student" : " students") + "</span></h3></div>" +
+          daySolo.map(function(s){ return rowf(s, dy); }).join("");
+      }
     });
 
     $("stuList").innerHTML = out || '<div class="empty">No students have class days set.</div>';
@@ -1911,21 +2419,76 @@ dialog input, dialog select, dialog textarea {
   var calM = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
   var calId = "";
 
-  function renderCal(){
-    var sel = $("cs");
-    var cur = sel.value || calId;
-    var list = students.slice().sort(function(a, b){ return a.name.localeCompare(b.name); });
-    sel.innerHTML = list.map(function(x){
-      return '<option value="' + esc(x.id) + '">' + esc(x.name) + " (" + esc(x.level) + ")</option>";
-    }).join("");
-    if(list.some(function(x){ return x.id === cur; })) sel.value = cur;
-    calId = sel.value;
+  function daysSortKey(s){
+    var ds = Array.isArray(s.days) ? s.days : [];
+    if(!ds.length) return "999";
+    return ds.map(function(d){
+      var idx = DAYS.indexOf(d);
+      return idx < 0 ? 99 : idx;
+    }).sort(function(a, b){ return a - b; }).map(function(n){
+      return n < 10 ? "0" + n : String(n);
+    }).join("-");
+  }
 
-    var s = students.find(function(x){ return x.id === calId; });
-    if(!s){
-      $("calBody").innerHTML = '<div class="empty">Add a student to see their calendar.</div>';
-      return;
+  function renderCal(){
+    var cur = calId;
+    var byCategory = {
+      current: students.filter(function(x){ return !x.status; }),
+      done: students.filter(function(x){ return x.status === "done"; }),
+      repeat: students.filter(function(x){ return x.status === "repeat"; }),
+      left: students.filter(function(x){ return x.status === "left"; })
+    };
+
+    var sortFn = function(a, b){
+      return daysSortKey(a).localeCompare(daysSortKey(b)) ||
+        (a.time || "").localeCompare(b.time || "") ||
+        a.name.localeCompare(b.name);
+    };
+
+    Object.keys(byCategory).forEach(function(k){
+      byCategory[k].sort(sortFn);
+    });
+
+    var allSorted = students.slice().sort(sortFn);
+    if(!cur && allSorted.length){
+      cur = allSorted[0].id;
     }
+
+    var activeCategory = "";
+    if(byCategory.done.some(function(x){ return x.id === cur; })) activeCategory = "done";
+    else if(byCategory.repeat.some(function(x){ return x.id === cur; })) activeCategory = "repeat";
+    else if(byCategory.left.some(function(x){ return x.id === cur; })) activeCategory = "left";
+
+    function fillCatSelect(elId, list, catKey, emptyLabel){
+      var el = $(elId);
+      if(!el) return;
+      var opts = '<option value="">' + esc(emptyLabel) + "</option>" +
+        list.map(function(x){
+          var dayLbl = (x.days && x.days.length) ? (x.days.join(", ") + " · ") : "";
+          return '<option value="' + esc(x.id) + '">' + esc(dayLbl + x.name + " (" + x.level + ")") + "</option>";
+        }).join("");
+      el.innerHTML = opts;
+      el.value = (activeCategory === catKey) ? cur : "";
+    }
+
+    fillCatSelect("csPassed", byCategory.done, "done", "Passed students (" + byCategory.done.length + ")");
+    fillCatSelect("csRepeat", byCategory.repeat, "repeat", "Repeated the level (" + byCategory.repeat.length + ")");
+    fillCatSelect("csLeft", byCategory.left, "left", "Left without completing (" + byCategory.left.length + ")");
+
+    calId = cur;
+
+    var s = students.find(function(x){ return x.id === calId; }) || normalizeStudent({
+      id: "",
+      name: "No student selected",
+      level: LEVELS[0],
+      time: "17:00",
+      days: [],
+      total: 8,
+      reg: "",
+      att: {},
+      sessions: {},
+      sessDates: {}
+    });
 
     var c = {P: 0, A: 0, E: 0};
     var names = {P: "Present", A: "Absent", E: "Exception"};
@@ -1949,11 +2512,12 @@ dialog input, dialog select, dialog textarea {
         var ds = iso(new Date(y, m, d));
         var v = (s.att || {})[ds];
         var sc = (s.days || []).indexOf(dayOf(ds)) > -1;
+        var isReg = !!(s.reg && s.reg === ds);
         var sBadge = linkedByDate[ds] || "";
         if(v) c[v]++;
-        var ariaLbl = "Edit " + ds + (v ? ", " + names[v] : sc ? ", scheduled" : "") + (sBadge ? ", linked to " + sBadge : "");
+        var ariaLbl = "Edit " + ds + (isReg ? ", registered this day" : "") + (v ? ", " + names[v] : sc ? ", scheduled" : "") + (sBadge ? ", linked to " + sBadge : "");
         cells += '<button type="button" class="dy' + (v ? " " + v : sc ? " s" : "") + '" data-date="' + esc(ds) + '" aria-label="' + esc(ariaLbl) + '">' +
-          "<span>" + d + "</span>" +
+          '<span class="dy-top"><span>' + d + "</span>" + (isReg ? '<span class="dy-reg-dot" title="Registered on this date" aria-hidden="true"></span>' : "") + "</span>" +
           (sBadge ? '<span class="dy-tag">' + esc(sBadge) + "</span>" : "") +
           "</button>";
       }
@@ -1964,6 +2528,36 @@ dialog input, dialog select, dialog textarea {
     }
 
     var m2 = new Date(calM.getFullYear(), calM.getMonth() + 1, 1);
+    var FULL_DAYS = {
+      Sat: "Saturday",
+      Sun: "Sunday",
+      Mon: "Monday",
+      Tue: "Tuesday",
+      Wed: "Wednesday",
+      Thu: "Thursday",
+      Fri: "Friday"
+    };
+    var daySectionsHtml = DAYS.map(function(dy){
+      var attending = active().filter(function(st){
+        return Array.isArray(st.days) && st.days.indexOf(dy) > -1;
+      }).sort(function(a, b){
+        return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
+      });
+      var itemsHtml = attending.length
+        ? attending.map(function(st){
+            var isSel = st.id === s.id;
+            return '<li><button type="button" class="cal-stu-btn' + (isSel ? " active" : "") + '" data-pick-stu="' + esc(st.id) + '">' +
+              '<span>' + esc(st.name) + '</span>' +
+              '<span style="color:var(--mute);font-size:12px">' + esc(st.level) + "</span>" +
+              "</button></li>";
+          }).join("")
+        : '<li class="cal-day-empty">No students on this day</li>';
+      return '<div class="cal-day-col">' +
+        '<div class="cal-day-hd"><strong>' + esc(FULL_DAYS[dy]) + "</strong></div>" +
+        '<ul class="cal-day-students">' + itemsHtml + "</ul>" +
+        "</div>";
+    }).join("");
+
     $("calBody").innerHTML =
       '<div class="cal" style="margin-bottom:12px">' +
         '<div class="ch">' +
@@ -1973,6 +2567,7 @@ dialog input, dialog select, dialog textarea {
         "</div>" +
         '<p class="sub" style="margin:0 0 10px">' + esc(s.level) + " · " + esc((s.days || []).join(", ")) + " at " + t12(s.time) + " · " + left(s) + " sessions left</p>" +
         '<p class="sub" style="margin:0 0 8px">All time: ' + cnt(s, "P") + " present, " + cnt(s, "A") + " absent, " + cnt(s, "E") + (cnt(s, "E") === 1 ? " exception" : " exceptions") + " · " + s.total + " sessions paid</p>" +
+        (s.id ? statBtns(s) : "") +
         sessionStrip(s) +
       "</div>" +
       '<div class="cal2">' + mon(calM) + mon(m2) + "</div>" +
@@ -1981,25 +2576,92 @@ dialog input, dialog select, dialog textarea {
         '<span><i class="sw" style="background:var(--bad-bg);border-color:var(--bad)"></i>Absent (' + c.A + ")</span>" +
         '<span><i class="sw" style="background:var(--ex-bg);border-color:var(--ex)"></i>Exception (' + c.E + ")</span>" +
         '<span><i class="sw" style="border-style:dashed"></i>Scheduled, not marked</span>' +
-      "</div>";
+        '<span><i class="dy-reg-dot" style="display:inline-block;margin-right:6px;vertical-align:1px"></i>Registered date</span>' +
+      "</div>" +
+      '<div class="cal-day-list" aria-label="Students by day of the week starting Saturday">' + daySectionsHtml + "</div>";
   }
 
   function dayDlg(ds){
     var s = students.find(function(x){ return x.id === calId; });
     if(!s) return;
     var v = (s.att || {})[ds] || "";
+    var sd = s.sessDates || {};
+    var ss = s.sessions || {};
+    var linkedSlot = "";
+    for(var n = 1; n <= 8; n++){
+      if(sd[String(n)] === ds){
+        linkedSlot = String(n);
+        break;
+      }
+    }
+
+    // Automatically fill in the next session slot if an earlier session was already marked
+    var autoSelectedSlot = linkedSlot;
+    if(!autoSelectedSlot){
+      var highestMarked = 0;
+      for(var mIdx = 1; mIdx <= 8; mIdx++){
+        var mk = String(mIdx);
+        if(ss[mk] === "P" || ss[mk] === "A" || sd[mk]){
+          highestMarked = mIdx;
+        }
+      }
+      if(highestMarked > 0){
+        var nextSlot = Math.min(8, highestMarked + 1);
+        autoSelectedSlot = String(nextSlot);
+      } else {
+        autoSelectedSlot = "1";
+      }
+    }
+
+    var sessionOptions = '<option value="">None / Auto</option>';
+    for(var idx = 1; idx <= 8; idx++){
+      var stMark = ss[String(idx)] || "";
+      var stText = stMark === "P" ? " (Present)" : stMark === "A" ? " (Absent)" : "";
+      sessionOptions += '<option value="' + idx + '"' + (autoSelectedSlot === String(idx) ? " selected" : "") + '>Session S' + idx + esc(stText) + "</option>";
+    }
+
     ask(
       fmtD(ds) + " (" + dayOf(ds) + ")",
       s.name,
+      '<label for="d2calSess" style="margin-top:0">Session number for this date</label>' +
+      '<select id="d2calSess" style="margin-bottom:12px">' + sessionOptions + "</select>" +
       '<div class="acts" style="justify-content:flex-start">' +
-        '<button type="button" class="mk p" data-set="P" aria-pressed="' + (v === "P") + '">Present</button>' +
-        '<button type="button" class="mk a" data-set="A" aria-pressed="' + (v === "A") + '">Absent</button>' +
+        '<button type="button" class="mk p" data-set="P" aria-pressed="' + (v === "P") + '" style="background:var(--gr-bg);color:var(--gr);border-color:var(--gr)">Present</button>' +
+        '<button type="button" class="mk a" data-set="A" aria-pressed="' + (v === "A") + '" style="background:var(--bad-bg);color:var(--bad);border-color:var(--bad)">Absent</button>' +
         '<button type="button" class="mk e" data-set="E" aria-pressed="' + (v === "E") + '">Exception</button>' +
         '<button type="button" class="mk" data-set="">Clear</button>' +
       "</div>",
-      "Close",
+      "",
       function(){ return true; }
     );
+
+    $("d2in").onchange = function(e){
+      if(!e.target || e.target.id !== "d2calSess") return;
+      var chosenSlot = e.target.value;
+      var latest = students.find(function(x){ return x.id === calId; });
+      if(!latest) return;
+      var c = cloneData(latest);
+      c.sessions = c.sessions || {};
+      c.sessDates = c.sessDates || {};
+      c.att = c.att || {};
+
+      for(var slot = 1; slot <= 8; slot++){
+        var sk = String(slot);
+        if(c.sessDates[sk] === ds && sk !== chosenSlot){
+          delete c.sessDates[sk];
+          delete c.sessions[sk];
+        }
+      }
+
+      if(chosenSlot){
+        var markForSlot = (c.att[ds] === "P" || c.att[ds] === "A") ? c.att[ds] : (c.sessions[chosenSlot] || "P");
+        c.sessDates[chosenSlot] = ds;
+        c.sessions[chosenSlot] = markForSlot;
+        c.att[ds] = markForSlot;
+      }
+
+      save(c);
+    };
 
     $("d2in").onclick = function(e){
       var b = e.target.closest("button[data-set]");
@@ -2007,13 +2669,65 @@ dialog input, dialog select, dialog textarea {
       var latest = students.find(function(x){ return x.id === calId; });
       if(!latest) return;
       var c = cloneData(latest);
-      applyMarkToDateAndSync(c, ds, b.getAttribute("data-set") || "");
+      var chosenMark = b.getAttribute("data-set") || "";
+      var chosenSlot = ($("d2calSess") && $("d2calSess").value) || "";
+
+      applyMarkToDateAndSync(c, ds, chosenMark);
+
+      if(chosenSlot && (chosenMark === "P" || chosenMark === "A")){
+        for(var other = 1; other <= 8; other++){
+          var ok = String(other);
+          if(ok !== chosenSlot && c.sessDates[ok] === ds){
+            delete c.sessDates[ok];
+            delete c.sessions[ok];
+          }
+        }
+        c.sessDates[chosenSlot] = ds;
+        c.sessions[chosenSlot] = chosenMark;
+      } else if(!chosenMark){
+        for(var sNum = 1; sNum <= 8; sNum++){
+          var sKey = String(sNum);
+          if(c.sessDates[sKey] === ds){
+            delete c.sessDates[sKey];
+            delete c.sessions[sKey];
+          }
+        }
+      }
+
       save(c);
       if($("dlg2").open) $("dlg2").close();
     };
   }
 
   function archRow(s){
+    var isUngrouped = !(s.group || "").trim();
+    var soloBadge = isUngrouped ? levelBadge(s.level) : "";
+    if(isUngrouped){
+      var ugKey = "arch:" + s.id;
+      var isOpen = !!expandedUngrouped[ugKey];
+      return '<div class="row ' + esc(s.status) + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
+        '<button type="button" class="stu-toggle" data-ug="' + esc(ugKey) + '" aria-expanded="' + isOpen + '">' +
+          '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + "</span>" +
+        "</button>" +
+        (isOpen
+          ? '<div class="stu-body">' +
+              "<div>" +
+                '<div class="nm">' + noteBtn(s) + "</div>" +
+                '<div class="meta">' +
+                  "<span>" + esc(s.level) + "</span>" +
+                  "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
+                  "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
+                  "<span>Registered " + fmtD(s.reg) + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<div class="acts">' +
+                '<button type="button" class="btn sm ghost" data-s="' + esc(s.status) + '" data-id="' + esc(s.id) + '">Move back to active students</button>' +
+                '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
+              "</div>" +
+            "</div>"
+          : "") +
+      "</div>";
+    }
     return '<div class="row ' + esc(s.status) + '">' +
       "<div>" +
         '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
@@ -2040,11 +2754,277 @@ dialog input, dialog select, dialog textarea {
       var l = students.filter(function(s){ return s.status === cfg[0]; }).sort(function(a, b){
         return a.name.localeCompare(b.name);
       });
+      var archGroupsHtml = groups(l).map(function(g){ return gHead(g, false) + g.list.map(archRow).join(""); }).join("");
+      var archSoloList = soloStudents(l);
+      var archSoloHtml = archSoloList.length
+        ? '<div class="gh"><h3>Solo students<span class="sub">' + archSoloList.length + (archSoloList.length === 1 ? " student" : " students") + "</span></h3></div>" + archSoloList.map(archRow).join("")
+        : "";
       $(cfg[1]).innerHTML = l.length
-        ? groups(l).map(function(g){ return gHead(g, false) + g.list.map(archRow).join(""); }).join("")
+        ? (archGroupsHtml + archSoloHtml)
         : '<div class="empty">' + esc(cfg[4]) + "</div>";
       $(cfg[2]).textContent = cfg[3] + " (" + l.length + ")";
     });
+  }
+
+  // Build 30-minute timetable slots starting at 10:00 AM through 12:00 AM (midnight)
+  function scheduleSlots(){
+    var slots = [];
+    for(var mins = 10 * 60; mins <= 24 * 60; mins += 30){
+      slots.push(mins);
+    }
+    return slots;
+  }
+
+  function formatSlotLabel(totalMins){
+    var wrapped = ((totalMins % (24 * 60)) + (24 * 60)) % (24 * 60);
+    var h24 = Math.floor(wrapped / 60);
+    var min = wrapped % 60;
+    var suffix = h24 < 12 ? "AM" : "PM";
+    var h12 = h24 % 12 || 12;
+    return h12 + ":" + (min < 10 ? "0" : "") + min + " " + suffix;
+  }
+
+  function parseTimeMinutes(timeStr){
+    var parts = String(timeStr || "").split(":");
+    var h = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    if(isNaN(h)) return null;
+    if(isNaN(m)) m = 0;
+    var mins = h * 60 + m;
+    if(mins === 0) mins = 24 * 60;
+    return mins;
+  }
+
+  function formatMinutes12(totalMins){
+    return formatSlotLabel(totalMins);
+  }
+
+  function studentSlotIndex(timeStr, slots){
+    var mins = parseTimeMinutes(timeStr);
+    if(mins === null) return -1;
+    var slotMins = Math.floor(mins / 30) * 30;
+    return slots.indexOf(slotMins);
+  }
+
+  function sessionDurationMinutes(studentObj, allActiveStudents){
+    var grpName = String((studentObj && studentObj.group) || "").trim();
+    if(!grpName){
+      return 60;
+    }
+    var groupCount = allActiveStudents.filter(function(st){
+      return String(st.group || "").trim().toLowerCase() === grpName.toLowerCase();
+    }).length;
+    if(groupCount === 3 || groupCount === 4){
+      return 90;
+    }
+    return 60;
+  }
+
+  var SCHEDULE_PALETTE = [
+    {bg: "rgba(10, 87, 242, 0.14)", border: "#0A57F2"},
+    {bg: "rgba(27, 127, 75, 0.15)", border: "#1B7F4B"},
+    {bg: "rgba(194, 65, 12, 0.15)", border: "#C2410C"},
+    {bg: "rgba(124, 58, 237, 0.15)", border: "#7C3AED"},
+    {bg: "rgba(13, 148, 136, 0.15)", border: "#0D9488"},
+    {bg: "rgba(219, 39, 119, 0.15)", border: "#DB2777"},
+    {bg: "rgba(180, 83, 9, 0.16)", border: "#B45309"},
+    {bg: "rgba(37, 99, 235, 0.14)", border: "#2563EB"}
+  ];
+
+  function scheduleEntityColor(entityKey){
+    var str = String(entityKey || "");
+    var hash = 0;
+    for(var i = 0; i < str.length; i++){
+      hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+    }
+    var idx = Math.abs(hash) % SCHEDULE_PALETTE.length;
+    return SCHEDULE_PALETTE[idx];
+  }
+
+  function renderSched(){
+    var bodyEl = $("schedBody");
+    if(!bodyEl) return;
+
+    var FULL_DAYS = {
+      Sat: "Saturday",
+      Sun: "Sunday",
+      Mon: "Monday",
+      Tue: "Tuesday",
+      Wed: "Wednesday",
+      Thu: "Thursday",
+      Fri: "Friday"
+    };
+
+    var actStudents = active();
+    var slots = scheduleSlots();
+    var offHoursStudents = [];
+
+    // Track starting blocks and covered row ranges per [dayCode]
+    var startsByDayAndRow = {};
+    var coveredRowsByDay = {};
+    DAYS.forEach(function(d){
+      startsByDayAndRow[d] = {};
+      coveredRowsByDay[d] = {};
+    });
+
+    // Group active students by group name (case-insensitive) or keep solo students separate
+    var groupedMap = {};
+    var soloList = [];
+    actStudents.forEach(function(s){
+      var grpRaw = String(s.group || "").trim();
+      if(grpRaw){
+        var grpKey = grpRaw.toLowerCase();
+        if(!groupedMap[grpKey]){
+          groupedMap[grpKey] = {name: grpRaw, members: []};
+        }
+        groupedMap[grpKey].members.push(s);
+      } else {
+        soloList.push(s);
+      }
+    });
+
+    var scheduleEntities = [];
+    Object.keys(groupedMap).forEach(function(gk){
+      var gObj = groupedMap[gk];
+      var members = gObj.members.slice().sort(function(a, b){
+        return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
+      });
+      var primary = members[0];
+      var sharedDays = [];
+      members.forEach(function(m){
+        (Array.isArray(m.days) ? m.days : []).forEach(function(d){
+          if(sharedDays.indexOf(d) < 0) sharedDays.push(d);
+        });
+      });
+      var durMins = (members.length === 3 || members.length === 4) ? 90 : 60;
+      var groupRegs = members.map(function(m){ return m.reg; }).filter(Boolean).sort();
+      scheduleEntities.push({
+        isGroup: true,
+        colorKey: "group:" + gk,
+        title: gObj.name,
+        studentNames: members.map(function(m){ return m.name; }),
+        level: primary ? primary.level : "",
+        time: primary ? primary.time : "",
+        reg: groupRegs.length ? groupRegs[0] : (primary ? primary.reg : ""),
+        days: sharedDays,
+        durMins: durMins
+      });
+    });
+
+    soloList.forEach(function(s){
+      scheduleEntities.push({
+        isGroup: false,
+        colorKey: "solo:" + s.id,
+        title: s.name,
+        studentNames: [s.name],
+        level: s.level,
+        time: s.time,
+        reg: s.reg,
+        days: Array.isArray(s.days) ? s.days : [],
+        durMins: 60
+      });
+    });
+
+    scheduleEntities.forEach(function(ent){
+      var startIdx = studentSlotIndex(ent.time, slots);
+      var sDays = ent.days || [];
+      if(startIdx < 0){
+        if(sDays.length){
+          ent.studentNames.forEach(function(nm){
+            offHoursStudents.push({name: nm});
+          });
+        }
+        return;
+      }
+      var durMins = ent.durMins;
+      var startMins = parseTimeMinutes(ent.time);
+      var endRangeLabel = startMins !== null
+        ? (formatMinutes12(startMins) + " – " + formatMinutes12(startMins + durMins))
+        : t12(ent.time);
+      var cellsNeeded = Math.max(1, Math.ceil(durMins / 30));
+      var spanCount = cellsNeeded >= 2
+        ? Math.min(slots.length - startIdx, cellsNeeded)
+        : 1;
+      var palette = scheduleEntityColor(ent.colorKey);
+
+      sDays.forEach(function(d){
+        if(!startsByDayAndRow[d]) return;
+        if(!startsByDayAndRow[d][startIdx]){
+          startsByDayAndRow[d][startIdx] = [];
+        }
+        startsByDayAndRow[d][startIdx].push({
+          entity: ent,
+          palette: palette,
+          rangeLabel: endRangeLabel,
+          spanCount: spanCount
+        });
+        for(var offset = 1; offset < spanCount; offset++){
+          coveredRowsByDay[d][startIdx + offset] = true;
+        }
+      });
+    });
+
+    var headCells = '<th class="sched-time-col">Time</th>' + DAYS.map(function(d){
+      return "<th>" + esc(FULL_DAYS[d]) + "</th>";
+    }).join("");
+
+    var rowsHtml = slots.map(function(slotMins, rIdx){
+      var isRowMarked = !!markedScheduleSlots[slotMins];
+      var cellsHtml = DAYS.map(function(d){
+        if(coveredRowsByDay[d][rIdx]){
+          return "";
+        }
+        var list = (startsByDayAndRow[d][rIdx] || []).slice().sort(function(a, b){
+          return (a.entity.time || "").localeCompare(b.entity.time || "") || a.entity.title.localeCompare(b.entity.title);
+        });
+        if(!list.length){
+          return '<td class="sched-cell"></td>';
+        }
+        var maxSpan = list.reduce(function(acc, item){
+          return item.spanCount > acc ? item.spanCount : acc;
+        }, 1);
+        var rowSpanAttr = maxSpan > 1 ? (' rowspan="' + maxSpan + '"') : "";
+        var chips = list.map(function(item){
+          var ent = item.entity;
+          var pal = item.palette;
+          var chipStyle = 'background:' + pal.bg + ';border-left-color:' + pal.border + ';';
+          var regLabel = ent.reg ? (" · Reg: " + fmtD(ent.reg)) : "";
+          if(ent.isGroup){
+            return '<div class="sched-chip" style="' + esc(chipStyle) + '">' +
+              '<div class="sched-chip-nm">' + esc(ent.title) + "</div>" +
+              '<div class="sched-chip-meta">' + esc(ent.level) + " · " + esc(item.rangeLabel) + esc(regLabel) + "</div>" +
+              "</div>";
+          }
+          return '<div class="sched-chip" style="' + esc(chipStyle) + '">' +
+            '<div class="sched-chip-nm">' + esc(ent.title) + "</div>" +
+            '<div class="sched-chip-meta">' + esc(ent.level) + " · " + esc(item.rangeLabel) + esc(regLabel) + "</div>" +
+            "</div>";
+        }).join("");
+        return '<td class="sched-cell"' + rowSpanAttr + ">" + chips + "</td>";
+      }).join("");
+
+      return '<tr class="' + (isRowMarked ? "sched-row-marked" : "") + '">' +
+        '<td class="sched-slot-lbl"><div class="sched-slot-head"><span>' + esc(formatSlotLabel(slotMins)) + '</span><button type="button" class="sched-line-btn" data-sched-line="' + slotMins + '" aria-pressed="' + isRowMarked + '">' + (isRowMarked ? "Unhighlight" : "Highlight") + "</button></div></td>" +
+        cellsHtml +
+        "</tr>";
+    }).join("");
+
+    var extraNote = "";
+    if(offHoursStudents.length){
+      extraNote = '<p class="sub" style="margin:10px 0 0">' +
+        offHoursStudents.length + (offHoursStudents.length === 1 ? " active student is" : " active students are") +
+        " scheduled outside 10:00 AM – 12:00 AM." +
+        "</p>";
+    }
+
+    bodyEl.innerHTML =
+      '<div class="sched-wrap">' +
+        '<table class="sched-grid" aria-label="Weekly schedule every 30 minutes from 10:00 AM to 12:00 AM">' +
+          "<thead><tr>" + headCells + "</tr></thead>" +
+          "<tbody>" + rowsHtml + "</tbody>" +
+        "</table>" +
+        extraNote +
+      "</div>";
   }
 
   function noteDlg(id){
@@ -2060,6 +3040,13 @@ dialog input, dialog select, dialog textarea {
   }
 
   function rowAct(e){
+    var ugBtn = e.target.closest("button[data-ug]");
+    if(ugBtn){
+      var ugKey = ugBtn.getAttribute("data-ug");
+      expandedUngrouped[ugKey] = !expandedUngrouped[ugKey];
+      render();
+      return true;
+    }
     var sessBtn = e.target.closest("button[data-sess]");
     if(sessBtn){
       openSessionDialog(sessBtn.getAttribute("data-id"), parseInt(sessBtn.getAttribute("data-sess"), 10));
@@ -2089,7 +3076,9 @@ dialog input, dialog select, dialog textarea {
     $("d2p").textContent = promptText;
     $("d2in").innerHTML = innerHtml;
     $("d2in").onclick = null;
-    $("d2ok").textContent = okLabel;
+    $("d2in").onchange = null;
+    $("d2ok").textContent = okLabel || "";
+    $("d2ok").hidden = !okLabel;
     okFn = fn;
     $("dlg2").showModal();
   }
@@ -2104,7 +3093,6 @@ dialog input, dialog select, dialog textarea {
     $("fl2").value = s ? s.level : LEVELS[0];
     if(!$("fl2").value) $("fl2").value = LEVELS[0];
     $("ft").value = s ? s.time : "17:00";
-    $("fs").value = s ? s.total : 12;
     $("fr").value = s && s.reg ? s.reg : iso(new Date());
     [].forEach.call(document.querySelectorAll("#fd input"), function(inp){
       inp.checked = !!(s && (s.days || []).indexOf(inp.value) > -1);
@@ -2116,15 +3104,37 @@ dialog input, dialog select, dialog textarea {
      Event Listeners
      ========================================================================== */
   function setTab(n){
-    ["reg", "stu", "cal", "ar1", "ar2", "ar3"].forEach(function(id, idx){
+    var secIds = ["reg", "stu", "cal", "sch", "ar1", "ar3", "ar2"];
+    var tabIds = ["t1", "t2", "t3", "t7", "t4", "t6", "t5"];
+    secIds.forEach(function(id, idx){
       $(id).hidden = n !== idx + 1;
-      $("t" + (idx + 1)).setAttribute("aria-selected", String(n === idx + 1));
+      $(tabIds[idx]).setAttribute("aria-selected", String(n === idx + 1));
     });
+    if(n === 2){
+      expandedDays = {};
+      expandedGroups = {};
+      expandedUngrouped = {};
+      renderStu();
+    }
     if(n === 3) renderCal();
+    if(n === 4) renderSched();
   }
 
-  [1, 2, 3, 4, 5, 6].forEach(function(n){
-    $("t" + n).onclick = function(){ setTab(n); };
+  [1, 2, 3, 4, 5, 6, 7].forEach(function(n){
+    var tabMap = {1: "t1", 2: "t2", 3: "t3", 4: "t7", 5: "t4", 6: "t6", 7: "t5"};
+    $(tabMap[n]).onclick = function(){ setTab(n); };
+  });
+
+  $("schedBody").addEventListener("click", function(e){
+    var lineBtn = e.target.closest("button[data-sched-line]");
+    if(!lineBtn) return;
+    var slotKey = lineBtn.getAttribute("data-sched-line");
+    if(markedScheduleSlots[slotKey]){
+      delete markedScheduleSlots[slotKey];
+    } else {
+      markedScheduleSlots[slotKey] = true;
+    }
+    renderSched();
   });
 
   $("date").onchange = render;
@@ -2133,9 +3143,41 @@ dialog input, dialog select, dialog textarea {
   $("fg2").onchange = renderStu;
   $("q").oninput = renderStu;
   $("fl").onchange = renderStu;
-  $("cs").onchange = function(){ calId = this.value; renderCal(); };
+
+  function onCalDropdownChange(selectId){
+    var chosenId = $(selectId) ? $(selectId).value : "";
+    if(!chosenId) return;
+    calId = chosenId;
+    ["csPassed", "csRepeat", "csLeft"].forEach(function(id){
+      if(id !== selectId && $(id)){
+        $(id).value = "";
+      }
+    });
+    renderCal();
+  }
+
+  $("csPassed").onchange = function(){ onCalDropdownChange("csPassed"); };
+  $("csRepeat").onchange = function(){ onCalDropdownChange("csRepeat"); };
+  $("csLeft").onchange = function(){ onCalDropdownChange("csLeft"); };
 
   $("calBody").addEventListener("click", function(e){
+    var statusBtn = e.target.closest("button[data-s]");
+    if(statusBtn){
+      var targetStu = students.find(function(x){ return x.id === statusBtn.getAttribute("data-id"); });
+      if(targetStu){
+        var updatedStu = cloneData(targetStu);
+        var nextStatus = statusBtn.getAttribute("data-s");
+        updatedStu.status = updatedStu.status === nextStatus ? "" : nextStatus;
+        save(updatedStu);
+      }
+      return;
+    }
+    var pickBtn = e.target.closest("button[data-pick-stu]");
+    if(pickBtn){
+      calId = pickBtn.getAttribute("data-pick-stu");
+      renderCal();
+      return;
+    }
     var sessBtn = e.target.closest("button[data-sess]");
     if(sessBtn){
       openSessionDialog(sessBtn.getAttribute("data-id"), parseInt(sessBtn.getAttribute("data-sess"), 10));
@@ -2153,6 +3195,13 @@ dialog input, dialog select, dialog textarea {
   });
 
   $("regList").addEventListener("click", function(e){
+    var gt = e.target.closest("button[data-gk]");
+    if(gt){
+      var gk = gt.getAttribute("data-gk");
+      expandedRegGroups[gk] = !expandedRegGroups[gk];
+      renderReg($("date").value || iso(new Date()));
+      return;
+    }
     if(rowAct(e)) return;
     var gb = e.target.closest("button[data-gm]");
     if(gb){
@@ -2160,7 +3209,7 @@ dialog input, dialog select, dialog textarea {
       var gn = gb.getAttribute("data-g");
       var rg = $("rg").value;
       var all = $("all").checked;
-      var mark = gb.getAttribute("data-gm");
+      var mark = gb.getAttribute("data-gm") || "";
       var tg = active().filter(function(s){
         return (s.group || "") === gn &&
           (all || (s.days || []).indexOf(dayOf(d0)) > -1) &&
@@ -2186,11 +3235,34 @@ dialog input, dialog select, dialog textarea {
   });
 
   $("stuList").addEventListener("click", function(e){
+    var navBtn = e.target.closest("button[data-stu-nav]");
+    if(navBtn){
+      calM = new Date(calM.getFullYear(), calM.getMonth() + parseInt(navBtn.getAttribute("data-stu-nav"), 10), 1);
+      renderStu();
+      return;
+    }
+    var calDateBtn = e.target.closest("button[data-stu-cal-id][data-date]");
+    if(calDateBtn){
+      calId = calDateBtn.getAttribute("data-stu-cal-id");
+      dayDlg(calDateBtn.getAttribute("data-date"));
+      return;
+    }
+    var stuToggle = e.target.closest("button[data-stu-cal-toggle]");
+    if(stuToggle){
+      var dKey = stuToggle.getAttribute("data-stu-cal-toggle");
+      expandedStuDetails[dKey] = !expandedStuDetails[dKey];
+      renderStu();
+      return;
+    }
     if(rowAct(e)) return;
     var gt = e.target.closest("button[data-gk]");
     if(gt){
       var gk = gt.getAttribute("data-gk");
-      collapsed[gk] = !collapsed[gk];
+      if(gk.indexOf("day:") === 0){
+        expandedDays[gk] = !expandedDays[gk];
+      } else {
+        expandedGroups[gk] = !expandedGroups[gk];
+      }
       renderStu();
       return;
     }
@@ -2201,21 +3273,6 @@ dialog input, dialog select, dialog textarea {
     var act = b.getAttribute("data-a");
     if(act === "edit"){
       openForm(s);
-    } else if(act === "renew"){
-      ask(
-        "Add sessions",
-        "How many sessions did " + s.name + " pay for?",
-        '<input type="number" id="d2n" min="1" value="12">',
-        "Add sessions",
-        function(){
-          var n = parseInt($("d2n").value, 10);
-          if(!(n > 0)) return false;
-          var c = cloneData(s);
-          c.total = (c.total || 0) + n;
-          save(c);
-          return true;
-        }
-      );
     } else if(act === "del"){
       ask(
         "Remove student",
@@ -2268,6 +3325,27 @@ dialog input, dialog select, dialog textarea {
   $("add").onclick = function(){ openForm(null); };
   $("cx").onclick = function(){ $("dlg").close(); };
 
+  // Auto-fill level, time, days, and starting date when selecting/typing an existing group for a new student
+  function autoFillFromGroup(groupName){
+    if(editing) return;
+    var g = String(groupName || "").trim().toLowerCase();
+    if(!g) return;
+    var match = students.find(function(s){
+      return String(s.group || "").trim().toLowerCase() === g;
+    });
+    if(!match) return;
+    if(match.level) $("fl2").value = match.level;
+    if(match.time) $("ft").value = match.time;
+    if(match.reg) $("fr").value = match.reg;
+    var mDays = Array.isArray(match.days) ? match.days : [];
+    [].forEach.call(document.querySelectorAll("#fd input"), function(inp){
+      inp.checked = mDays.indexOf(inp.value) > -1;
+    });
+  }
+
+  $("fg").addEventListener("input", function(){ autoFillFromGroup(this.value); });
+  $("fg").addEventListener("change", function(){ autoFillFromGroup(this.value); });
+
   $("sv").onclick = function(){
     var names = $("fn").value.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
     var name = names[0] || "";
@@ -2290,7 +3368,7 @@ dialog input, dialog select, dialog textarea {
     baseObj.level = $("fl2").value;
     baseObj.time = $("ft").value || "17:00";
     baseObj.days = days;
-    baseObj.total = Math.max(0, parseInt($("fs").value, 10) || 0);
+    baseObj.total = editing ? (editing.total || 8) : 8;
     baseObj.reg = $("fr").value || iso(new Date());
     baseObj.group = $("fg").value.trim();
 
@@ -2492,9 +3570,9 @@ dialog input, dialog select, dialog textarea {
     var country = guessCountry(tz);
     var city = tz.split("/").slice(1).join(" / ").replace(/_/g, " ");
     if(city && city.toLowerCase() !== country.toLowerCase()){
-      return country + " — " + city + " (" + tz + ")";
+      return country + " — " + city;
     }
-    return country + " (" + tz + ")";
+    return country;
   }
 
   var allZones = Object.keys(ZONE_TO_COUNTRY);
@@ -2511,8 +3589,8 @@ dialog input, dialog select, dialog textarea {
   if(allZones.indexOf("UTC") < 0) allZones.push("UTC");
 
   var ZL = {};
-  var zTz = "Europe/London";
-  var zName = formatZoneOption(zTz);
+  var zTz = "";
+  var zName = "";
 
   allZones.forEach(function(tz){
     var label = formatZoneOption(tz);
@@ -2529,15 +3607,48 @@ dialog input, dialog select, dialog textarea {
     for(var i = 0; i < keys.length; i++){
       if(keys[i].toLowerCase() === lower) return {label: keys[i], tz: ZL[keys[i]]};
     }
+    // Prioritize matching country names directly (e.g. "Egypt", "Saudi Arabia", "United States", "UK")
+    var countryAlias = {
+      "usa": "United States",
+      "us": "United States",
+      "uk": "United Kingdom",
+      "britain": "United Kingdom",
+      "great britain": "United Kingdom",
+      "uae": "United Arab Emirates",
+      "ksa": "Saudi Arabia",
+      "saudi": "Saudi Arabia"
+    };
+    var normalizedCountry = countryAlias[lower] || lower;
+    var countryExact = keys.find(function(k){
+      var cName = guessCountry(ZL[k]).toLowerCase();
+      return cName === normalizedCountry;
+    });
+    if(countryExact) return {label: countryExact, tz: ZL[countryExact]};
+
+    var countryStarts = keys.find(function(k){
+      var cName = guessCountry(ZL[k]).toLowerCase();
+      return cName.indexOf(normalizedCountry) === 0;
+    });
+    if(countryStarts) return {label: countryStarts, tz: ZL[countryStarts]};
+
     var match = keys.find(function(k){ return k.toLowerCase().indexOf(lower) > -1; });
     if(match) return {label: match, tz: ZL[match]};
     return null;
   }
 
   var sortedZoneLabels = allZones.map(formatZoneOption).sort(function(a, b){ return a.localeCompare(b); });
-  $("zl").innerHTML = sortedZoneLabels.map(function(lbl){
-    return '<option value="' + esc(lbl) + '">';
-  }).join("");
+  function renderZoneOptions(filterText){
+    var q = String(filterText || "").trim().toLowerCase();
+    var matches = q
+      ? sortedZoneLabels.filter(function(lbl){
+          return lbl.toLowerCase().indexOf(q) > -1;
+        })
+      : sortedZoneLabels;
+    $("zl").innerHTML = matches.slice(0, 60).map(function(lbl){
+      return '<option value="' + esc(lbl) + '">';
+    }).join("");
+  }
+  renderZoneOptions("");
 
   try{
     var savedZone = JSON.parse(localStorage.getItem(ZONE_STORAGE_KEY) || "null");
@@ -2549,7 +3660,11 @@ dialog input, dialog select, dialog textarea {
 
   function persistZoneSetting(){
     try{
-      localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
+      if(zTz){
+        localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
+      } else {
+        localStorage.removeItem(ZONE_STORAGE_KEY);
+      }
     }catch(e){}
     if(cloudHooks && typeof cloudHooks.saveSettings === "function"){
       cloudHooks.saveSettings({n: zName, tz: zTz});
@@ -2557,6 +3672,7 @@ dialog input, dialog select, dialog textarea {
   }
 
   function zf(tz){
+    if(!tz) return {t: "--:--:--", d: ""};
     var d = new Date();
     var off = "";
     var t = d.toLocaleTimeString("en-GB", {
@@ -2594,15 +3710,24 @@ dialog input, dialog select, dialog textarea {
 
   $("zp").value = zName;
   $("zp").addEventListener("input", function(){
-    var found = resolveZone(this.value);
-    if(found){
-      zTz = found.tz;
-      zName = found.label;
+    var typed = String(this.value || "");
+    renderZoneOptions(typed);
+    if(!typed.trim()){
+      zTz = "";
+      zName = "";
       persistZoneSetting();
       tick();
     }
   });
   $("zp").addEventListener("change", function(){
+    if(!String(this.value || "").trim()){
+      zTz = "";
+      zName = "";
+      this.value = "";
+      persistZoneSetting();
+      tick();
+      return;
+    }
     var found = resolveZone(this.value);
     if(found){
       zTz = found.tz;
@@ -2610,6 +3735,20 @@ dialog input, dialog select, dialog textarea {
       this.value = zName;
       persistZoneSetting();
       tick();
+    } else {
+      zTz = "";
+      zName = "";
+      this.value = "";
+      persistZoneSetting();
+      tick();
+    }
+  });
+  $("zp").addEventListener("focus", function(){ this.select(); });
+  $("zp").addEventListener("blur", function(){
+    if(!String(this.value || "").trim()){
+      this.value = "";
+    } else if(!zName){
+      this.value = "";
     } else {
       this.value = zName;
     }
@@ -2678,6 +3817,70 @@ dialog input, dialog select, dialog textarea {
   });
 
   students = lsGet();
+  if(!students.length){
+    var todayStr = iso(new Date());
+    var todayDay = dayOf(todayStr);
+    var otherDay = todayDay === "Sat" ? "Tue" : "Sat";
+    students = [
+      normalizeStudent({
+        id: "demo_s1",
+        name: "Youssef Hassan",
+        group: "Evening A1.1 Group",
+        level: "A1.1",
+        time: "18:00",
+        days: [todayDay, "Mon", "Wed"],
+        total: 8,
+        reg: todayStr,
+        att: {},
+        sessions: {"1": "P", "2": "P"},
+        sessDates: {},
+        notes: {info: "Prefers evening speaking drills.", good: "Strong vocabulary retention.", bad: ""}
+      }),
+      normalizeStudent({
+        id: "demo_s2",
+        name: "Salma El-Masry",
+        group: "Evening A1.1 Group",
+        level: "A1.1",
+        time: "18:00",
+        days: [todayDay, "Mon", "Wed"],
+        total: 8,
+        reg: todayStr,
+        att: {},
+        sessions: {"1": "P", "2": "A"},
+        sessDates: {},
+        notes: {info: "", good: "Great pronunciation.", bad: "Sometimes joins 5 minutes late."}
+      }),
+      normalizeStudent({
+        id: "demo_s3",
+        name: "Omar Khalil",
+        group: "Morning B1.2 Group",
+        level: "B1.2",
+        time: "10:30",
+        days: [otherDay, "Thu"],
+        total: 8,
+        reg: todayStr,
+        att: {},
+        sessions: {"1": "P"},
+        sessDates: {},
+        notes: {info: "Preparing for IELTS.", good: "Confident presenter.", bad: ""}
+      }),
+      normalizeStudent({
+        id: "demo_s4",
+        name: "Nourhan Adel",
+        group: "Morning B1.2 Group",
+        level: "B1.2",
+        time: "10:30",
+        days: [otherDay, "Thu"],
+        total: 8,
+        reg: todayStr,
+        att: {},
+        sessions: {"1": "P", "2": "P", "3": "P"},
+        sessDates: {},
+        notes: {info: "", good: "Consistent homework completion.", bad: ""}
+      })
+    ];
+    lsSet();
+  }
   render();
   tick();
   setInterval(tick, 1000);

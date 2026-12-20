@@ -38,6 +38,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #071433;
     --surface: #0B1F4D;
     --ink: #EAF1FF;
@@ -60,7 +61,12 @@
   }
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #071433;
   --surface: #0B1F4D;
   --ink: #EAF1FF;
@@ -177,32 +183,19 @@ dialog[open]::backdrop {
   animation: themeSpinSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body,
-  header,
-  .clk,
-  .stat,
-  .row,
-  .cal,
-  .cal-day-col,
-  .sched-wrap,
-  .theme-fab,
-  input,
-  select,
-  textarea,
-  .btn,
-  .mk,
-  .dh,
-  main > section:not([hidden]),
-  dialog[open],
-  dialog[open]::backdrop,
-  .theme-fab.is-switching svg {
-    animation: none !important;
-    transition: none !important;
-  }
+/* Full-viewport ambient falling snow behind the register */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 main {
+  position: relative;
+  z-index: 1;
   max-width: 980px;
   margin: 0 auto;
   padding: 20px 16px 64px;
@@ -793,6 +786,7 @@ input, select, textarea {
 .stu-toggle-left {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -884,11 +878,31 @@ input, select, textarea {
   border: 1px solid var(--teal);
 }
 
+/* Session time badge displayed next to student names */
+.sess-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font: 600 12px/1.2 var(--bd);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .lvl-badge {
     color: var(--gold);
     border-color: var(--gold);
     background: rgba(242, 186, 29, 0.14);
+  }
+  :root:not([data-theme="light"]) .sess-time {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    border-color: var(--line);
   }
 }
 
@@ -896,6 +910,12 @@ input, select, textarea {
   color: var(--gold);
   border-color: var(--gold);
   background: rgba(242, 186, 29, 0.14);
+}
+
+:root[data-theme="dark"] .sess-time {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  border-color: var(--line);
 }
 
 .acts {
@@ -1426,109 +1446,287 @@ input, select, textarea {
 }
 
 /* ==========================================================================
-   Schedule Tab
+   Schedule Tab (Compact Spreadsheet-Style Timetable with 3D Depth)
    ========================================================================== */
 .sched-wrap {
   width: 100%;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
+  border-radius: 14px;
+  padding: 12px;
+  perspective: 1200px;
+  box-shadow:
+    0 14px 30px rgba(7, 20, 51, 0.14),
+    0 3px 0 rgba(10, 87, 242, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .sched-grid {
   width: 100%;
-  min-width: 780px;
-  border-collapse: collapse;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 3px;
   table-layout: fixed;
+  font-family: var(--bd);
+  transform-style: preserve-3d;
 }
 
 .sched-grid th,
 .sched-grid td {
-  border: 1px solid var(--line);
-  vertical-align: top;
-  padding: 4px;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  padding: 0;
+  vertical-align: middle;
 }
 
 .sched-grid thead th {
-  background: var(--teal);
-  color: var(--teal-ink);
-  font: 700 13px/1.2 var(--hd);
-  padding: 8px 6px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  color: var(--ink);
+  font: 700 12.5px/1.2 var(--hd);
+  padding: 8px 4px;
   text-align: center;
   position: sticky;
   top: 0;
   z-index: 2;
+  border-bottom: 2px solid #1f2937;
+  box-shadow:
+    0 4px 0 rgba(11, 31, 77, 0.16),
+    0 6px 12px rgba(7, 20, 51, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .sched-time-col {
-  width: 145px;
+  width: 76px;
 }
 
 .sched-slot-lbl {
-  background: var(--bg);
+  width: 76px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
   color: var(--mute);
-  font: 600 12px/1.2 var(--bd);
+  text-align: right;
   white-space: nowrap;
-  padding: 6px !important;
+  height: 36px;
+  box-shadow: inset -2px 0 4px rgba(7, 20, 51, 0.06);
 }
 
-.sched-slot-head {
+.sched-time-btn {
+  width: 100%;
+  height: 100%;
+  min-height: 36px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 6px;
-}
-
-.sched-line-btn {
-  border: 1px solid var(--gold);
-  background: rgba(242, 186, 29, 0.14);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 2px 7px;
-  font: 600 10px/1.2 var(--bd);
+  justify-content: flex-end;
+  padding: 0 7px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 600 11px/1 var(--bd);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-.sched-row-marked .sched-slot-lbl,
-.sched-row-marked .sched-cell {
-  background: rgba(242, 186, 29, 0.16);
+.sched-time-btn:hover {
+  background: rgba(10, 87, 242, 0.08);
+  color: var(--teal);
+}
+
+.sched-row-marked .sched-slot-lbl {
+  background: rgba(242, 186, 29, 0.32);
+  color: var(--ink);
+}
+
+.sched-row-marked .sched-empty {
+  background: rgba(242, 186, 29, 0.22);
 }
 
 .sched-cell {
-  height: 44px;
-  background: var(--surface);
+  height: 18px;
+  padding: 0;
+  vertical-align: middle;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.sched-chip {
-  border-left: 4px solid var(--teal);
-  border-radius: 6px;
-  padding: 5px 7px;
-  margin-bottom: 3px;
-  color: var(--ink);
-  font-size: 12px;
-  line-height: 1.25;
+.sched-empty {
+  background: #f1f5f9;
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
 }
 
-.sched-chip:last-child {
-  margin-bottom: 0;
+.sched-cell[rowspan] {
+  position: relative;
+  transform: translateZ(6px);
+  box-shadow:
+    0 5px 0 rgba(15, 23, 42, 0.16),
+    0 8px 16px rgba(7, 20, 51, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.12);
 }
 
-.sched-chip-nm {
-  font-weight: 700;
+.sched-cell[rowspan]:hover {
+  transform: translateY(-2px) translateZ(12px);
+  z-index: 3;
+  box-shadow:
+    0 8px 0 rgba(15, 23, 42, 0.2),
+    0 14px 24px rgba(7, 20, 51, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.15);
 }
 
-.sched-chip-meta {
+.sched-block {
+  padding: 4px 6px;
+  line-height: 1.18;
   font-size: 11px;
-  color: var(--mute);
-  margin-top: 2px;
+  text-align: left;
+  vertical-align: middle;
+  word-break: break-word;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer;
 }
 
-.sched-split-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
+.sched-block:hover {
+  filter: brightness(0.97);
+}
+
+.sched-block-nm {
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 5px;
+}
+
+.sched-block-time {
+  font-weight: 600;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.sched-block-lvl {
+  font-weight: 500;
+  font-size: 10.5px;
+  opacity: 0.92;
+  margin-top: 1px;
+}
+
+.sched-block-reg {
+  font-weight: 400;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.sched-footer-row .sched-slot-lbl {
+  height: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 7px;
+  text-align: right;
+  font: 700 11px/22px var(--bd);
+  font-variant-numeric: tabular-nums;
+}
+
+.sched-footer-row .sched-empty {
+  height: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sched-wrap {
+    box-shadow:
+      0 18px 36px rgba(2, 8, 23, 0.55),
+      0 4px 0 rgba(4, 12, 34, 0.9),
+      inset 0 1px 0 rgba(167, 180, 208, 0.16);
+  }
+  :root:not([data-theme="light"]) .sched-grid th,
+  :root:not([data-theme="light"]) .sched-grid td {
+    border-color: #334a7e;
+  }
+  :root:not([data-theme="light"]) .sched-grid thead th {
+    border-bottom-color: #4c68a8;
+    box-shadow:
+      0 4px 0 rgba(3, 10, 28, 0.8),
+      0 8px 16px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  :root:not([data-theme="light"]) .sched-empty {
+    background: #06112b;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  }
+  :root:not([data-theme="light"]) .sched-cell[rowspan] {
+    box-shadow:
+      0 5px 0 rgba(2, 8, 23, 0.72),
+      0 10px 18px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  }
+  :root:not([data-theme="light"]) .sched-block {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  :root:not([data-theme="light"]) .sched-row-marked .sched-slot-lbl {
+    background: rgba(242, 186, 29, 0.25);
+  }
+  :root:not([data-theme="light"]) .sched-row-marked .sched-empty {
+    background: rgba(242, 186, 29, 0.16);
+  }
+  :root:not([data-theme="light"]) .sched-time-btn:hover {
+    background: rgba(242, 186, 29, 0.14);
+    color: var(--gold);
+  }
+}
+
+:root[data-theme="dark"] .sched-wrap {
+  box-shadow:
+    0 18px 36px rgba(2, 8, 23, 0.55),
+    0 4px 0 rgba(4, 12, 34, 0.9),
+    inset 0 1px 0 rgba(167, 180, 208, 0.16);
+}
+
+:root[data-theme="dark"] .sched-grid th,
+:root[data-theme="dark"] .sched-grid td {
+  border-color: #334a7e;
+}
+
+:root[data-theme="dark"] .sched-grid thead th {
+  border-bottom-color: #4c68a8;
+  box-shadow:
+    0 4px 0 rgba(3, 10, 28, 0.8),
+    0 8px 16px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .sched-empty {
+  background: #06112b;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .sched-cell[rowspan] {
+  box-shadow:
+    0 5px 0 rgba(2, 8, 23, 0.72),
+    0 10px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .sched-block {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .sched-row-marked .sched-slot-lbl {
+  background: rgba(242, 186, 29, 0.25);
+}
+
+:root[data-theme="dark"] .sched-row-marked .sched-empty {
+  background: rgba(242, 186, 29, 0.16);
+}
+
+:root[data-theme="dark"] .sched-time-btn:hover {
+  background: rgba(242, 186, 29, 0.14);
+  color: var(--gold);
 }
 
 .empty {
@@ -1538,6 +1736,114 @@ input, select, textarea {
   padding: 20px;
   text-align: center;
   color: var(--mute);
+}
+
+/* ==========================================================================
+   Dialogs / Modals & Form Controls
+   ========================================================================== */
+dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--teal);
+  border-radius: 14px;
+  padding: 22px 24px;
+  width: min(520px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(7, 20, 51, 0.35);
+}
+
+dialog h2 {
+  margin: 0 0 14px;
+  color: var(--head);
+  font: 700 22px/1.2 var(--hd);
+}
+
+dialog label {
+  display: block;
+  font: 600 14px/1.3 var(--bd);
+  color: var(--ink);
+  margin: 14px 0 6px;
+}
+
+dialog input:not([type="checkbox"]):not([type="radio"]),
+dialog select,
+dialog textarea {
+  width: 100%;
+  display: block;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+dialog input::placeholder,
+dialog textarea::placeholder {
+  color: var(--mute);
+  opacity: 0.9;
+}
+
+dialog .acts {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .g2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.days label {
+  margin: 0;
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.days input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.days span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 14px/1.2 var(--bd);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.days label:hover span {
+  border-color: var(--teal);
 }
 
 .days input:checked + span {
@@ -1659,6 +1965,7 @@ input, select, textarea {
 </style>
 </head>
 <body>
+<canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 <main>
   <header>
     <div class="brand-lockup">
@@ -1898,6 +2205,38 @@ input, select, textarea {
     var h = parseInt(p[0], 10) || 0;
     var min = p[1] || "00";
     return (h % 12 || 12) + ":" + min + (h < 12 ? " AM" : " PM");
+  }
+
+  function formatMinutes12(totalMins){
+    var wrapped = ((totalMins % (24 * 60)) + (24 * 60)) % (24 * 60);
+    var h24 = Math.floor(wrapped / 60);
+    var min = wrapped % 60;
+    var suffix = h24 < 12 ? "AM" : "PM";
+    var h12 = h24 % 12 || 12;
+    return h12 + ":" + (min < 10 ? "0" : "") + min + " " + suffix;
+  }
+
+  function getSessionDurationMinutes(studentObj){
+    if(!studentObj) return 60;
+    var grpName = String(studentObj.group || "").trim().toLowerCase();
+    if(!grpName) return 60;
+    var count = students.filter(function(st){
+      return !st.status && String(st.group || "").trim().toLowerCase() === grpName;
+    }).length;
+    return (count === 3 || count === 4) ? 90 : 60;
+  }
+
+  function formatSessionRange(timeStr, durationMins){
+    var startMins = parseTimeMinutes(timeStr);
+    if(startMins === null) return t12(timeStr);
+    var dur = durationMins || 60;
+    return formatMinutes12(startMins) + " – " + formatMinutes12(startMins + dur);
+  }
+
+  function sessionTimeBadge(s, durationMins){
+    if(!s || !s.time) return "";
+    var dur = durationMins || getSessionDurationMinutes(s);
+    return '<span class="sess-time" title="Session time">' + esc(formatSessionRange(s.time, dur)) + "</span>";
   }
 
   function fmtD(d){
@@ -2413,11 +2752,12 @@ input, select, textarea {
       var v = (s.att || {})[date];
       var isUngrouped = !String(s.group || "").trim();
       var soloBadge = isUngrouped ? levelBadge(s.level) : "";
+      var timeBadge = sessionTimeBadge(s);
       if(isUngrouped){
         var isOpen = !!expandedUngrouped[s.id];
         return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
           '<button type="button" class="stu-toggle" data-ug="' + esc(s.id) + '" aria-expanded="' + isOpen + '">' +
-            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + "</span>" +
+            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + timeBadge + "</span>" +
           "</button>" +
           (isOpen
             ? '<div class="stu-body">' +
@@ -2436,7 +2776,7 @@ input, select, textarea {
       }
       return '<div class="row ' + esc(s.status || "") + '">' +
         "<div>" +
-          '<div class="nm">' + esc(s.name) + noteBtn(s) + "</div>" +
+          '<div class="nm">' + esc(s.name) + timeBadge + noteBtn(s) + "</div>" +
           '<div class="meta"><span>' + esc(s.level) + "</span><span>" + t12(s.time) + "</span>" + pill(s) + tagDay(s, date) + "</div>" +
           statBtns(s) +
           sessionStrip(s) +
@@ -2548,13 +2888,14 @@ input, select, textarea {
       var exCount = exc(s);
       var isUngrouped = !(s.group || "").trim();
       var soloBadge = isUngrouped ? levelBadge(s.level) : "";
+      var timeBadge = sessionTimeBadge(s);
       var ugKey = dy + ":" + s.id;
       var detailKey = dy + ":" + s.id;
       if(isUngrouped){
         var isOpen = !!expandedUngrouped[ugKey];
         return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
           '<button type="button" class="stu-toggle" data-ug="' + esc(ugKey) + '" aria-expanded="' + isOpen + '">' +
-            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + "</span>" +
+            '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + soloBadge + timeBadge + "</span>" +
           "</button>" +
           (isOpen
             ? '<div class="stu-body">' +
@@ -2584,7 +2925,7 @@ input, select, textarea {
       var isDetailOpen = !!expandedStuDetails[detailKey];
       return '<div class="row ' + esc(s.status || "") + (isDetailOpen ? " ungrouped-expanded" : "") + '">' +
         "<div>" +
-          '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isDetailOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isDetailOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + noteBtn(s) + "</div>" +
+          '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isDetailOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isDetailOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + timeBadge + noteBtn(s) + "</div>" +
           (isDetailOpen
             ? '<div class="meta">' +
                 "<span>" + esc(s.level) + "</span>" +
@@ -3009,10 +3350,10 @@ input, select, textarea {
     });
   }
 
-  // Build 30-minute timetable slots starting at 10:00 AM through 12:00 AM (midnight)
+  // Build 15-minute timetable sub-rows (2 rows per 30-minute slot) from 10:00 AM through 11:45 PM
   function scheduleSlots(){
     var slots = [];
-    for(var mins = 10 * 60; mins <= 24 * 60; mins += 30){
+    for(var mins = 10 * 60; mins <= 23 * 60 + 45; mins += 15){
       slots.push(mins);
     }
     return slots;
@@ -3022,9 +3363,19 @@ input, select, textarea {
     var wrapped = ((totalMins % (24 * 60)) + (24 * 60)) % (24 * 60);
     var h24 = Math.floor(wrapped / 60);
     var min = wrapped % 60;
-    var suffix = h24 < 12 ? "AM" : "PM";
+    var suffix = h24 < 12 ? "am" : "pm";
     var h12 = h24 % 12 || 12;
     return h12 + ":" + (min < 10 ? "0" : "") + min + " " + suffix;
+  }
+
+  function formatCompactReg(dateStr){
+    if(!dateStr) return "";
+    var parts = String(dateStr).split("-");
+    if(parts.length !== 3) return "";
+    var d = parseInt(parts[2], 10);
+    var m = parseInt(parts[1], 10);
+    if(isNaN(d) || isNaN(m)) return "";
+    return d + "/" + m;
   }
 
   function parseTimeMinutes(timeStr){
@@ -3038,75 +3389,120 @@ input, select, textarea {
     return mins;
   }
 
-  function formatMinutes12(totalMins){
-    return formatSlotLabel(totalMins);
-  }
-
   function studentSlotIndex(timeStr, slots){
     var mins = parseTimeMinutes(timeStr);
     if(mins === null) return -1;
-    var slotMins = Math.floor(mins / 30) * 30;
+    var slotMins = Math.floor(mins / 15) * 15;
     return slots.indexOf(slotMins);
   }
 
-  function sessionDurationMinutes(studentObj, allActiveStudents){
-    var grpName = String((studentObj && studentObj.group) || "").trim();
-    if(!grpName){
-      return 60;
-    }
-    var groupCount = allActiveStudents.filter(function(st){
-      return String(st.group || "").trim().toLowerCase() === grpName.toLowerCase();
-    }).length;
-    if(groupCount === 3 || groupCount === 4){
-      return 90;
-    }
-    return 60;
-  }
-
-  var SCHEDULE_PALETTE = [
-    {bg: "rgba(10, 87, 242, 0.14)", border: "#0A57F2"},
-    {bg: "rgba(27, 127, 75, 0.15)", border: "#1B7F4B"},
-    {bg: "rgba(194, 65, 12, 0.15)", border: "#C2410C"},
-    {bg: "rgba(124, 58, 237, 0.15)", border: "#7C3AED"},
-    {bg: "rgba(13, 148, 136, 0.15)", border: "#0D9488"},
-    {bg: "rgba(219, 39, 119, 0.15)", border: "#DB2777"},
-    {bg: "rgba(180, 83, 9, 0.16)", border: "#B45309"},
-    {bg: "rgba(37, 99, 235, 0.14)", border: "#2563EB"}
+  var SCHEDULE_PALETTE_LIGHT = [
+    {bg: "#fff3cd", fg: "#1f2937"},
+    {bg: "#e2f0d9", fg: "#1f2937"},
+    {bg: "#ddebf7", fg: "#1f2937"},
+    {bg: "#f2dcdf", fg: "#1f2937"},
+    {bg: "#fce4d6", fg: "#1f2937"},
+    {bg: "#e4dfec", fg: "#1f2937"},
+    {bg: "#d9e1f2", fg: "#1f2937"},
+    {bg: "#d8efe9", fg: "#1f2937"},
+    {bg: "#fde2f3", fg: "#1f2937"},
+    {bg: "#e8f5e9", fg: "#1f2937"},
+    {bg: "#fff0db", fg: "#1f2937"},
+    {bg: "#e0f7fa", fg: "#1f2937"},
+    {bg: "#f3e5f5", fg: "#1f2937"},
+    {bg: "#e6ee9c", fg: "#1f2937"},
+    {bg: "#ffccbc", fg: "#1f2937"},
+    {bg: "#cfd8dc", fg: "#1f2937"}
   ];
 
+  var SCHEDULE_PALETTE_DARK = [
+    {bg: "#5c4d1f", fg: "#fff7dc"},
+    {bg: "#24472c", fg: "#e2f7e6"},
+    {bg: "#1e3a5f", fg: "#e0efff"},
+    {bg: "#522b35", fg: "#fde8ee"},
+    {bg: "#5e361c", fg: "#ffecde"},
+    {bg: "#3e2e5c", fg: "#f0e8ff"},
+    {bg: "#233c63", fg: "#e2ecff"},
+    {bg: "#1c4a42", fg: "#d9faf2"},
+    {bg: "#5b2748", fg: "#ffe6f5"},
+    {bg: "#2d4f26", fg: "#e8ffe3"},
+    {bg: "#634119", fg: "#fff1de"},
+    {bg: "#184b59", fg: "#dcf9ff"},
+    {bg: "#4a2459", fg: "#f8e6ff"},
+    {bg: "#4d521a", fg: "#f8ffd4"},
+    {bg: "#632b1e", fg: "#ffe7e0"},
+    {bg: "#2f3b4a", fg: "#e8eef5"}
+  ];
+
+  // Assign a unique, deterministic color per student/group using FNV-1a + golden-angle hue fallback
+  var assignedScheduleColors = {};
+
   function scheduleEntityColor(entityKey){
-    var str = String(entityKey || "");
-    var hash = 0;
-    for(var i = 0; i < str.length; i++){
-      hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+    var key = String(entityKey || "");
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (!document.documentElement.getAttribute("data-theme") &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var modeKey = (isDark ? "dark:" : "light:") + key;
+    if(assignedScheduleColors[modeKey]){
+      return assignedScheduleColors[modeKey];
     }
-    var idx = Math.abs(hash) % SCHEDULE_PALETTE.length;
-    return SCHEDULE_PALETTE[idx];
+
+    var palette = isDark ? SCHEDULE_PALETTE_DARK : SCHEDULE_PALETTE_LIGHT;
+    var hash = 2166136261;
+    for(var i = 0; i < key.length; i++){
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    hash = hash >>> 0;
+
+    // Track colors already used in the current render pass to guarantee uniqueness
+    var usedBg = {};
+    Object.keys(assignedScheduleColors).forEach(function(k){
+      if(k.indexOf(isDark ? "dark:" : "light:") === 0){
+        usedBg[assignedScheduleColors[k].bg] = true;
+      }
+    });
+
+    var chosen = palette[hash % palette.length];
+    if(usedBg[chosen.bg]){
+      // First try an unused preset swatch
+      var unusedPreset = null;
+      for(var p = 0; p < palette.length; p++){
+        var cand = palette[(hash + p) % palette.length];
+        if(!usedBg[cand.bg]){
+          unusedPreset = cand;
+          break;
+        }
+      }
+      if(unusedPreset){
+        chosen = unusedPreset;
+      } else {
+        // Synthesize a unique HSL swatch spaced by golden angle when exceeding palette size
+        var hue = (hash * 137.508) % 360;
+        var extraStep = Object.keys(usedBg).length * 29;
+        hue = (hue + extraStep) % 360;
+        chosen = isDark
+          ? {bg: "hsl(" + hue.toFixed(1) + ", 48%, 27%)", fg: "#f8fafc"}
+          : {bg: "hsl(" + hue.toFixed(1) + ", 78%, 88%)", fg: "#1f2937"};
+      }
+    }
+
+    assignedScheduleColors[modeKey] = chosen;
+    return chosen;
   }
 
   function renderSched(){
     var bodyEl = $("schedBody");
     if(!bodyEl) return;
 
-    var FULL_DAYS = {
-      Sat: "Saturday",
-      Sun: "Sunday",
-      Mon: "Monday",
-      Tue: "Tuesday",
-      Wed: "Wednesday",
-      Thu: "Thursday",
-      Fri: "Friday"
-    };
+    // Reset per-render color registry so every active student/group gets a unique color
+    assignedScheduleColors = {};
 
     var actStudents = active();
-    var khalidEntity = actStudents.find(function(s){
-      return !String(s.group || "").trim() && String(s.name || "").trim().toLowerCase() === "khalid";
-    });
-    var khalidPalette = khalidEntity ? scheduleEntityColor("solo:" + khalidEntity.id) : null;
     var slots = scheduleSlots();
     var offHoursStudents = [];
 
-    // Track starting blocks and covered row ranges per [dayCode]
     var startsByDayAndRow = {};
     var coveredRowsByDay = {};
     DAYS.forEach(function(d){
@@ -3161,6 +3557,7 @@ input, select, textarea {
     soloList.forEach(function(s){
       scheduleEntities.push({
         isGroup: false,
+        studentId: s.id,
         colorKey: "solo:" + s.id,
         title: s.name,
         studentNames: [s.name],
@@ -3183,19 +3580,22 @@ input, select, textarea {
         }
         return;
       }
-      var durMins = ent.durMins;
-      var startMins = parseTimeMinutes(ent.time);
-      var endRangeLabel = startMins !== null
-        ? (formatMinutes12(startMins) + " – " + formatMinutes12(startMins + durMins))
-        : t12(ent.time);
-      var cellsNeeded = Math.max(1, Math.ceil(durMins / 30));
-      // Keep 60-minute blocks to their exact slot span so back-to-back sessions (like Razan -> Khalid at 11:00 PM) share the boundary cleanly;
-      // extend 90-minute (3-slot) blocks by one extra row so 7:30-9:00 visually reaches halfway into 9:00 PM.
-      var visualCellsNeeded = cellsNeeded >= 3 ? cellsNeeded + 1 : cellsNeeded;
-      var spanCount = visualCellsNeeded >= 2
-        ? Math.min(slots.length - startIdx, visualCellsNeeded)
-        : 1;
-      var palette = scheduleEntityColor(ent.colorKey);
+      var isEndOfDaySolo = !ent.isGroup && slots[startIdx] >= 23 * 60;
+      var maxCells = ent.isGroup ? 6 : (isEndOfDaySolo ? 5 : 4);
+      if(startIdx + 1 < slots.length){
+        startIdx = startIdx + 1;
+      }
+      var spanCount = Math.min(maxCells, Math.max(1, Math.round(ent.durMins / 15)));
+      var remainingRows = slots.length - startIdx;
+      var extendsIntoFooter = false;
+      if(isEndOfDaySolo){
+        // Include the 00:00 footer row so end-of-day solo students stretch to the last row
+        spanCount = Math.min(maxCells, remainingRows + 1);
+        extendsIntoFooter = spanCount > remainingRows;
+      } else {
+        spanCount = Math.min(remainingRows, spanCount);
+      }
+      var pal = scheduleEntityColor(ent.colorKey);
 
       sDays.forEach(function(d){
         if(!startsByDayAndRow[d]) return;
@@ -3204,38 +3604,27 @@ input, select, textarea {
         }
         startsByDayAndRow[d][startIdx].push({
           entity: ent,
-          palette: palette,
-          rangeLabel: endRangeLabel,
-          spanCount: spanCount
+          palette: pal,
+          spanCount: spanCount,
+          extendsIntoFooter: extendsIntoFooter
         });
-        for(var offset = 1; offset < spanCount; offset++){
+        for(var offset = 1; offset < Math.min(spanCount, remainingRows); offset++){
           coveredRowsByDay[d][startIdx + offset] = true;
         }
       });
     });
 
-    // Track ending 60-minute sessions so the boundary slot (e.g. 11:00 PM) can be split with the next session
-    var endingsByDayAndRow = {};
-    DAYS.forEach(function(d){ endingsByDayAndRow[d] = {}; });
-    scheduleEntities.forEach(function(ent){
-      var startIdx = studentSlotIndex(ent.time, slots);
-      if(startIdx < 0 || ent.durMins !== 60) return;
-      var endIdx = startIdx + 2;
-      if(endIdx >= slots.length) return;
-      var palette = scheduleEntityColor(ent.colorKey);
-      (ent.days || []).forEach(function(d){
-        if(!endingsByDayAndRow[d]) return;
-        if(!endingsByDayAndRow[d][endIdx]) endingsByDayAndRow[d][endIdx] = [];
-        endingsByDayAndRow[d][endIdx].push({ entity: ent, palette: palette });
-      });
-    });
-
-    var headCells = '<th class="sched-time-col">Time</th>' + DAYS.map(function(d){
-      return "<th>" + esc(FULL_DAYS[d]) + "</th>";
+    var headCells = '<th class="sched-time-col" aria-label="Time"></th>' + DAYS.map(function(d){
+      return "<th>" + esc(d) + "</th>";
     }).join("");
 
+    var footerCoveredByDay = {};
+    DAYS.forEach(function(d){ footerCoveredByDay[d] = false; });
+
     var rowsHtml = slots.map(function(slotMins, rIdx){
-      var isRowMarked = !!markedScheduleSlots[slotMins];
+      var isHalfHourStart = (slotMins % 30) === 0;
+      var halfHourKey = Math.floor(slotMins / 30) * 30;
+      var isRowMarked = !!markedScheduleSlots[halfHourKey];
       var cellsHtml = DAYS.map(function(d){
         if(coveredRowsByDay[d][rIdx]){
           return "";
@@ -3243,65 +3632,69 @@ input, select, textarea {
         var list = (startsByDayAndRow[d][rIdx] || []).slice().sort(function(a, b){
           return (a.entity.time || "").localeCompare(b.entity.time || "") || a.entity.title.localeCompare(b.entity.title);
         });
-        var endingList = (endingsByDayAndRow[d][rIdx] || []).filter(function(item){
-          return !list.some(function(st){ return st.entity.colorKey === item.entity.colorKey; });
-        });
-        if(!list.length && !endingList.length){
-          return '<td class="sched-cell"></td>';
+        if(!list.length){
+          return '<td class="sched-cell sched-empty"></td>';
         }
+        var primaryItem = list[0];
         var maxSpan = list.reduce(function(acc, item){
           return item.spanCount > acc ? item.spanCount : acc;
         }, 1);
-        var rowSpanAttr = maxSpan > 1 ? (' rowspan="' + maxSpan + '"') : "";
-        var chips = list.map(function(item){
-          var ent = item.entity;
-          var pal = item.palette;
-          var isSarahGroup = ent.isGroup && String(ent.title || "").trim().toLowerCase() === "sarah, shahd & karim";
-          var chipStyle = (isSarahGroup && khalidPalette)
-            ? ('background:' + khalidPalette.bg + ';border-left-color:' + khalidPalette.border + ';')
-            : ent.isGroup
-              ? 'background:var(--ok-bg);border-left-color:var(--teal);'
-              : ('background:' + pal.bg + ';border-left-color:' + pal.border + ';');
-          var regLabel = ent.reg ? (" · Reg: " + fmtD(ent.reg)) : "";
-          return '<div class="sched-chip" style="' + esc(chipStyle) + '">' +
-            '<div class="sched-chip-nm">' + esc(ent.title) + "</div>" +
-            '<div class="sched-chip-meta">' + esc(ent.level) + " · " + esc(item.rangeLabel) + esc(regLabel) + "</div>" +
-            "</div>";
-        });
-        if(endingList.length && list.length){
-          var endingChips = endingList.map(function(item){
-            var ent = item.entity;
-            var pal = item.palette;
-            var chipStyle = 'background:' + pal.bg + ';border-left-color:' + pal.border + ';';
-            return '<div class="sched-chip" style="' + esc(chipStyle) + '">' +
-              '<div class="sched-chip-nm">' + esc(ent.title) + " (ends)</div>" +
-              '<div class="sched-chip-meta">' + esc(ent.level) + " · " + t12(ent.time) + "</div>" +
-              "</div>";
-          });
-          chips = ['<div class="sched-split-row">' + endingChips.join("") + chips.join("") + "</div>"];
+        if(list.some(function(item){ return item.extendsIntoFooter; })){
+          footerCoveredByDay[d] = true;
         }
-        return '<td class="sched-cell"' + rowSpanAttr + ">" + chips.join("") + "</td>";
+        var rowSpanAttr = maxSpan > 1 ? (' rowspan="' + maxSpan + '"') : "";
+        var cellStyle = 'background:' + primaryItem.palette.bg + ';color:' + primaryItem.palette.fg + ';';
+        var innerBlocks = list.map(function(item){
+          var ent = item.entity;
+          var regShort = formatCompactReg(ent.reg);
+          var timeLabel = ent.time ? formatSessionRange(ent.time, ent.durMins) : "";
+          var navAttr = ent.isGroup
+            ? ('data-sched-group="' + esc(ent.title) + '"')
+            : ('data-sched-student-id="' + esc(ent.studentId || "") + '"');
+          var navDayAttr = 'data-sched-day="' + esc(d) + '"';
+          return '<div class="sched-block" ' + navAttr + ' ' + navDayAttr + ' role="button" tabindex="0" title="Click to view in All students">' +
+            '<div class="sched-block-nm"><span>' + esc(ent.title) + "</span>" + (timeLabel ? '<span class="sched-block-time">' + esc(timeLabel) + "</span>" : "") + "</div>" +
+            '<div class="sched-block-lvl">' + esc(ent.level) + "</div>" +
+            (regShort ? '<div class="sched-block-reg">' + esc(regShort) + "</div>" : "") +
+            "</div>";
+        }).join("");
+        return '<td class="sched-cell"' + rowSpanAttr + ' style="' + esc(cellStyle) + '">' + innerBlocks + "</td>";
       }).join("");
 
+      var timeLabelCell = isHalfHourStart
+        ? '<td class="sched-slot-lbl" rowspan="2">' +
+            '<button type="button" class="sched-time-btn" data-sched-line="' + halfHourKey + '" aria-pressed="' + isRowMarked + '" title="Click to highlight/unhighlight this slot">' +
+              esc(formatSlotLabel(slotMins)) +
+            "</button>" +
+          "</td>"
+        : "";
+
       return '<tr class="' + (isRowMarked ? "sched-row-marked" : "") + '">' +
-        '<td class="sched-slot-lbl"><div class="sched-slot-head"><span>' + esc(formatSlotLabel(slotMins)) + '</span><button type="button" class="sched-line-btn" data-sched-line="' + slotMins + '" aria-pressed="' + isRowMarked + '">' + (isRowMarked ? "Unhighlight" : "Highlight") + "</button></div></td>" +
+        timeLabelCell +
         cellsHtml +
         "</tr>";
     }).join("");
+
+    var footerRow = '<tr class="sched-footer-row">' +
+      '<td class="sched-slot-lbl">00:00</td>' +
+      DAYS.map(function(d){
+        return footerCoveredByDay[d] ? "" : '<td class="sched-cell sched-empty"></td>';
+      }).join("") +
+      "</tr>";
 
     var extraNote = "";
     if(offHoursStudents.length){
       extraNote = '<p class="sub" style="margin:10px 0 0">' +
         offHoursStudents.length + (offHoursStudents.length === 1 ? " active student is" : " active students are") +
-        " scheduled outside 10:00 AM – 12:00 AM." +
+        " scheduled outside 10:00 am – 12:00 am." +
         "</p>";
     }
 
     bodyEl.innerHTML =
       '<div class="sched-wrap">' +
-        '<table class="sched-grid" aria-label="Weekly schedule every 30 minutes from 10:00 AM to 12:00 AM">' +
+        '<table class="sched-grid" aria-label="Weekly schedule every 30 minutes from 10:00 am to 12:00 am">' +
           "<thead><tr>" + headCells + "</tr></thead>" +
-          "<tbody>" + rowsHtml + "</tbody>" +
+          "<tbody>" + rowsHtml + footerRow + "</tbody>" +
         "</table>" +
         extraNote +
       "</div>";
@@ -3397,31 +3790,107 @@ input, select, textarea {
       }
       $(tabIds[idx]).setAttribute("aria-selected", String(activeTab));
     });
-    if(n === 2){
-      expandedDays = {};
-      expandedGroups = {};
-      expandedUngrouped = {};
-      renderStu();
-    }
+    if(n === 2) renderStu();
     if(n === 3) renderCal();
     if(n === 4) renderSched();
   }
 
   [1, 2, 3, 4, 5, 6, 7].forEach(function(n){
     var tabMap = {1: "t1", 2: "t2", 3: "t3", 4: "t7", 5: "t4", 6: "t6", 7: "t5"};
-    $(tabMap[n]).onclick = function(){ setTab(n); };
+    $(tabMap[n]).onclick = function(){
+      if(n === 2){
+        expandedDays = {};
+        expandedGroups = {};
+        expandedUngrouped = {};
+        expandedStuDetails = {};
+      }
+      setTab(n);
+    };
   });
 
   $("schedBody").addEventListener("click", function(e){
     var lineBtn = e.target.closest("button[data-sched-line]");
-    if(!lineBtn) return;
-    var slotKey = lineBtn.getAttribute("data-sched-line");
-    if(markedScheduleSlots[slotKey]){
-      delete markedScheduleSlots[slotKey];
-    } else {
-      markedScheduleSlots[slotKey] = true;
+    if(lineBtn){
+      var slotKey = lineBtn.getAttribute("data-sched-line");
+      if(markedScheduleSlots[slotKey]){
+        delete markedScheduleSlots[slotKey];
+      } else {
+        markedScheduleSlots[slotKey] = true;
+      }
+      renderSched();
+      return;
     }
-    renderSched();
+
+    var block = e.target.closest("[data-sched-group], [data-sched-student-id]");
+    if(!block) return;
+
+    var grpName = block.getAttribute("data-sched-group") || "";
+    var stuId = block.getAttribute("data-sched-student-id") || "";
+    var dayCode = block.getAttribute("data-sched-day") || "";
+
+    var targetStudent = stuId
+      ? students.find(function(x){ return x.id === stuId; })
+      : null;
+
+    var label = grpName
+      ? ('group "' + grpName + '"')
+      : (targetStudent ? ('student "' + targetStudent.name + '"') : "this entry");
+
+    ask(
+      "Go to All students",
+      "Do you want to move to " + label + " in the All students tab?",
+      "",
+      "Go to All students",
+      function(){
+        expandedDays = {};
+        expandedGroups = {};
+        expandedUngrouped = {};
+        expandedStuDetails = {};
+
+        if(grpName){
+          $("q").value = "";
+          $("fl").value = "";
+          $("fg2").value = grpName;
+          active().forEach(function(st){
+            if((st.group || "").toLowerCase() === grpName.toLowerCase()){
+              (st.days || []).forEach(function(dy){
+                if(!dayCode || dy === dayCode){
+                  expandedDays["day:" + dy] = true;
+                  expandedGroups[dy + "|" + st.group] = true;
+                  expandedStuDetails[dy + ":" + st.id] = true;
+                }
+              });
+            }
+          });
+        } else if(targetStudent){
+          $("q").value = targetStudent.name;
+          $("fl").value = "";
+          $("fg2").value = "";
+          (targetStudent.days || []).forEach(function(dy){
+            if(!dayCode || dy === dayCode){
+              expandedDays["day:" + dy] = true;
+              expandedUngrouped[dy + ":" + targetStudent.id] = true;
+              expandedStuDetails[dy + ":" + targetStudent.id] = true;
+            }
+          });
+        }
+
+        setTab(2);
+        var targetEl = $("stuList").querySelector(".row.ungrouped-expanded, .row");
+        if(targetEl && typeof targetEl.scrollIntoView === "function"){
+          targetEl.scrollIntoView({behavior: "smooth", block: "nearest"});
+        }
+        return true;
+      }
+    );
+  });
+
+  $("schedBody").addEventListener("keydown", function(e){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    var block = e.target.closest("[data-sched-group], [data-sched-student-id]");
+    if(!block) return;
+    e.preventDefault();
+    block.click();
   });
 
   $("date").onchange = render;
@@ -4236,7 +4705,27 @@ input, select, textarea {
   function getActiveTheme(){
     var explicit = document.documentElement.getAttribute("data-theme");
     if(explicit === "dark" || explicit === "light") return explicit;
-    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    return "light";
+  }
+
+  function applyTheme(theme){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(themeBtn){
+      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+    }
+  }
+
+  try{
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if(savedTheme === "dark" || savedTheme === "light"){
+      applyTheme(savedTheme);
+    } else {
+      applyTheme("light");
+    }
+  }catch(e){
+    applyTheme("light");
   }
 
   function applyTheme(theme){
@@ -4263,12 +4752,217 @@ input, select, textarea {
     themeBtn.addEventListener("click", function(){
       var next = getActiveTheme() === "dark" ? "light" : "dark";
       applyTheme(next);
+      renderSched();
       themeBtn.classList.remove("is-switching");
       void themeBtn.offsetWidth;
       themeBtn.classList.add("is-switching");
       try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
     });
   }
+
+  /* ==========================================================================
+     Animated Background Snowfall
+     ========================================================================== */
+  (function initSnow(){
+    var canvas = $("snowCanvas");
+    if(!canvas || typeof canvas.getContext !== "function") return;
+    var ctx = canvas.getContext("2d");
+    if(!ctx) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reducedMotion) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var flakes = [];
+    var ornaments = [];
+
+    function createFlake(randomY){
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+        r: 1.5 + Math.random() * 3.4,
+        speedY: 0.55 + Math.random() * 1.15,
+        drift: 0.35 + Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.55
+      };
+    }
+
+    function createOrnament(randomY){
+      var kinds = ["bauble", "star", "cane", "holly"];
+      var kind = kinds[Math.floor(Math.random() * kinds.length)];
+      var colors = ["#d9383a", "#1b7f4b", "#f2ba1d", "#0a57f2"];
+      return {
+        kind: kind,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -28 - Math.random() * 80,
+        size: 8 + Math.random() * 6,
+        speedY: 0.32 + Math.random() * 0.52,
+        drift: 0.28 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        angle: (Math.random() - 0.5) * 0.6,
+        spin: (Math.random() - 0.5) * 0.012,
+        alpha: 0.55 + Math.random() * 0.32
+      };
+    }
+
+    function resize(){
+      width = window.innerWidth || document.documentElement.clientWidth || 1024;
+      height = window.innerHeight || document.documentElement.clientHeight || 768;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var targetCount = Math.min(95, Math.max(28, Math.floor((width * height) / 19000)));
+      if(flakes.length === 0){
+        for(var i = 0; i < targetCount; i++) flakes.push(createFlake(true));
+      } else if(flakes.length > targetCount){
+        flakes.length = targetCount;
+      } else {
+        while(flakes.length < targetCount) flakes.push(createFlake(true));
+      }
+
+      var targetOrnaments = Math.min(22, Math.max(8, Math.floor(width / 85)));
+      if(ornaments.length === 0){
+        for(var j = 0; j < targetOrnaments; j++) ornaments.push(createOrnament(true));
+      } else if(ornaments.length > targetOrnaments){
+        ornaments.length = targetOrnaments;
+      } else {
+        while(ornaments.length < targetOrnaments) ornaments.push(createOrnament(true));
+      }
+    }
+
+    function drawOrnament(o, isDark){
+      ctx.save();
+      ctx.translate(o.x, o.y);
+      ctx.rotate(o.angle);
+      ctx.globalAlpha = isDark ? Math.min(1, o.alpha * 1.1) : o.alpha;
+
+      if(o.kind === "bauble"){
+        // Hanging thread + cap + glossy ball
+        ctx.strokeStyle = isDark ? "rgba(234,241,255,0.55)" : "rgba(11,31,77,0.38)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, -o.size * 1.55);
+        ctx.lineTo(0, -o.size * 1.02);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f2ba1d";
+        ctx.fillRect(-o.size * 0.28, -o.size * 1.12, o.size * 0.56, o.size * 0.28);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, o.size * 0.85, 0, Math.PI * 2);
+        ctx.fillStyle = o.color;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(-o.size * 0.28, -o.size * 0.28, o.size * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.fill();
+      } else if(o.kind === "star"){
+        var spikes = 5;
+        var outerR = o.size * 0.95;
+        var innerR = o.size * 0.44;
+        ctx.beginPath();
+        for(var s = 0; s < spikes * 2; s++){
+          var r = (s % 2 === 0) ? outerR : innerR;
+          var a = (s * Math.PI) / spikes - Math.PI / 2;
+          if(s === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "#f2ba1d";
+        ctx.fill();
+      } else if(o.kind === "cane"){
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = Math.max(3, o.size * 0.34);
+        ctx.beginPath();
+        ctx.moveTo(-o.size * 0.35, o.size * 0.75);
+        ctx.lineTo(-o.size * 0.35, -o.size * 0.25);
+        ctx.arc(o.size * 0.05, -o.size * 0.25, o.size * 0.4, Math.PI, 0, false);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#d9383a";
+        ctx.setLineDash([3.5, 4.5]);
+        ctx.beginPath();
+        ctx.moveTo(-o.size * 0.35, o.size * 0.75);
+        ctx.lineTo(-o.size * 0.35, -o.size * 0.25);
+        ctx.arc(o.size * 0.05, -o.size * 0.25, o.size * 0.4, Math.PI, 0, false);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        // Holly leaves + berries
+        ctx.fillStyle = "#1b7f4b";
+        ctx.beginPath();
+        ctx.ellipse(-o.size * 0.38, 0, o.size * 0.55, o.size * 0.26, -0.45, 0, Math.PI * 2);
+        ctx.ellipse(o.size * 0.38, 0, o.size * 0.55, o.size * 0.26, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#d9383a";
+        ctx.beginPath();
+        ctx.arc(-o.size * 0.14, o.size * 0.16, o.size * 0.18, 0, Math.PI * 2);
+        ctx.arc(o.size * 0.16, o.size * 0.16, o.size * 0.18, 0, Math.PI * 2);
+        ctx.arc(0.01 * o.size, -o.size * 0.06, o.size * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function drawFrame(now){
+      var isDark = getActiveTheme() === "dark";
+      ctx.clearRect(0, 0, width, height);
+
+      for(var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        f.y += f.speedY;
+        f.x += Math.sin(now * 0.001 * f.drift + f.phase) * 0.45;
+
+        if(f.y - f.r > height){
+          flakes[i] = createFlake(false);
+          continue;
+        }
+        if(f.x < -12) f.x = width + 12;
+        if(f.x > width + 12) f.x = -12;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? "rgba(234, 241, 255, " + (f.alpha * 0.85).toFixed(3) + ")"
+          : "rgba(255, 255, 255, " + (f.alpha * 0.92).toFixed(3) + ")";
+        ctx.fill();
+      }
+
+      for(var j = 0; j < ornaments.length; j++){
+        var o = ornaments[j];
+        o.y += o.speedY;
+        o.x += Math.sin(now * 0.0009 * o.drift + o.phase) * 0.55;
+        o.angle += o.spin;
+
+        if(o.y - o.size * 2 > height){
+          ornaments[j] = createOrnament(false);
+          continue;
+        }
+        if(o.x < -30) o.x = width + 30;
+        if(o.x > width + 30) o.x = -30;
+
+        drawOrnament(o, isDark);
+      }
+
+      window.requestAnimationFrame(drawFrame);
+    }
+
+    window.requestAnimationFrame(drawFrame);
+  })();
 })();
 </script>
 <script type="module">

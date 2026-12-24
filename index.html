@@ -475,6 +475,187 @@ header .btn {
   font-weight: 500;
 }
 
+/* Clickable "Passed" stat card button */
+button.stat.stat-passed {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  position: relative;
+}
+
+.stat-passed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-passed-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--gr-bg);
+  color: var(--gr);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(27, 127, 75, 0.25);
+}
+
+button.stat.stat-passed:hover {
+  transform: translateY(-2px);
+  border-color: var(--gr);
+  background: var(--gr-bg);
+  box-shadow: 0 8px 18px rgba(27, 127, 75, 0.16);
+}
+
+button.stat.stat-passed:hover .stat-passed-icon {
+  background: var(--gr);
+  color: #ffffff;
+  border-color: var(--gr);
+}
+
+button.stat.stat-passed:active {
+  transform: translateY(0) scale(0.99);
+}
+
+button.stat.stat-passed:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Clickable "Repeated the level" and "Left without completing" stat card buttons */
+button.stat.stat-repeat,
+button.stat.stat-left {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  position: relative;
+}
+
+.stat-repeat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ex-bg);
+  color: var(--ex);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(180, 83, 9, 0.25);
+}
+
+button.stat.stat-repeat:hover {
+  transform: translateY(-2px);
+  border-color: var(--ex);
+  background: var(--ex-bg);
+  box-shadow: 0 8px 18px rgba(180, 83, 9, 0.16);
+}
+
+button.stat.stat-repeat:hover .stat-repeat-icon {
+  background: var(--ex);
+  color: #ffffff;
+  border-color: var(--ex);
+}
+
+button.stat.stat-repeat:active {
+  transform: translateY(0) scale(0.99);
+}
+
+button.stat.stat-repeat:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.stat-left-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bad-bg);
+  color: var(--bad);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(179, 38, 30, 0.25);
+}
+
+button.stat.stat-left:hover {
+  transform: translateY(-2px);
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  box-shadow: 0 8px 18px rgba(179, 38, 30, 0.16);
+}
+
+button.stat.stat-left:hover .stat-left-icon {
+  background: var(--bad);
+  color: #ffffff;
+  border-color: var(--bad);
+}
+
+button.stat.stat-left:active {
+  transform: translateY(0) scale(0.99);
+}
+
+button.stat.stat-left:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Clickable "Active students" stat card button */
+button.stat.stat-active {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  position: relative;
+}
+
+.stat-active-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(10, 87, 242, 0.25);
+}
+
+button.stat.stat-active:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  background: var(--ok-bg);
+  box-shadow: 0 8px 18px rgba(10, 87, 242, 0.16);
+}
+
+button.stat.stat-active:hover .stat-active-icon {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--teal);
+}
+
+button.stat.stat-active:active {
+  transform: translateY(0) scale(0.99);
+}
+
+button.stat.stat-active:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .hero-total {
   grid-column: 1 / -1;
   position: relative;
@@ -1631,12 +1812,8 @@ dialog .acts {
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t1" aria-selected="true">Today's students</button>
-    <button class="tab" role="tab" id="t2" aria-selected="false">All students</button>
     <button class="tab" role="tab" id="t3" aria-selected="false">Calendar</button>
     <button class="tab" role="tab" id="t7" aria-selected="false">Schedule</button>
-    <button class="tab" role="tab" id="t4" aria-selected="false">Passed (0)</button>
-    <button class="tab" role="tab" id="t6" aria-selected="false">Repeated the level (0)</button>
-    <button class="tab" role="tab" id="t5" aria-selected="false">Left without completing (0)</button>
   </div>
 
   <section id="reg">
@@ -2028,7 +2205,6 @@ dialog .acts {
       delete copyStudent.att[dateStr];
     }
 
-    // Exception is purely a cosmetic calendar date color: do not alter any S1-S8 icons or sessDates links
     if(newMark === "E"){
       return;
     }
@@ -2041,13 +2217,11 @@ dialog .acts {
         if(newMark === "P" || newMark === "A"){
           copyStudent.sessions[k] = newMark;
         } else {
-          // Clear the highlight only when the date mark is cleared
           delete copyStudent.sessions[k];
         }
       }
     }
 
-    // If marking Present/Absent on an unlinked date, assign it to the next available S1-S8 slot
     if(!matchedSlot && (newMark === "P" || newMark === "A")){
       for(var slot = 1; slot <= 8; slot++){
         var sk = String(slot);
@@ -2333,12 +2507,83 @@ dialog .acts {
         "</div>" +
       "</div>";
 
+    var passedIconSvg =
+      '<span class="stat-passed-icon" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M20 6 9 17l-5-5"/>' +
+        '</svg>' +
+      '</span>';
+
+    var repeatIconSvg =
+      '<span class="stat-repeat-icon" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M17 2l4 4-4 4"/>' +
+          '<path d="M3 11v-1a4 4 0 0 1 4-4h14"/>' +
+          '<path d="M7 22l-4-4 4-4"/>' +
+          '<path d="M21 13v1a4 4 0 0 1-4 4H3"/>' +
+        '</svg>' +
+      '</span>';
+
+    var leftIconSvg =
+      '<span class="stat-left-icon" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
+          '<polyline points="16 17 21 12 16 7"/>' +
+          '<line x1="21" y1="12" x2="9" y2="12"/>' +
+        '</svg>' +
+      '</span>';
+
+    var activeIconSvg =
+      '<span class="stat-active-icon" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>' +
+          '<circle cx="9" cy="7" r="4"/>' +
+          '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>' +
+          '<path d="M16 3.13a4 4 0 0 1 0 7.75"/>' +
+        '</svg>' +
+      '</span>';
+
     $("stats").innerHTML =
       heroBanner +
-      '<div class="stat" style="border-left-color:var(--teal)"><b>' + actList.length + "</b><span>Active students</span></div>" +
-      '<div class="stat" style="border-left-color:var(--gr)"><b>' + nd + "</b><span>Passed</span></div>" +
-      '<div class="stat" style="border-left-color:var(--ex)"><b>' + nr + "</b><span>Repeated the level</span></div>" +
-      '<div class="stat" style="border-left-color:var(--bad)"><b>' + nl + "</b><span>Left without completing</span></div>";
+      '<button type="button" class="stat stat-active" id="activeStatBtn" style="border-left-color:var(--teal)" aria-label="View All students tab (' + actList.length + ' active students)">' +
+        '<div class="stat-passed-top"><b>' + actList.length + '</b>' + activeIconSvg + '</div>' +
+        '<span>Active students</span>' +
+      '</button>' +
+      '<button type="button" class="stat stat-passed" id="passedStatBtn" style="border-left-color:var(--gr)" aria-label="View Passed tab (' + nd + ' students)">' +
+        '<div class="stat-passed-top"><b>' + nd + '</b>' + passedIconSvg + '</div>' +
+        '<span>Passed</span>' +
+      '</button>' +
+      '<button type="button" class="stat stat-repeat" id="repeatStatBtn" style="border-left-color:var(--ex)" aria-label="View Repeated the level tab (' + nr + ' students)">' +
+        '<div class="stat-passed-top"><b>' + nr + '</b>' + repeatIconSvg + '</div>' +
+        '<span>Repeated the level</span>' +
+      '</button>' +
+      '<button type="button" class="stat stat-left" id="leftStatBtn" style="border-left-color:var(--bad)" aria-label="View Left without completing tab (' + nl + ' students)">' +
+        '<div class="stat-passed-top"><b>' + nl + '</b>' + leftIconSvg + '</div>' +
+        '<span>Left without completing</span>' +
+      '</button>';
+
+    function bindStatTabJump(btnId, tabIndex){
+      var btn = $(btnId);
+      if(!btn) return;
+      btn.addEventListener("click", function(){
+        if(tabIndex === 2){
+          expandedDays = {};
+          expandedGroups = {};
+          expandedUngrouped = {};
+          expandedStuDetails = {};
+        }
+        setTab(tabIndex);
+        var tabsEl = document.querySelector(".tabs");
+        if(tabsEl && typeof tabsEl.scrollIntoView === "function"){
+          tabsEl.scrollIntoView({behavior: "smooth", block: "nearest"});
+        }
+      });
+    }
+
+    bindStatTabJump("activeStatBtn", 2);
+    bindStatTabJump("passedStatBtn", 5);
+    bindStatTabJump("repeatStatBtn", 6);
+    bindStatTabJump("leftStatBtn", 7);
 
     fillGroups();
     renderReg(date);
@@ -2801,7 +3046,6 @@ dialog .acts {
       }
     }
 
-    // Automatically fill in the next session slot if an earlier session was already marked
     var autoSelectedSlot = linkedSlot;
     if(!autoSelectedSlot){
       var highestMarked = 0;
@@ -2968,11 +3212,11 @@ dialog .acts {
       $(cfg[1]).innerHTML = l.length
         ? (archGroupsHtml + archSoloHtml)
         : '<div class="empty">' + esc(cfg[4]) + "</div>";
-      $(cfg[2]).textContent = cfg[3] + " (" + l.length + ")";
+      var tabEl = $(cfg[2]);
+      if(tabEl) tabEl.textContent = cfg[3] + " (" + l.length + ")";
     });
   }
 
-  // Build 15-minute timetable sub-rows (2 rows per 30-minute slot) from 10:00 AM through 11:45 PM
   function scheduleSlots(){
     var slots = [];
     for(var mins = 10 * 60; mins <= 23 * 60 + 45; mins += 15){
@@ -3056,7 +3300,6 @@ dialog .acts {
     {bg: "#2f3b4a", fg: "#e8eef5"}
   ];
 
-  // Assign a unique, deterministic color per student/group using FNV-1a + golden-angle hue fallback
   var assignedScheduleColors = {};
 
   function scheduleEntityColor(entityKey){
@@ -3078,7 +3321,6 @@ dialog .acts {
     }
     hash = hash >>> 0;
 
-    // Track colors already used in the current render pass to guarantee uniqueness
     var usedBg = {};
     Object.keys(assignedScheduleColors).forEach(function(k){
       if(k.indexOf(isDark ? "dark:" : "light:") === 0){
@@ -3088,7 +3330,6 @@ dialog .acts {
 
     var chosen = palette[hash % palette.length];
     if(usedBg[chosen.bg]){
-      // First try an unused preset swatch
       var unusedPreset = null;
       for(var p = 0; p < palette.length; p++){
         var cand = palette[(hash + p) % palette.length];
@@ -3100,7 +3341,6 @@ dialog .acts {
       if(unusedPreset){
         chosen = unusedPreset;
       } else {
-        // Synthesize a unique HSL swatch spaced by golden angle when exceeding palette size
         var hue = (hash * 137.508) % 360;
         var extraStep = Object.keys(usedBg).length * 29;
         hue = (hue + extraStep) % 360;
@@ -3118,7 +3358,6 @@ dialog .acts {
     var bodyEl = $("schedBody");
     if(!bodyEl) return;
 
-    // Reset per-render color registry so every active student/group gets a unique color
     assignedScheduleColors = {};
 
     var actStudents = active();
@@ -3132,7 +3371,6 @@ dialog .acts {
       coveredRowsByDay[d] = {};
     });
 
-    // Group active students by group name (case-insensitive) or keep solo students separate
     var groupedMap = {};
     var soloList = [];
     actStudents.forEach(function(s){
@@ -3211,7 +3449,6 @@ dialog .acts {
       var remainingRows = slots.length - startIdx;
       var extendsIntoFooter = false;
       if(isEndOfDaySolo){
-        // Include the 00:00 footer row so end-of-day solo students stretch to the last row
         spanCount = Math.min(maxCells, remainingRows + 1);
         extendsIntoFooter = spanCount > remainingRows;
       } else {
@@ -3410,16 +3647,19 @@ dialog .acts {
         void sec.offsetWidth;
         sec.style.animation = "";
       }
-      $(tabIds[idx]).setAttribute("aria-selected", String(activeTab));
+      var tabEl = $(tabIds[idx]);
+      if(tabEl) tabEl.setAttribute("aria-selected", String(activeTab));
     });
     if(n === 2) renderStu();
     if(n === 3) renderCal();
     if(n === 4) renderSched();
   }
 
-  [1, 2, 3, 4, 5, 6, 7].forEach(function(n){
-    var tabMap = {1: "t1", 2: "t2", 3: "t3", 4: "t7", 5: "t4", 6: "t6", 7: "t5"};
-    $(tabMap[n]).onclick = function(){
+  [1, 2, 3, 4].forEach(function(n){
+    var tabMap = {1: "t1", 2: "t2", 3: "t3", 4: "t7"};
+    var tabEl = $(tabMap[n]);
+    if(!tabEl) return;
+    tabEl.onclick = function(){
       if(n === 2){
         expandedDays = {};
         expandedGroups = {};
@@ -3703,7 +3943,6 @@ dialog .acts {
   $("add").onclick = function(){ openForm(null); };
   $("cx").onclick = function(){ $("dlg").close(); };
 
-  // Auto-fill level, time, days, and starting date when selecting/typing an existing group for a new student
   function autoFillFromGroup(groupName){
     if(editing) return;
     var g = String(groupName || "").trim().toLowerCase();
@@ -3769,177 +4008,29 @@ dialog .acts {
      Dual Clocks — Country + All IANA Time Zones
      ========================================================================== */
   var ZONE_TO_COUNTRY = {
-    "Africa/Abidjan": "Côte d'Ivoire", "Africa/Accra": "Ghana", "Africa/Addis_Ababa": "Ethiopia",
-    "Africa/Algiers": "Algeria", "Africa/Asmara": "Eritrea", "Africa/Bamako": "Mali",
-    "Africa/Bangui": "Central African Republic", "Africa/Banjul": "Gambia", "Africa/Bissau": "Guinea-Bissau",
-    "Africa/Blantyre": "Malawi", "Africa/Brazzaville": "Republic of the Congo", "Africa/Bujumbura": "Burundi",
-    "Africa/Cairo": "Egypt", "Africa/Casablanca": "Morocco", "Africa/Ceuta": "Spain",
-    "Africa/Conakry": "Guinea", "Africa/Dakar": "Senegal", "Africa/Dar_es_Salaam": "Tanzania",
-    "Africa/Djibouti": "Djibouti", "Africa/Douala": "Cameroon", "Africa/El_Aaiun": "Western Sahara",
-    "Africa/Freetown": "Sierra Leone", "Africa/Gaborone": "Botswana", "Africa/Harare": "Zimbabwe",
-    "Africa/Johannesburg": "South Africa", "Africa/Juba": "South Sudan", "Africa/Kampala": "Uganda",
-    "Africa/Khartoum": "Sudan", "Africa/Kigali": "Rwanda", "Africa/Kinshasa": "Democratic Republic of the Congo",
-    "Africa/Lagos": "Nigeria", "Africa/Libreville": "Gabon", "Africa/Lome": "Togo",
-    "Africa/Luanda": "Angola", "Africa/Lubumbashi": "Democratic Republic of the Congo", "Africa/Lusaka": "Zambia",
-    "Africa/Malabo": "Equatorial Guinea", "Africa/Maputo": "Mozambique", "Africa/Maseru": "Lesotho",
-    "Africa/Mbabane": "Eswatini", "Africa/Mogadishu": "Somalia", "Africa/Monrovia": "Liberia",
-    "Africa/Nairobi": "Kenya", "Africa/Ndjamena": "Chad", "Africa/Niamey": "Niger",
-    "Africa/Nouakchott": "Mauritania", "Africa/Ouagadougou": "Burkina Faso", "Africa/Porto-Novo": "Benin",
-    "Africa/Sao_Tome": "São Tomé and Príncipe", "Africa/Tripoli": "Libya", "Africa/Tunis": "Tunisia",
-    "Africa/Windhoek": "Namibia",
-
-    "America/Adak": "United States", "America/Anchorage": "United States", "America/Anguilla": "Anguilla",
-    "America/Antigua": "Antigua and Barbuda", "America/Araguaina": "Brazil", "America/Argentina/Buenos_Aires": "Argentina",
-    "America/Argentina/Catamarca": "Argentina", "America/Argentina/Cordoba": "Argentina", "America/Argentina/Jujuy": "Argentina",
-    "America/Argentina/La_Rioja": "Argentina", "America/Argentina/Mendoza": "Argentina", "America/Argentina/Rio_Gallegos": "Argentina",
-    "America/Argentina/Salta": "Argentina", "America/Argentina/San_Juan": "Argentina", "America/Argentina/San_Luis": "Argentina",
-    "America/Argentina/Tucuman": "Argentina", "America/Argentina/Ushuaia": "Argentina", "America/Aruba": "Aruba",
-    "America/Asuncion": "Paraguay", "America/Atikokan": "Canada", "America/Bahia": "Brazil",
-    "America/Bahia_Banderas": "Mexico", "America/Barbados": "Barbados", "America/Belem": "Brazil",
-    "America/Belize": "Belize", "America/Blanc-Sablon": "Canada", "America/Boa_Vista": "Brazil",
-    "America/Bogota": "Colombia", "America/Boise": "United States", "America/Cambridge_Bay": "Canada",
-    "America/Campo_Grande": "Brazil", "America/Cancun": "Mexico", "America/Caracas": "Venezuela",
-    "America/Cayenne": "French Guiana", "America/Cayman": "Cayman Islands", "America/Chicago": "United States",
-    "America/Chihuahua": "Mexico", "America/Ciudad_Juarez": "Mexico", "America/Costa_Rica": "Costa Rica",
-    "America/Creston": "Canada", "America/Cuiaba": "Brazil", "America/Curacao": "Curaçao",
-    "America/Danmarkshavn": "Greenland", "America/Dawson": "Canada", "America/Dawson_Creek": "Canada",
-    "America/Denver": "United States", "America/Detroit": "United States", "America/Dominica": "Dominica",
-    "America/Edmonton": "Canada", "America/Eirunepe": "Brazil", "America/El_Salvador": "El Salvador",
-    "America/Fort_Nelson": "Canada", "America/Fortaleza": "Brazil", "America/Glace_Bay": "Canada",
-    "America/Goose_Bay": "Canada", "America/Grand_Turk": "Turks and Caicos Islands", "America/Grenada": "Grenada",
-    "America/Guadeloupe": "Guadeloupe", "America/Guatemala": "Guatemala", "America/Guayaquil": "Ecuador",
-    "America/Guyana": "Guyana", "America/Halifax": "Canada", "America/Havana": "Cuba",
-    "America/Hermosillo": "Mexico", "America/Indiana/Indianapolis": "United States", "America/Indiana/Knox": "United States",
-    "America/Indiana/Marengo": "United States", "America/Indiana/Petersburg": "United States", "America/Indiana/Tell_City": "United States",
-    "America/Indiana/Vevay": "United States", "America/Indiana/Vincennes": "United States", "America/Indiana/Winamac": "United States",
-    "America/Inuvik": "Canada", "America/Iqaluit": "Canada", "America/Jamaica": "Jamaica",
-    "America/Juneau": "United States", "America/Kentucky/Louisville": "United States", "America/Kentucky/Monticello": "United States",
-    "America/Kralendijk": "Caribbean Netherlands", "America/La_Paz": "Bolivia", "America/Lima": "Peru",
-    "America/Los_Angeles": "United States", "America/Lower_Princes": "Sint Maarten", "America/Maceio": "Brazil",
-    "America/Managua": "Nicaragua", "America/Manaus": "Brazil", "America/Marigot": "Saint Martin",
-    "America/Martinique": "Martinique", "America/Matamoros": "Mexico", "America/Mazatlan": "Mexico",
-    "America/Menominee": "United States", "America/Merida": "Mexico", "America/Metlakatla": "United States",
-    "America/Mexico_City": "Mexico", "America/Miquelon": "Saint Pierre and Miquelon", "America/Moncton": "Canada",
-    "America/Monterrey": "Mexico", "America/Montevideo": "Uruguay", "America/Montserrat": "Montserrat",
-    "America/Nassau": "Bahamas", "America/New_York": "United States", "America/Nome": "United States",
-    "America/Noronha": "Brazil", "America/North_Dakota/Beulah": "United States", "America/North_Dakota/Center": "United States",
-    "America/North_Dakota/New_Salem": "United States", "America/Nuuk": "Greenland", "America/Ojinaga": "Mexico",
-    "America/Panama": "Panama", "America/Paramaribo": "Suriname", "America/Phoenix": "United States",
-    "America/Port-au-Prince": "Haiti", "America/Port_of_Spain": "Trinidad and Tobago", "America/Porto_Velho": "Brazil",
-    "America/Puerto_Rico": "Puerto Rico", "America/Punta_Arenas": "Chile", "America/Rankin_Inlet": "Canada",
-    "America/Recife": "Brazil", "America/Regina": "Canada", "America/Resolute": "Canada",
-    "America/Rio_Branco": "Brazil", "America/Santarem": "Brazil", "America/Santiago": "Chile",
-    "America/Santo_Domingo": "Dominican Republic", "America/Sao_Paulo": "Brazil", "America/Scoresbysund": "Greenland",
-    "America/Sitka": "United States", "America/St_Barthelemy": "Saint Barthélemy", "America/St_Johns": "Canada",
-    "America/St_Kitts": "Saint Kitts and Nevis", "America/St_Lucia": "Saint Lucia", "America/St_Thomas": "U.S. Virgin Islands",
-    "America/St_Vincent": "Saint Vincent and the Grenadines", "America/Swift_Current": "Canada", "America/Tegucigalpa": "Honduras",
-    "America/Thule": "Greenland", "America/Tijuana": "Mexico", "America/Toronto": "Canada",
-    "America/Tortola": "British Virgin Islands", "America/Vancouver": "Canada", "America/Whitehorse": "Canada",
-    "America/Winnipeg": "Canada", "America/Yakutat": "United States", "America/Yellowknife": "Canada",
-
-    "Antarctica/Casey": "Antarctica", "Antarctica/Davis": "Antarctica", "Antarctica/DumontDUrville": "Antarctica",
-    "Antarctica/Macquarie": "Australia", "Antarctica/Mawson": "Antarctica", "Antarctica/McMurdo": "Antarctica",
-    "Antarctica/Palmer": "Antarctica", "Antarctica/Rothera": "Antarctica", "Antarctica/Syowa": "Antarctica",
-    "Antarctica/Troll": "Antarctica", "Antarctica/Vostok": "Antarctica",
-
-    "Arctic/Longyearbyen": "Norway",
-
-    "Asia/Aden": "Yemen", "Asia/Almaty": "Kazakhstan", "Asia/Amman": "Jordan",
-    "Asia/Anadyr": "Russia", "Asia/Aqtau": "Kazakhstan", "Asia/Aqtobe": "Kazakhstan",
-    "Asia/Ashgabat": "Turkmenistan", "Asia/Atyrau": "Kazakhstan", "Asia/Baghdad": "Iraq",
-    "Asia/Bahrain": "Bahrain", "Asia/Baku": "Azerbaijan", "Asia/Bangkok": "Thailand",
-    "Asia/Barnaul": "Russia", "Asia/Beirut": "Lebanon", "Asia/Bishkek": "Kyrgyzstan",
-    "Asia/Brunei": "Brunei", "Asia/Chita": "Russia", "Asia/Choibalsan": "Mongolia",
-    "Asia/Colombo": "Sri Lanka", "Asia/Damascus": "Syria", "Asia/Dhaka": "Bangladesh",
-    "Asia/Dili": "Timor-Leste", "Asia/Dubai": "United Arab Emirates", "Asia/Dushanbe": "Tajikistan",
-    "Asia/Famagusta": "Cyprus", "Asia/Gaza": "Palestine", "Asia/Harbin": "China",
-    "Asia/Hebron": "Palestine", "Asia/Ho_Chi_Minh": "Vietnam", "Asia/Hong_Kong": "Hong Kong",
-    "Asia/Hovd": "Mongolia", "Asia/Irkutsk": "Russia", "Asia/Jakarta": "Indonesia",
-    "Asia/Jayapura": "Indonesia", "Asia/Jerusalem": "Israel", "Asia/Kabul": "Afghanistan",
-    "Asia/Kamchatka": "Russia", "Asia/Karachi": "Pakistan", "Asia/Kathmandu": "Nepal",
-    "Asia/Khandyga": "Russia", "Asia/Kolkata": "India", "Asia/Krasnoyarsk": "Russia",
-    "Asia/Kuala_Lumpur": "Malaysia", "Asia/Kuching": "Malaysia", "Asia/Kuwait": "Kuwait",
-    "Asia/Macau": "Macau", "Asia/Magadan": "Russia", "Asia/Makassar": "Indonesia",
-    "Asia/Manila": "Philippines", "Asia/Muscat": "Oman", "Asia/Nicosia": "Cyprus",
-    "Asia/Novokuznetsk": "Russia", "Asia/Novosibirsk": "Russia", "Asia/Omsk": "Russia",
-    "Asia/Oral": "Kazakhstan", "Asia/Phnom_Penh": "Cambodia", "Asia/Pontianak": "Indonesia",
-    "Asia/Pyongyang": "North Korea", "Asia/Qatar": "Qatar", "Asia/Qostanay": "Kazakhstan",
-    "Asia/Qyzylorda": "Kazakhstan", "Asia/Riyadh": "Saudi Arabia", "Asia/Sakhalin": "Russia",
-    "Asia/Samarkand": "Uzbekistan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China",
-    "Asia/Singapore": "Singapore", "Asia/Srednekolymsk": "Russia", "Asia/Taipei": "Taiwan",
-    "Asia/Tashkent": "Uzbekistan", "Asia/Tbilisi": "Georgia", "Asia/Tehran": "Iran",
-    "Asia/Thimphu": "Bhutan", "Asia/Tokyo": "Japan", "Asia/Tomsk": "Russia",
-    "Asia/Ulaanbaatar": "Mongolia", "Asia/Urumqi": "China", "Asia/Ust-Nera": "Russia",
-    "Asia/Vientiane": "Laos", "Asia/Vladivostok": "Russia", "Asia/Yakutsk": "Russia",
-    "Asia/Yangon": "Myanmar", "Asia/Yekaterinburg": "Russia", "Asia/Yerevan": "Armenia",
-
-    "Atlantic/Azores": "Portugal", "Atlantic/Bermuda": "Bermuda", "Atlantic/Canary": "Spain",
-    "Atlantic/Cape_Verde": "Cabo Verde", "Atlantic/Faroe": "Faroe Islands", "Atlantic/Madeira": "Portugal",
-    "Atlantic/Reykjavik": "Iceland", "Atlantic/South_Georgia": "South Georgia & South Sandwich Islands",
-    "Atlantic/St_Helena": "Saint Helena", "Atlantic/Stanley": "Falkland Islands",
-
-    "Australia/Adelaide": "Australia", "Australia/Brisbane": "Australia", "Australia/Broken_Hill": "Australia",
-    "Australia/Darwin": "Australia", "Australia/Eucla": "Australia", "Australia/Hobart": "Australia",
-    "Australia/Lindeman": "Australia", "Australia/Lord_Howe": "Australia", "Australia/Melbourne": "Australia",
-    "Australia/Perth": "Australia", "Australia/Sydney": "Australia",
-
-    "Europe/Amsterdam": "Netherlands", "Europe/Andorra": "Andorra", "Europe/Astrakhan": "Russia",
-    "Europe/Athens": "Greece", "Europe/Belgrade": "Serbia", "Europe/Berlin": "Germany",
-    "Europe/Bratislava": "Slovakia", "Europe/Brussels": "Belgium", "Europe/Bucharest": "Romania",
-    "Europe/Budapest": "Hungary", "Europe/Busingen": "Germany", "Europe/Chisinau": "Moldova",
-    "Europe/Copenhagen": "Denmark", "Europe/Dublin": "Ireland", "Europe/Gibraltar": "Gibraltar",
-    "Europe/Guernsey": "Guernsey", "Europe/Helsinki": "Finland", "Europe/Isle_of_Man": "Isle of Man",
-    "Europe/Istanbul": "Turkey", "Europe/Jersey": "Jersey", "Europe/Kaliningrad": "Russia",
-    "Europe/Kirov": "Russia", "Europe/Kyiv": "Ukraine", "Europe/Lisbon": "Portugal",
-    "Europe/Ljubljana": "Slovenia", "Europe/London": "United Kingdom", "Europe/Luxembourg": "Luxembourg",
-    "Europe/Madrid": "Spain", "Europe/Malta": "Malta", "Europe/Mariehamn": "Åland Islands",
-    "Europe/Minsk": "Belarus", "Europe/Monaco": "Monaco", "Europe/Moscow": "Russia",
-    "Europe/Oslo": "Norway", "Europe/Paris": "France", "Europe/Podgorica": "Montenegro",
-    "Europe/Prague": "Czechia", "Europe/Riga": "Latvia", "Europe/Rome": "Italy",
-    "Europe/Samara": "Russia", "Europe/San_Marino": "San Marino", "Europe/Sarajevo": "Bosnia and Herzegovina",
-    "Europe/Saratov": "Russia", "Europe/Simferopol": "Ukraine", "Europe/Skopje": "North Macedonia",
-    "Europe/Sofia": "Bulgaria", "Europe/Stockholm": "Sweden", "Europe/Tallinn": "Estonia",
-    "Europe/Tirane": "Albania", "Europe/Ulyanovsk": "Russia", "Europe/Vaduz": "Liechtenstein",
-    "Europe/Vatican": "Vatican City", "Europe/Vienna": "Austria", "Europe/Vilnius": "Lithuania",
-    "Europe/Volgograd": "Russia", "Europe/Warsaw": "Poland", "Europe/Zagreb": "Croatia",
-    "Europe/Zurich": "Switzerland",
-
-    "Indian/Antananarivo": "Madagascar", "Indian/Chagos": "British Indian Ocean Territory", "Indian/Christmas": "Christmas Island",
-    "Indian/Cocos": "Cocos (Keeling) Islands", "Indian/Comoro": "Comoros", "Indian/Kerguelen": "French Southern Territories",
-    "Indian/Mahe": "Seychelles", "Indian/Maldives": "Maldives", "Indian/Mauritius": "Mauritius",
-    "Indian/Mayotte": "Mayotte", "Indian/Reunion": "Réunion",
-
-    "Pacific/Apia": "Samoa", "Pacific/Auckland": "New Zealand", "Pacific/Bougainville": "Papua New Guinea",
-    "Pacific/Chatham": "New Zealand", "Pacific/Chuuk": "Micronesia", "Pacific/Easter": "Chile",
-    "Pacific/Efate": "Vanuatu", "Pacific/Fakaofo": "Tokelau", "Pacific/Fiji": "Fiji",
-    "Pacific/Funafuti": "Tuvalu", "Pacific/Galapagos": "Ecuador", "Pacific/Gambier": "French Polynesia",
-    "Pacific/Guadalcanal": "Solomon Islands", "Pacific/Guam": "Guam", "Pacific/Honolulu": "United States",
-    "Pacific/Kanton": "Kiribati", "Pacific/Kiritimati": "Kiribati", "Pacific/Kosrae": "Micronesia",
-    "Pacific/Kwajalein": "Marshall Islands", "Pacific/Majuro": "Marshall Islands", "Pacific/Marquesas": "French Polynesia",
-    "Pacific/Midway": "United States Minor Outlying Islands", "Pacific/Nauru": "Nauru", "Pacific/Niue": "Niue",
-    "Pacific/Norfolk": "Norfolk Island", "Pacific/Noumea": "New Caledonia", "Pacific/Pago_Pago": "American Samoa",
-    "Pacific/Palau": "Palau", "Pacific/Pitcairn": "Pitcairn Islands", "Pacific/Pohnpei": "Micronesia",
-    "Pacific/Port_Moresby": "Papua New Guinea", "Pacific/Rarotonga": "Cook Islands", "Pacific/Saipan": "Northern Mariana Islands",
-    "Pacific/Tahiti": "French Polynesia", "Pacific/Tarawa": "Kiribati", "Pacific/Tongatapu": "Tonga",
-    "Pacific/Wake": "United States Minor Outlying Islands", "Pacific/Wallis": "Wallis and Futuna",
-
-    "UTC": "International"
+    "Africa/Cairo": "Egypt", "Africa/Casablanca": "Morocco", "Africa/Johannesburg": "South Africa",
+    "Africa/Lagos": "Nigeria", "Africa/Nairobi": "Kenya", "America/Chicago": "United States",
+    "America/Denver": "United States", "America/Los_Angeles": "United States", "America/New_York": "United States",
+    "America/Toronto": "Canada", "Asia/Dubai": "United Arab Emirates", "Asia/Hong_Kong": "Hong Kong",
+    "Asia/Riyadh": "Saudi Arabia", "Asia/Singapore": "Singapore", "Asia/Tokyo": "Japan",
+    "Australia/Sydney": "Australia", "Europe/Berlin": "Germany", "Europe/Istanbul": "Turkey",
+    "Europe/London": "United Kingdom", "Europe/Madrid": "Spain", "Europe/Paris": "France",
+    "Europe/Rome": "Italy", "UTC": "International"
   };
 
-  var FALLBACK_ZONES = [
-    "Africa/Cairo", "Africa/Casablanca", "Africa/Johannesburg", "Africa/Lagos", "Africa/Nairobi",
-    "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Mexico_City", "America/New_York",
-    "America/Sao_Paulo", "America/Toronto", "Asia/Bangkok", "Asia/Dubai", "Asia/Hong_Kong",
-    "Asia/Jakarta", "Asia/Jerusalem", "Asia/Karachi", "Asia/Kolkata", "Asia/Kuala_Lumpur",
-    "Asia/Manila", "Asia/Riyadh", "Asia/Seoul", "Asia/Shanghai", "Asia/Singapore",
-    "Asia/Taipei", "Asia/Tokyo", "Australia/Melbourne", "Australia/Perth", "Australia/Sydney",
-    "Europe/Berlin", "Europe/Istanbul", "Europe/London", "Europe/Madrid", "Europe/Moscow",
-    "Europe/Paris", "Europe/Rome", "Europe/Zurich", "Pacific/Auckland", "Pacific/Honolulu", "UTC"
-  ];
+  var FALLBACK_ZONES = Object.keys(ZONE_TO_COUNTRY);
+  var allZones = Object.keys(ZONE_TO_COUNTRY);
+  try{
+    if(typeof Intl !== "undefined" && typeof Intl.supportedValuesOf === "function"){
+      Intl.supportedValuesOf("timeZone").forEach(function(z){
+        if(allZones.indexOf(z) < 0) allZones.push(z);
+      });
+    }
+  }catch(e){}
+  if(allZones.indexOf("UTC") < 0) allZones.push("UTC");
 
   function guessCountry(tz){
     if(ZONE_TO_COUNTRY[tz]) return ZONE_TO_COUNTRY[tz];
-    if(/^Etc\/GMT/i.test(tz)) return "World (GMT Offset)";
     var parts = tz.split("/");
     return parts.length > 1 ? parts[0].replace(/_/g, " ") : tz.replace(/_/g, " ");
   }
@@ -3952,19 +4043,6 @@ dialog .acts {
     }
     return country;
   }
-
-  var allZones = Object.keys(ZONE_TO_COUNTRY);
-  FALLBACK_ZONES.forEach(function(fz){
-    if(allZones.indexOf(fz) < 0) allZones.push(fz);
-  });
-  try{
-    if(typeof Intl !== "undefined" && typeof Intl.supportedValuesOf === "function"){
-      Intl.supportedValuesOf("timeZone").forEach(function(z){
-        if(allZones.indexOf(z) < 0) allZones.push(z);
-      });
-    }
-  }catch(e){}
-  if(allZones.indexOf("UTC") < 0) allZones.push("UTC");
 
   var ZL = {};
   var zTz = "";
@@ -3985,29 +4063,6 @@ dialog .acts {
     for(var i = 0; i < keys.length; i++){
       if(keys[i].toLowerCase() === lower) return {label: keys[i], tz: ZL[keys[i]]};
     }
-    var countryAlias = {
-      "usa": "United States",
-      "us": "United States",
-      "uk": "United Kingdom",
-      "britain": "United Kingdom",
-      "great britain": "United Kingdom",
-      "uae": "United Arab Emirates",
-      "ksa": "Saudi Arabia",
-      "saudi": "Saudi Arabia"
-    };
-    var normalizedCountry = countryAlias[lower] || lower;
-    var countryExact = keys.find(function(k){
-      var cName = guessCountry(ZL[k]).toLowerCase();
-      return cName === normalizedCountry;
-    });
-    if(countryExact) return {label: countryExact, tz: ZL[countryExact]};
-
-    var countryStarts = keys.find(function(k){
-      var cName = guessCountry(ZL[k]).toLowerCase();
-      return cName.indexOf(normalizedCountry) === 0;
-    });
-    if(countryStarts) return {label: countryStarts, tz: ZL[countryStarts]};
-
     var match = keys.find(function(k){ return k.toLowerCase().indexOf(lower) > -1; });
     if(match) return {label: match, tz: ZL[match]};
     return null;
@@ -4124,45 +4179,11 @@ dialog .acts {
       if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
     }
   });
-  $("zp").addEventListener("change", function(){
-    if(!String(this.value || "").trim()){
-      zTz = "";
-      zName = "";
-      this.value = "";
-      persistZoneSetting();
-      tick();
-      return;
-    }
-    var found = resolveZone(this.value);
-    if(found){
-      zTz = found.tz;
-      zName = found.label;
-      this.value = zName;
-      persistZoneSetting();
-      tick();
-    } else {
-      zTz = "";
-      zName = "";
-      this.value = "";
-      persistZoneSetting();
-      tick();
-    }
-  });
-  $("zp").addEventListener("focus", function(){ this.select(); });
-  $("zp").addEventListener("blur", function(){
-    if(!String(this.value || "").trim()){
-      this.value = "";
-    } else if(!zName){
-      this.value = "";
-    } else {
-      this.value = zName;
-    }
-  });
   $("zp").addEventListener("focus", function(){ this.select(); });
   $("zp").addEventListener("blur", function(){ this.value = zName; });
 
   /* ==========================================================================
-     Cloud Firestore Real-Time Bridge (Modular ES SDK v13.5.1)
+     Cloud Firestore Real-Time Bridge
      ========================================================================== */
   window.__TET_REGISTER_BRIDGE__ = {
     applyRemoteStudents: function(remoteList){
@@ -4243,76 +4264,6 @@ dialog .acts {
         notes: {info: "", good: "", bad: ""}
       }),
       normalizeStudent({
-        id: "demo_khalid",
-        name: "Khalid",
-        group: "",
-        level: "A1.1",
-        time: "23:00",
-        days: [todayDay],
-        total: 8,
-        reg: "2026-12-15",
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_nora",
-        name: "Nora",
-        group: "",
-        level: "A2.2",
-        time: "16:00",
-        days: [todayDay],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_sarah",
-        name: "Sarah",
-        group: "Sarah, Shahd & Karim",
-        level: "B1.1",
-        time: "19:30",
-        days: [todayDay],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_shahd",
-        name: "Shahd",
-        group: "Sarah, Shahd & Karim",
-        level: "B1.1",
-        time: "19:30",
-        days: [todayDay],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_karim",
-        name: "Karim",
-        group: "Sarah, Shahd & Karim",
-        level: "B1.1",
-        time: "19:30",
-        days: [todayDay],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
         id: "demo_s3",
         name: "Omar Khalil",
         group: "Morning B1.2 Group",
@@ -4325,20 +4276,6 @@ dialog .acts {
         sessions: {"1": "P"},
         sessDates: {},
         notes: {info: "Preparing for IELTS.", good: "Confident presenter.", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_s4",
-        name: "Nourhan Adel",
-        group: "Morning B1.2 Group",
-        level: "B1.2",
-        time: "10:30",
-        days: [otherDay, "Thu"],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {"1": "P", "2": "P", "3": "P"},
-        sessDates: {},
-        notes: {info: "", good: "Consistent homework completion.", bad: ""}
       })
     ];
     lsSet();
@@ -4360,22 +4297,9 @@ dialog .acts {
       2: {icon: "⛅", label: "Partly cloudy"},
       3: {icon: "☁️", label: "Overcast"},
       45: {icon: "🌫️", label: "Fog"},
-      48: {icon: "🌫️", label: "Rime fog"},
-      51: {icon: "🌦️", label: "Light drizzle"},
-      53: {icon: "🌦️", label: "Drizzle"},
-      55: {icon: "🌧️", label: "Dense drizzle"},
       61: {icon: "🌦️", label: "Light rain"},
       63: {icon: "🌧️", label: "Rain"},
-      65: {icon: "🌧️", label: "Heavy rain"},
-      71: {icon: "❄️", label: "Light snow"},
-      73: {icon: "❄️", label: "Snow"},
-      75: {icon: "❄️", label: "Heavy snow"},
-      80: {icon: "🌦️", label: "Rain showers"},
-      81: {icon: "🌧️", label: "Showers"},
-      82: {icon: "⛈️", label: "Heavy showers"},
-      95: {icon: "⛈️", label: "Thunderstorm"},
-      96: {icon: "⛈️", label: "Thunderstorm w/ hail"},
-      99: {icon: "⛈️", label: "Severe thunderstorm"}
+      95: {icon: "⛈️", label: "Thunderstorm"}
     };
 
     function cToF(c){
@@ -4431,7 +4355,6 @@ dialog .acts {
     setInterval(fetchCairoWeather, 30 * 60 * 1000);
     window.addEventListener("online", fetchCairoWeather);
 
-    /* Live weather for the Second Clock based on the selected city/time zone */
     var secondEl = $("secondWeather");
     var secondReqSeq = 0;
 
@@ -4457,7 +4380,7 @@ dialog .acts {
         '<span class="clk-weather-main" style="color:var(--mute);font-weight:500">' +
           '<span class="clk-weather-icon" aria-hidden="true">' + icon + "</span>" +
           "<span>" + esc(text) + "</span>" +
-        "</span>";
+        '</span>';
     }
 
     function fetchSecondWeather(){
@@ -4565,26 +4488,6 @@ dialog .acts {
     applyTheme("light");
   }
 
-  function applyTheme(theme){
-    document.documentElement.setAttribute("data-theme", theme);
-    if(themeBtn){
-      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-      themeBtn.setAttribute("aria-label", label);
-      themeBtn.setAttribute("title", label);
-    }
-  }
-
-  try{
-    var savedTheme = localStorage.getItem(THEME_KEY);
-    if(savedTheme === "dark" || savedTheme === "light"){
-      applyTheme(savedTheme);
-    } else {
-      applyTheme(getActiveTheme());
-    }
-  }catch(e){
-    applyTheme(getActiveTheme());
-  }
-
   if(themeBtn){
     themeBtn.addEventListener("click", function(){
       var next = getActiveTheme() === "dark" ? "light" : "dark";
@@ -4613,7 +4516,6 @@ dialog .acts {
     var height = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var flakes = [];
-    var ornaments = [];
 
     function createFlake(randomY){
       return {
@@ -4627,25 +4529,6 @@ dialog .acts {
       };
     }
 
-    function createOrnament(randomY){
-      var kinds = ["bauble", "star", "cane", "holly"];
-      var kind = kinds[Math.floor(Math.random() * kinds.length)];
-      var colors = ["#d9383a", "#1b7f4b", "#f2ba1d", "#0a57f2"];
-      return {
-        kind: kind,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : -28 - Math.random() * 80,
-        size: 8 + Math.random() * 6,
-        speedY: 0.32 + Math.random() * 0.52,
-        drift: 0.28 + Math.random() * 0.55,
-        phase: Math.random() * Math.PI * 2,
-        angle: (Math.random() - 0.5) * 0.6,
-        spin: (Math.random() - 0.5) * 0.012,
-        alpha: 0.55 + Math.random() * 0.32
-      };
-    }
-
     function resize(){
       width = window.innerWidth || document.documentElement.clientWidth || 1024;
       height = window.innerHeight || document.documentElement.clientHeight || 768;
@@ -4655,7 +4538,7 @@ dialog .acts {
       canvas.style.height = height + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var targetCount = Math.min(95, Math.max(28, Math.floor((width * height) / 19000)));
+      var targetCount = Math.min(80, Math.max(24, Math.floor((width * height) / 21000)));
       if(flakes.length === 0){
         for(var i = 0; i < targetCount; i++) flakes.push(createFlake(true));
       } else if(flakes.length > targetCount){
@@ -4663,93 +4546,6 @@ dialog .acts {
       } else {
         while(flakes.length < targetCount) flakes.push(createFlake(true));
       }
-
-      var targetOrnaments = Math.min(22, Math.max(8, Math.floor(width / 85)));
-      if(ornaments.length === 0){
-        for(var j = 0; j < targetOrnaments; j++) ornaments.push(createOrnament(true));
-      } else if(ornaments.length > targetOrnaments){
-        ornaments.length = targetOrnaments;
-      } else {
-        while(ornaments.length < targetOrnaments) ornaments.push(createOrnament(true));
-      }
-    }
-
-    function drawOrnament(o, isDark){
-      ctx.save();
-      ctx.translate(o.x, o.y);
-      ctx.rotate(o.angle);
-      ctx.globalAlpha = isDark ? Math.min(1, o.alpha * 1.1) : o.alpha;
-
-      if(o.kind === "bauble"){
-        // Hanging thread + cap + glossy ball
-        ctx.strokeStyle = isDark ? "rgba(234,241,255,0.55)" : "rgba(11,31,77,0.38)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(0, -o.size * 1.55);
-        ctx.lineTo(0, -o.size * 1.02);
-        ctx.stroke();
-
-        ctx.fillStyle = "#f2ba1d";
-        ctx.fillRect(-o.size * 0.28, -o.size * 1.12, o.size * 0.56, o.size * 0.28);
-
-        ctx.beginPath();
-        ctx.arc(0, 0, o.size * 0.85, 0, Math.PI * 2);
-        ctx.fillStyle = o.color;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(-o.size * 0.28, -o.size * 0.28, o.size * 0.22, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255,0.55)";
-        ctx.fill();
-      } else if(o.kind === "star"){
-        var spikes = 5;
-        var outerR = o.size * 0.95;
-        var innerR = o.size * 0.44;
-        ctx.beginPath();
-        for(var s = 0; s < spikes * 2; s++){
-          var r = (s % 2 === 0) ? outerR : innerR;
-          var a = (s * Math.PI) / spikes - Math.PI / 2;
-          if(s === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-        }
-        ctx.closePath();
-        ctx.fillStyle = "#f2ba1d";
-        ctx.fill();
-      } else if(o.kind === "cane"){
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = Math.max(3, o.size * 0.34);
-        ctx.beginPath();
-        ctx.moveTo(-o.size * 0.35, o.size * 0.75);
-        ctx.lineTo(-o.size * 0.35, -o.size * 0.25);
-        ctx.arc(o.size * 0.05, -o.size * 0.25, o.size * 0.4, Math.PI, 0, false);
-        ctx.stroke();
-
-        ctx.strokeStyle = "#d9383a";
-        ctx.setLineDash([3.5, 4.5]);
-        ctx.beginPath();
-        ctx.moveTo(-o.size * 0.35, o.size * 0.75);
-        ctx.lineTo(-o.size * 0.35, -o.size * 0.25);
-        ctx.arc(o.size * 0.05, -o.size * 0.25, o.size * 0.4, Math.PI, 0, false);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      } else {
-        // Holly leaves + berries
-        ctx.fillStyle = "#1b7f4b";
-        ctx.beginPath();
-        ctx.ellipse(-o.size * 0.38, 0, o.size * 0.55, o.size * 0.26, -0.45, 0, Math.PI * 2);
-        ctx.ellipse(o.size * 0.38, 0, o.size * 0.55, o.size * 0.26, 0.45, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#d9383a";
-        ctx.beginPath();
-        ctx.arc(-o.size * 0.14, o.size * 0.16, o.size * 0.18, 0, Math.PI * 2);
-        ctx.arc(o.size * 0.16, o.size * 0.16, o.size * 0.18, 0, Math.PI * 2);
-        ctx.arc(0.01 * o.size, -o.size * 0.06, o.size * 0.18, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
     }
 
     resize();
@@ -4777,22 +4573,6 @@ dialog .acts {
           ? "rgba(234, 241, 255, " + (f.alpha * 0.85).toFixed(3) + ")"
           : "rgba(255, 255, 255, " + (f.alpha * 0.92).toFixed(3) + ")";
         ctx.fill();
-      }
-
-      for(var j = 0; j < ornaments.length; j++){
-        var o = ornaments[j];
-        o.y += o.speedY;
-        o.x += Math.sin(now * 0.0009 * o.drift + o.phase) * 0.55;
-        o.angle += o.spin;
-
-        if(o.y - o.size * 2 > height){
-          ornaments[j] = createOrnament(false);
-          continue;
-        }
-        if(o.x < -30) o.x = width + 30;
-        if(o.x > width + 30) o.x = -30;
-
-        drawOrnament(o, isDark);
       }
 
       window.requestAnimationFrame(drawFrame);
@@ -4873,7 +4653,6 @@ dialog .acts {
 
   const bridge = window.__TET_REGISTER_BRIDGE__;
 
-  // Optional Analytics guarded against unsupported/blocked environments (e.g., private windows or file://)
   import("https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js")
     .then(({ getAnalytics, isSupported }) => {
       if (typeof isSupported === "function") {
@@ -4890,7 +4669,6 @@ dialog .acts {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Teacher workspace paths inside Firestore
   const TEACHER_WORKSPACE = "trusted_english_trainers_teacher";
   const studentsCol = collection(db, "registers", TEACHER_WORKSPACE, "students");
   const settingsDoc = doc(db, "registers", TEACHER_WORKSPACE, "meta", "clock_settings");
@@ -4979,7 +4757,6 @@ dialog .acts {
     saveSettings: saveSettingsToCloud
   });
 
-  // Seed initial local students/settings if Firestore is completely empty on first connection
   let seededIfEmpty = false;
 
   onSnapshot(

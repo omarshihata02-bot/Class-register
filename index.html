@@ -1465,237 +1465,340 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   var calM = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
   var calId = "";
   function renderCal(){
-    var s = students.find(function(x){ return x.id === calId; }) || active()[0] || students[0];
-    if(!s){ $("calBody").innerHTML = '<div class="empty">No students yet.</div>'; return; }
-    calId = s.id;
-    $("calBody").innerHTML = '<div class="cal"><h2>' + esc(s.name) + '</h2><p class="sub">' + esc(s.level) + " · " + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</p>" + sessionStrip(s) + "</div>";
-  }
+    var passedList = students.filter(function(x){ return x.status === "done"; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+    var repeatList = students.filter(function(x){ return x.status === "repeat"; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+    var leftList = students.filter(function(x){ return x.status === "left"; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
 
-  function schedBlockPalette(key, isGroup){
-    var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-      (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var lightPalette = [
-      {bg: "#dbeafe", bd: "#0A57F2", tx: "#0B1F4D"},
-      {bg: "#fef3c7", bd: "#d97706", tx: "#451a03"},
-      {bg: "#d1fae5", bd: "#059669", tx: "#064e3b"},
-      {bg: "#e0e7ff", bd: "#4f46e5", tx: "#1e1b4b"},
-      {bg: "#fce7f3", bd: "#db2777", tx: "#500724"},
-      {bg: "#cffafe", bd: "#0891b2", tx: "#083344"}
-    ];
-    var darkPalette = [
-      {bg: "rgba(10, 87, 242, 0.34)", bd: "#4f8df9", tx: "#EAF1FF"},
-      {bg: "rgba(242, 186, 29, 0.24)", bd: "#F2BA1D", tx: "#fef3c7"},
-      {bg: "rgba(16, 185, 129, 0.26)", bd: "#34d399", tx: "#d1fae5"},
-      {bg: "rgba(99, 102, 241, 0.30)", bd: "#818cf8", tx: "#e0e7ff"},
-      {bg: "rgba(236, 72, 153, 0.26)", bd: "#f472b6", tx: "#fce7f3"},
-      {bg: "rgba(6, 182, 212, 0.26)", bd: "#22d3ee", tx: "#cffafe"}
-    ];
-    var pal = isDark ? darkPalette : lightPalette;
-    if(!isGroup){
-      return isDark
-        ? {bg: "rgba(47, 111, 245, 0.22)", bd: "#60a5fa", tx: "#EAF1FF"}
-        : {bg: "#eaf1ff", bd: "#2F6FF5", tx: "#0B1F4D"};
+    function fillCalSelect(selId, list, placeholder){
+      var el = $(selId);
+      if(!el) return;
+      el.innerHTML = '<option value="">' + esc(placeholder) + ' (' + list.length + ')</option>' +
+        list.map(function(st){
+          return '<option value="' + esc(st.id) + '"' + (st.id === calId ? ' selected' : '') + '>' +
+            esc(st.name) + (st.level ? ' · ' + esc(st.level) : '') +
+          '</option>';
+        }).join("");
     }
-    var hash = 0, str = String(key || "");
-    for(var i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i);
-    return pal[Math.abs(hash) % pal.length];
-  }
 
-  function openSchedGroupDialog(block){
-    var members = (block.students || []).slice().sort(function(a, b){
-      return (a.name || "").localeCompare(b.name || "");
+    fillCalSelect("csPassed", passedList, "Select passed student");
+    fillCalSelect("csRepeat", repeatList, "Select repeating student");
+    fillCalSelect("csLeft", leftList, "Select student who left");
+
+    var s = students.find(function(x){ return x.id === calId; }) || active()[0] || students[0];
+    if(!s){
+      $("calBody").innerHTML = '<div class="empty">No students yet. Select <strong>Add students</strong> to start your register.</div>';
+      return;
+    }
+    calId = s.id;
+
+    // Bind selector dropdown changes once
+    ["csPassed", "csRepeat", "csLeft"].forEach(function(selId){
+      var el = $(selId);
+      if(!el || el._calBound) return;
+      el._calBound = true;
+      el.addEventListener("change", function(){
+        if(!this.value) return;
+        calId = this.value;
+        renderCal();
+      });
     });
-    var listHtml = '<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">' +
-      members.map(function(st){
-        return '<button type="button" class="btn ghost" style="justify-content:space-between;width:100%" data-sched-edit-id="' + esc(st.id) + '">' +
-          '<span><strong>' + esc(st.name) + '</strong> <span class="sub" style="margin-left:6px">' + esc(st.level) + '</span></span>' +
-          '<span style="font-size:12.5px;color:var(--teal)">Edit ▸</span>' +
-        '</button>';
+
+    var statusLabel = s.status === "done" ? "Passed"
+      : s.status === "repeat" ? "Repeated the level"
+      : s.status === "left" ? "Left without completing"
+      : "Active";
+
+    var legendHtml =
+      '<div class="lg" aria-label="Calendar legend">' +
+        '<span><i class="sw" style="background:var(--gr-bg);border-color:var(--gr)"></i>Present</span>' +
+        '<span><i class="sw" style="background:var(--bad-bg);border-color:var(--bad)"></i>Absent</span>' +
+        '<span><i class="sw" style="background:var(--ex-bg);border-color:var(--ex)"></i>Exception</span>' +
+        '<span><i class="sw" style="border-style:dashed;border-color:var(--teal)"></i>Scheduled day</span>' +
+        '<span><i class="sw" style="background:var(--gold);border-color:#c8950a;border-radius:50%"></i>Registration date</span>' +
+      '</div>';
+
+    var actList = active();
+    var dayColsHtml = '<div class="cal-day-list" aria-label="Active students by class day">' +
+      DAYS.map(function(dy){
+        var dl = actList.filter(function(st){ return (st.days || []).indexOf(dy) > -1; })
+          .sort(function(a, b){ return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name); });
+        return '<div class="cal-day-col">' +
+          '<div class="cal-day-hd"><strong>' + esc(dy) + '</strong> <span class="sub">(' + dl.length + ')</span></div>' +
+          (dl.length
+            ? '<ul class="cal-day-students">' + dl.map(function(st){
+                return '<li><button type="button" class="cal-stu-btn' + (st.id === calId ? ' active' : '') + '" data-cal-pick="' + esc(st.id) + '">' +
+                  '<span>' + esc(st.name) + '</span>' +
+                  '<span class="sub" style="margin:0;font-size:11.5px">' + esc(t12(st.time)) + '</span>' +
+                '</button></li>';
+              }).join("") + '</ul>'
+            : '<div class="cal-day-empty">No classes</div>') +
+        '</div>';
       }).join("") +
     '</div>';
 
-    ask(
-      block.label,
-      block.day + " · " + formatSessionRange(block.time, block.duration) + " (" + members.length + " students)",
-      listHtml,
-      "",
-      null
-    );
+    $("calBody").innerHTML =
+      '<div class="cal">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px">' +
+          '<div>' +
+            '<h2>' + esc(s.name) + ' ' + levelBadge(s.level) + '</h2>' +
+            '<p class="sub">' + esc(statusLabel) + ' · ' + esc((s.days || []).join(", ") || "No days set") + ' at ' + esc(t12(s.time)) + ' · Registered ' + esc(fmtD(s.reg)) + '</p>' +
+          '</div>' +
+          '<div class="acts">' + pill(s) + noteBtn(s) + '</div>' +
+        '</div>' +
+        '<div class="meta" style="margin-bottom:8px">' +
+          '<span>Attended ' + cnt(s, "P") + ', absent ' + cnt(s, "A") + ' of ' + s.total + ' paid</span>' +
+          (exc(s) ? '<span>' + exc(s) + (exc(s) > 1 ? ' exceptions given' : ' exception given') + '</span>' : '') +
+        '</div>' +
+        sessionStrip(s) +
+        buildStudentInlineCalendar(s) +
+        legendHtml +
+      '</div>' +
+      dayColsHtml;
 
-    $("d2in").onclick = function(e){
-      var btn = e.target.closest("button[data-sched-edit-id]");
-      if(!btn) return;
-      var st = students.find(function(x){ return x.id === btn.getAttribute("data-sched-edit-id"); });
-      if($("dlg2").open) $("dlg2").close();
-      if(st) openForm(st);
-    };
+    var calBodyEl = $("calBody");
+    if(!calBodyEl._calBound){
+      calBodyEl._calBound = true;
+      calBodyEl.addEventListener("click", function(e){
+        var navBtn = e.target.closest("button[data-stu-nav]");
+        if(navBtn){
+          calM = new Date(calM.getFullYear(), calM.getMonth() + parseInt(navBtn.getAttribute("data-stu-nav"), 10), 1);
+          renderCal();
+          return;
+        }
+        var pickBtn = e.target.closest("button[data-cal-pick]");
+        if(pickBtn){
+          calId = pickBtn.getAttribute("data-cal-pick");
+          renderCal();
+          return;
+        }
+        var dayBtn = e.target.closest("button[data-stu-cal-id]");
+        if(dayBtn){
+          var sid = dayBtn.getAttribute("data-stu-cal-id");
+          var ds = dayBtn.getAttribute("data-date");
+          var st = students.find(function(x){ return x.id === sid; });
+          if(!st || !ds) return;
+          var curMark = (st.att || {})[ds] || "";
+          ask(
+            st.name + " — " + fmtD(ds),
+            "Mark attendance for this date:",
+            '<div class="acts" style="justify-content:flex-start">' +
+              '<button type="button" class="mk p" data-cal-mark="P" aria-pressed="' + (curMark === "P") + '">Present</button>' +
+              '<button type="button" class="mk a" data-cal-mark="A" aria-pressed="' + (curMark === "A") + '">Absent</button>' +
+              '<button type="button" class="mk e" data-cal-mark="E" aria-pressed="' + (curMark === "E") + '">Exception</button>' +
+              '<button type="button" class="mk" data-cal-mark="">Clear</button>' +
+            '</div>',
+            "Done",
+            function(){ return true; }
+          );
+          $("d2in").onclick = function(ev){
+            var mb = ev.target.closest("button[data-cal-mark]");
+            if(!mb) return;
+            var latest = students.find(function(x){ return x.id === sid; });
+            if(!latest) return;
+            var cp = cloneData(latest);
+            applyMarkToDateAndSync(cp, ds, mb.getAttribute("data-cal-mark"));
+            save(cp);
+            if($("dlg2").open) $("dlg2").close();
+          };
+          return;
+        }
+        rowAct(e);
+      });
+    }
+  }
+
+  function isDarkThemeActive(){
+    var attr = document.documentElement.getAttribute("data-theme");
+    if(attr === "dark") return true;
+    if(attr === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+
+  function pickScheduleBlockPalette(seedStr, darkMode){
+    var palettes = darkMode
+      ? [
+          {bg: "#173c8a", border: "#5b8eff", text: "#eef4ff"},
+          {bg: "#164e39", border: "#4fd194", text: "#e6fff2"},
+          {bg: "#5c3b12", border: "#f2ba1d", text: "#fff4d1"},
+          {bg: "#4a245e", border: "#c58aff", text: "#f7edff"},
+          {bg: "#144b5e", border: "#4ec5e8", text: "#e7faff"}
+        ]
+      : [
+          {bg: "#dce8ff", border: "#0a57f2", text: "#0b1f4d"},
+          {bg: "#d3efdf", border: "#1b7f4b", text: "#0c3b23"},
+          {bg: "#fde5c8", border: "#b45309", text: "#451a03"},
+          {bg: "#efe0ff", border: "#6d28d9", text: "#2e1065"},
+          {bg: "#d6f2fa", border: "#0284c7", text: "#082f49"}
+        ];
+    var hash = 0;
+    for(var i = 0; i < seedStr.length; i++){
+      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      hash |= 0;
+    }
+    return palettes[Math.abs(hash) % palettes.length];
   }
 
   function renderSched(){
     var bodyEl = $("schedBody");
     if(!bodyEl) return;
 
-    var actList = active().filter(function(s){
-      return Array.isArray(s.days) && s.days.length && parseTimeMinutes(s.time) !== null;
-    });
-
+    var actList = active();
     if(!actList.length){
-      bodyEl.innerHTML = '<div class="empty">No active students have scheduled class days and times yet. Click <strong>Add students</strong> to build your weekly schedule.</div>';
+      bodyEl.innerHTML = '<div class="empty">No active students scheduled yet.</div>';
       return;
     }
 
-    // Build blocks keyed by day + startSlot + (group name or individual student id)
-    var blockMap = {};
-    var allBlocks = [];
-    var minStart = Infinity;
-    var maxEnd = -Infinity;
+    var blocks = [];
+    var minStart = 24 * 60;
+    var maxEnd = 0;
 
-    actList.forEach(function(s){
-      var startMins = parseTimeMinutes(s.time);
-      if(startMins === null) return;
-      var slotStart = Math.floor(startMins / 30) * 30;
-      var dur = getSessionDurationMinutes(s);
-      var endMins = slotStart + dur;
-      if(slotStart < minStart) minStart = slotStart;
-      if(endMins > maxEnd) maxEnd = endMins;
+    // Build blocks per day and merge students sharing the same group + day + start time.
+    DAYS.forEach(function(dy){
+      var dayStudents = actList.filter(function(s){
+        return (s.days || []).indexOf(dy) > -1 && parseTimeMinutes(s.time) !== null;
+      });
+      var buckets = {};
 
-      var grpName = String(s.group || "").trim();
-      (s.days || []).forEach(function(dy){
-        if(DAYS.indexOf(dy) < 0) return;
-        var bKey = grpName ? (dy + "|" + slotStart + "|grp:" + grpName.toLowerCase()) : (dy + "|" + slotStart + "|stu:" + s.id);
-        if(!blockMap[bKey]){
-          var blk = {
-            key: bKey,
+      dayStudents.forEach(function(s){
+        var startMins = parseTimeMinutes(s.time);
+        var durationMins = getSessionDurationMinutes(s);
+        var grpName = String(s.group || "").trim();
+        var key = dy + "|" + startMins + "|" + (grpName ? "g:" + grpName.toLowerCase() : "s:" + s.id);
+        if(!buckets[key]){
+          buckets[key] = {
             day: dy,
-            time: s.time,
-            slotStart: slotStart,
-            duration: dur,
-            span: Math.max(1, Math.round(dur / 30)),
-            isGroup: !!grpName,
-            label: grpName || s.name,
+            startMins: startMins,
+            durationMins: durationMins,
+            group: grpName,
             level: s.level || "",
             students: []
           };
-          blockMap[bKey] = blk;
-          allBlocks.push(blk);
         }
-        blockMap[bKey].students.push(s);
-        if(dur > blockMap[bKey].duration){
-          blockMap[bKey].duration = dur;
-          blockMap[bKey].span = Math.max(1, Math.round(dur / 30));
+        buckets[key].students.push(s);
+        if(durationMins > buckets[key].durationMins){
+          buckets[key].durationMins = durationMins;
         }
+      });
+
+      Object.keys(buckets).forEach(function(key){
+        var b = buckets[key];
+        b.students.sort(function(a, bSt){ return a.name.localeCompare(bSt.name); });
+        var snappedStart = Math.floor(b.startMins / 30) * 30;
+        var endMins = b.startMins + b.durationMins;
+        var snappedEnd = Math.ceil(endMins / 30) * 30;
+        b.startSlot = snappedStart;
+        b.spanSlots = Math.max(1, Math.round((snappedEnd - snappedStart) / 30));
+        if(snappedStart < minStart) minStart = snappedStart;
+        if(snappedEnd > maxEnd) maxEnd = snappedEnd;
+        blocks.push(b);
       });
     });
 
-    if(!allBlocks.length){
-      bodyEl.innerHTML = '<div class="empty">No classes fall on Sat–Fri. Check student class days to view the weekly schedule.</div>';
+    if(!blocks.length){
+      bodyEl.innerHTML = '<div class="empty">No class times are set for active students.</div>';
       return;
     }
 
-    // Dynamic 30-min range with a small buffer (fallback to 14:00–22:00 if narrow)
-    var gridStart = Math.max(0, Math.floor((minStart - 30) / 30) * 30);
-    var gridEnd = Math.min(24 * 60 + 60, Math.ceil((maxEnd + 30) / 30) * 30);
-    if(gridEnd - gridStart < 240){
-      gridStart = Math.min(gridStart, 14 * 60);
-      gridEnd = Math.max(gridEnd, 22 * 60);
+    var slotStarts = [];
+    for(var m = minStart; m < maxEnd; m += 30){
+      slotStarts.push(m);
     }
 
-    // Build lookup by day -> slotStart -> array of blocks starting there
-    var byDaySlot = {};
-    DAYS.forEach(function(dy){ byDaySlot[dy] = {}; });
-    allBlocks.forEach(function(b){
-      if(!byDaySlot[b.day][b.slotStart]) byDaySlot[b.day][b.slotStart] = [];
-      byDaySlot[b.day][b.slotStart].push(b);
+    var occupied = {};
+    var startsMap = {};
+    blocks.forEach(function(b){
+      startsMap[b.day + "|" + b.startSlot] = b;
+      for(var i = 1; i < b.spanSlots; i++){
+        occupied[b.day + "|" + (b.startSlot + i * 30)] = true;
+      }
     });
 
-    // Track remaining rowspan occupied cells per day
-    var occupied = {};
-    DAYS.forEach(function(dy){ occupied[dy] = 0; });
+    var darkMode = isDarkThemeActive();
+    var thead = '<thead><tr><th class="sched-time-col">Time</th>' +
+      DAYS.map(function(dy){ return "<th>" + esc(dy) + "</th>"; }).join("") +
+      "</tr></thead>";
 
-    var theadHtml = '<thead><tr><th class="sched-time-col">Time</th>' +
-      DAYS.map(function(dy){ return '<th>' + esc(dy) + '</th>'; }).join("") +
-      '</tr></thead>';
-
-    var tbodyHtml = '<tbody>';
-    for(var slot = gridStart; slot < gridEnd; slot += 30){
-      var isMarked = !!markedScheduleSlots[slot];
-      tbodyHtml += '<tr class="' + (isMarked ? 'sched-row-marked' : '') + '">';
-      tbodyHtml += '<td class="sched-slot-lbl"><button type="button" class="sched-time-btn" data-slot="' + slot + '" aria-pressed="' + isMarked + '" title="Highlight ' + esc(formatMinutes12(slot)) + ' row">' + esc(formatMinutes12(slot)) + '</button></td>';
+    var tbodyRows = slotStarts.map(function(slotMins){
+      var rowMarked = !!markedScheduleSlots[slotMins];
+      var cells = '<td class="sched-slot-lbl"><button type="button" class="sched-time-btn" data-sched-slot="' + slotMins + '" aria-pressed="' + rowMarked + '" title="Toggle row highlight">' +
+        esc(formatMinutes12(slotMins)) + "</button></td>";
 
       DAYS.forEach(function(dy){
-        if(occupied[dy] > 0){
-          occupied[dy]--;
-          return;
+        var key = dy + "|" + slotMins;
+        if(occupied[key]) return;
+        var block = startsMap[key];
+        if(block){
+          var seed = block.group ? ("grp:" + block.group.toLowerCase()) : ("stu:" + block.students[0].id);
+          var pal = pickScheduleBlockPalette(seed, darkMode);
+          var ids = block.students.map(function(st){ return st.id; }).join(",");
+          var titleText = block.group
+            ? (block.group + " (" + block.students.map(function(st){ return st.name; }).join(", ") + ")")
+            : block.students[0].name;
+          cells += '<td class="sched-cell" rowspan="' + block.spanSlots + '" style="background:' + pal.bg + ';border-color:' + pal.border + ';color:' + pal.text + '">' +
+            '<div class="sched-block" data-sched-ids="' + esc(ids) + '" data-sched-group="' + esc(block.group) + '" title="Click to edit">' +
+              '<div class="sched-block-nm">' + esc(titleText) + "</div>" +
+              '<div class="sched-block-time">' + esc(formatSessionRange(
+                Math.floor(block.startMins / 60) + ":" + (block.startMins % 60 < 10 ? "0" : "") + (block.startMins % 60),
+                block.durationMins
+              )) + "</div>" +
+              (block.level ? '<div class="sched-block-lvl">' + esc(block.level) + "</div>" : "") +
+            "</div></td>";
+        } else {
+          cells += '<td class="sched-empty"></td>';
         }
-        var blocksHere = byDaySlot[dy][slot];
-        if(!blocksHere || !blocksHere.length){
-          tbodyHtml += '<td class="sched-empty"></td>';
-          return;
-        }
-
-        // Compute max rowspan for this cell if multiple classes start at the exact same slot
-        var maxSpan = blocksHere.reduce(function(m, b){ return Math.max(m, b.span); }, 1);
-        occupied[dy] = maxSpan - 1;
-
-        var inner = blocksHere.map(function(b){
-          var col = schedBlockPalette(b.label, b.isGroup);
-          var regTxt = b.isGroup
-            ? (b.students.length + (b.students.length === 1 ? " student" : " students"))
-            : "1-on-1";
-          return '<div class="sched-block" role="button" tabindex="0" data-sched-key="' + esc(b.key) + '" ' +
-            'style="background:' + col.bg + ';border-left:4px solid ' + col.bd + ';color:' + col.tx + ';margin-bottom:' + (blocksHere.length > 1 ? '4px' : '0') + '">' +
-              '<div class="sched-block-nm"><span>' + esc(b.label) + '</span></div>' +
-              '<div class="sched-block-time">' + esc(formatSessionRange(b.time, b.duration)) + '</div>' +
-              '<div class="sched-block-lvl">' + esc(b.level) + '</div>' +
-              '<div class="sched-block-reg">' + esc(regTxt) + '</div>' +
-            '</div>';
-        }).join("");
-
-        tbodyHtml += '<td class="sched-cell" rowspan="' + maxSpan + '">' + inner + '</td>';
       });
 
-      tbodyHtml += '</tr>';
-    }
+      return '<tr class="' + (rowMarked ? "sched-row-marked" : "") + '">' + cells + "</tr>";
+    }).join("");
 
-    tbodyHtml += '<tr class="sched-footer-row"><td class="sched-slot-lbl">' + esc(formatMinutes12(gridEnd)) + '</td>' +
+    var footerRow = '<tr class="sched-footer-row"><td class="sched-slot-lbl">End</td>' +
       DAYS.map(function(){ return '<td class="sched-empty"></td>'; }).join("") +
-      '</tr>';
-    tbodyHtml += '</tbody>';
+      "</tr>";
 
     bodyEl.innerHTML =
       '<div class="sched-wrap">' +
-        '<table class="sched-grid" aria-label="Weekly class schedule">' + theadHtml + tbodyHtml + '</table>' +
-      '</div>';
+        '<table class="sched-grid" aria-label="Weekly class schedule">' +
+          thead +
+          "<tbody>" + tbodyRows + footerRow + "</tbody>" +
+        "</table>" +
+      "</div>";
 
-    // Store block lookup for click handlers
-    bodyEl._schedBlocks = blockMap;
     if(!bodyEl._schedBound){
       bodyEl._schedBound = true;
       bodyEl.addEventListener("click", function(e){
-        var timeBtn = e.target.closest("button.sched-time-btn");
-        if(timeBtn){
-          var sl = parseInt(timeBtn.getAttribute("data-slot"), 10);
-          if(!isNaN(sl)){
-            markedScheduleSlots[sl] = !markedScheduleSlots[sl];
+        var slotBtn = e.target.closest("button[data-sched-slot]");
+        if(slotBtn){
+          var slotVal = parseInt(slotBtn.getAttribute("data-sched-slot"), 10);
+          if(!isNaN(slotVal)){
+            markedScheduleSlots[slotVal] = !markedScheduleSlots[slotVal];
             renderSched();
           }
           return;
         }
-        var blkEl = e.target.closest(".sched-block");
-        if(blkEl){
-          var map = bodyEl._schedBlocks || {};
-          var blk = map[blkEl.getAttribute("data-sched-key")];
-          if(!blk) return;
-          if(blk.isGroup && blk.students.length > 1) openSchedGroupDialog(blk);
-          else if(blk.students[0]) openForm(blk.students[0]);
+        var blk = e.target.closest("[data-sched-ids]");
+        if(!blk) return;
+        var ids = (blk.getAttribute("data-sched-ids") || "").split(",").filter(Boolean);
+        if(!ids.length) return;
+        if(ids.length === 1){
+          var st = students.find(function(x){ return x.id === ids[0]; });
+          if(st) openForm(st);
+          return;
         }
-      });
-      bodyEl.addEventListener("keydown", function(e){
-        if(e.key !== "Enter" && e.key !== " ") return;
-        var blkEl = e.target.closest(".sched-block");
-        if(!blkEl) return;
-        e.preventDefault();
-        blkEl.click();
+        var groupName = blk.getAttribute("data-sched-group") || "Group";
+        var pickerHtml = ids.map(function(id){
+          var st = students.find(function(x){ return x.id === id; });
+          if(!st) return "";
+          return '<button type="button" class="btn ghost" style="width:100%;justify-content:space-between;margin-bottom:6px" data-pick-edit="' + esc(st.id) + '">' +
+            '<span>' + esc(st.name) + '</span><span class="sub" style="margin:0">' + esc(st.level) + "</span></button>";
+        }).join("");
+        ask(groupName, "Choose a student to edit:", pickerHtml, "", null);
+        $("d2in").onclick = function(ev){
+          var pick = ev.target.closest("button[data-pick-edit]");
+          if(!pick) return;
+          var st = students.find(function(x){ return x.id === pick.getAttribute("data-pick-edit"); });
+          if($("dlg2").open) $("dlg2").close();
+          if(st) openForm(st);
+        };
       });
     }
   }

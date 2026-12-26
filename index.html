@@ -3,13 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>TRUSTED ENGLISH TRAINERS — Class register</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M5 6.5C5 4.84315 6.34315 3.5 8 3.5H33C34.6569 3.5 36 4.84315 36 6.5V12.5C36 14.1569 34.6569 15.5 33 15.5H15.5L11.2 19.3C10.2 20.18 8.6 19.47 8.6 18.14V15.5H8C6.34315 15.5 5 14.1569 5 12.5V6.5Z' fill='%23F2BA1D'/%3E%3Crect x='5' y='17.5' width='31' height='10.5' rx='3' fill='%230A57F2'/%3E%3Cpath d='M5 30.5C5 29.1193 6.11929 28 7.5 28H14.2L18.4 24.1C19.4 23.18 21 23.89 21 25.25V28H33.5C34.8807 28 36 29.1193 36 30.5V34.5C36 35.8807 34.8807 37 33.5 37H7.5C6.11929 37 5 35.8807 5 34.5V30.5Z' fill='%230A57F2'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
-/* ==========================================================================
-   Color Palette & Theme Tokens
-   ========================================================================== */
 :root {
   --bg: #EAF1FF;
   --surface: #FFFFFF;
@@ -30,6 +26,7 @@
   --ex-bg: #fde5c8;
   --gr: #1b7f4b;
   --gr-bg: #d3efdf;
+  --grp-bg: rgba(10, 87, 242, 0.08);
   --hd: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --bd: "Public Sans", system-ui, "Segoe UI", sans-serif;
   box-sizing: border-box;
@@ -59,12 +56,11 @@
     --ex-bg: #43300f;
     --gr: #6fdc9d;
     --gr-bg: #123a28;
+    --grp-bg: rgba(47, 111, 245, 0.18);
   }
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
+:root[data-theme="light"] { color-scheme: light; }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -87,15 +83,11 @@
   --ex-bg: #43300f;
   --gr: #6fdc9d;
   --gr-bg: #123a28;
+  --grp-bg: rgba(47, 111, 245, 0.18);
 }
 
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-}
-
-* {
-  box-sizing: border-box;
-}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -105,1657 +97,486 @@ body {
   transition: background-color 0.28s ease, color 0.25s ease;
 }
 
-header,
-.clk,
-.stat,
-.row,
-.cal,
-.cal-day-col,
-.sched-wrap,
-.theme-fab,
-input,
-select,
-textarea,
-.btn,
-.mk,
-.dh {
+header, .clk, .stat, .row, .cal, .cal-day-col, .sched-wrap, .theme-fab,
+input, select, textarea, .btn, .mk, .dh {
   transition: background-color 0.28s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.16s ease;
 }
 
-@keyframes tabPanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+@keyframes tabPanelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardReveal { from { opacity: 0; transform: translateY(-5px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dialogPopIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes themeSpinSwap { 0% { transform: rotate(-45deg) scale(0.8); opacity: 0.4; } 100% { transform: rotate(0deg) scale(1); opacity: 1; } }
 
-@keyframes cardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-5px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+main > section:not([hidden]) { animation: tabPanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+dialog[open] { animation: dialogPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+dialog[open]::backdrop { background: rgba(7, 20, 51, 0.48); backdrop-filter: blur(2px); animation: tabPanelIn 0.18s ease both; }
+.theme-fab.is-switching svg { animation: themeSpinSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-@keyframes dialogPopIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+.snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-@keyframes themeSpinSwap {
-  0% {
-    transform: rotate(-45deg) scale(0.8);
-    opacity: 0.4;
-  }
-  100% {
-    transform: rotate(0deg) scale(1);
-    opacity: 1;
-  }
-}
+main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
 
-main > section:not([hidden]) {
-  animation: tabPanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+h1 { font: 700 28px/1.1 var(--hd); margin: 0; color: var(--head); }
+h2 { font: 700 20px/1.2 var(--hd); margin: 0; color: var(--head); }
 
-dialog[open] {
-  animation: dialogPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-dialog[open]::backdrop {
-  background: rgba(7, 20, 51, 0.48);
-  backdrop-filter: blur(2px);
-  animation: tabPanelIn 0.18s ease both;
-}
-
-.theme-fab.is-switching svg {
-  animation: themeSpinSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Full-viewport ambient falling snow behind the register */
-.snow-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-main {
-  position: relative;
-  z-index: 1;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 20px 16px 64px;
-}
-
-h1 {
-  font: 700 28px/1.1 var(--hd);
-  margin: 0;
-  color: var(--head);
-}
-
-h2 {
-  font: 700 20px/1.2 var(--hd);
-  margin: 0;
-  color: var(--head);
-}
-
-/* ==========================================================================
-   Header & Dual Clocks
-   ========================================================================== */
+/* Header & Clocks */
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  border-bottom: 5px solid var(--gold);
-  padding: 16px 20px;
-  box-shadow: 0 4px 16px rgba(10, 87, 242, 0.08);
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 18px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; border-bottom: 5px solid var(--gold);
+  padding: 16px 20px; box-shadow: 0 4px 16px rgba(10, 87, 242, 0.08);
 }
-
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
+.brand-lockup { display: flex; align-items: center; gap: 14px; }
 .brand-emblem {
-  width: 50px;
-  height: 50px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px;
+  width: 50px; height: 50px; flex-shrink: 0; border-radius: 12px;
+  background: var(--bg); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; padding: 6px;
 }
-
-/* Subtle Cloud Sync Status Pill */
 .sync-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); white-space: nowrap;
 }
-
-.sync-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--mute);
-  flex-shrink: 0;
-}
-
-.sync-badge[data-state="synced"] {
-  background: var(--gr-bg);
-  border-color: var(--gr);
-  color: var(--gr);
-}
-
-.sync-badge[data-state="synced"] .sync-dot {
-  background: var(--gr);
-}
-
-.sync-badge[data-state="saving"] {
-  background: var(--ok-bg);
-  border-color: var(--teal);
-  color: var(--teal);
-}
-
-.sync-badge[data-state="saving"] .sync-dot {
-  background: var(--teal);
-  animation: syncPulse 1.1s ease-in-out infinite;
-}
-
-.sync-badge[data-state="offline"] {
-  background: var(--ex-bg);
-  border-color: var(--ex);
-  color: var(--ex);
-}
-
-.sync-badge[data-state="offline"] .sync-dot {
-  background: var(--ex);
-}
-
-.sync-badge[data-state="error"] {
-  background: var(--bad-bg);
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-.sync-badge[data-state="error"] .sync-dot {
-  background: var(--bad);
-}
-
-@keyframes syncPulse {
-  0%, 100% { transform: scale(0.85); opacity: 0.65; }
-  50% { transform: scale(1.2); opacity: 1; }
-}
+.sync-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mute); flex-shrink: 0; }
+.sync-badge[data-state="synced"] { background: var(--gr-bg); border-color: var(--gr); color: var(--gr); }
+.sync-badge[data-state="synced"] .sync-dot { background: var(--gr); }
+.sync-badge[data-state="saving"] { background: var(--ok-bg); border-color: var(--teal); color: var(--teal); }
+.sync-badge[data-state="saving"] .sync-dot { background: var(--teal); animation: syncPulse 1.1s ease-in-out infinite; }
+.sync-badge[data-state="offline"] { background: var(--ex-bg); border-color: var(--ex); color: var(--ex); }
+.sync-badge[data-state="offline"] .sync-dot { background: var(--ex); }
+.sync-badge[data-state="error"] { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.sync-badge[data-state="error"] .sync-dot { background: var(--bad); }
+@keyframes syncPulse { 0%, 100% { transform: scale(0.85); opacity: 0.65; } 50% { transform: scale(1.2); opacity: 1; } }
 
 .brand-kicker {
-  font: 700 12px/1.15 var(--bd);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 3px;
+  font: 700 12px/1.15 var(--bd); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
 }
+header h1 { color: var(--head); font-size: 26px; }
+header .sub { color: var(--mute); margin-top: 4px; }
+header .btn { background: var(--gold); color: #0B1F4D; border: 1.5px solid #d4a111; }
+.sub { color: var(--mute); font-size: 14px; margin: 4px 0 0; }
 
-header h1 {
-  color: var(--head);
-  font-size: 26px;
-}
-
-header .sub {
-  color: var(--mute);
-  margin-top: 4px;
-}
-
-header .btn {
-  background: var(--gold);
-  color: #0B1F4D;
-  border: 1.5px solid #d4a111;
-}
-
-.sub {
-  color: var(--mute);
-  font-size: 14px;
-  margin: 4px 0 0;
-}
-
-.clocks {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
+.clocks { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .clk {
-  flex: 1 1 240px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--teal);
-  border-radius: 9px;
-  padding: 8px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex: 1 1 240px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--teal); border-radius: 9px;
+  padding: 8px 12px; display: flex; flex-direction: column; gap: 2px;
 }
-
-.clk b {
-  font: 700 20px/1.1 var(--hd);
-  font-variant-numeric: tabular-nums;
-  color: var(--head);
-}
-
-.clk .cl {
-  font-size: 12px;
-  color: var(--mute);
-  font-weight: 600;
-}
-
+.clk b { font: 700 20px/1.1 var(--hd); font-variant-numeric: tabular-nums; color: var(--head); }
+.clk .cl { font-size: 12px; color: var(--mute); font-weight: 600; }
 .clk input {
-  padding: 4px 8px;
-  font-size: 12.5px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  margin: 2px 0;
+  padding: 4px 8px; font-size: 12.5px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin: 2px 0;
 }
+.clk .sub { margin: 0; font-size: 12px; }
 
-.clk .sub {
-  margin: 0;
-  font-size: 12px;
-}
-
-/* Live Cairo weather forecast strip inside the Cairo clock card */
 .clk-weather {
-  margin-top: 4px;
-  padding-top: 5px;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
-  font-size: 11.5px;
-  color: var(--ink);
+  margin-top: 4px; padding-top: 5px; border-top: 1px dashed var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 8px; font-size: 11.5px; color: var(--ink);
 }
+.clk-weather-main { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.clk-weather-icon { font-size: 13.5px; line-height: 1; }
+.clk-weather-temp { font: 700 12px/1.15 var(--hd); font-variant-numeric: tabular-nums; color: var(--head); }
+.clk-weather-range { font-size: 11px; color: var(--mute); font-variant-numeric: tabular-nums; }
 
-.clk-weather-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-}
-
-.clk-weather-icon {
-  font-size: 13.5px;
-  line-height: 1;
-}
-
-.clk-weather-temp {
-  font: 700 12px/1.15 var(--hd);
-  font-variant-numeric: tabular-nums;
-  color: var(--head);
-}
-
-.clk-weather-range {
-  font-size: 11px;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   Stats Grid & Celebratory Hero Banner
-   ========================================================================== */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-@media (max-width: 720px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .stat {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--teal);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
   box-shadow: 0 3px 10px rgba(10, 87, 242, 0.06);
 }
+.stat b { font: 700 24px/1.1 var(--hd); font-variant-numeric: tabular-nums; color: var(--head); }
+.stat span { font-size: 13px; color: var(--mute); font-weight: 500; }
 
-.stat b {
-  font: 700 24px/1.1 var(--hd);
-  font-variant-numeric: tabular-nums;
-  color: var(--head);
+button.stat.stat-passed, button.stat.stat-repeat, button.stat.stat-left, button.stat.stat-active {
+  width: 100%; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none;
+  font: inherit; position: relative;
 }
-
-.stat span {
-  font-size: 13px;
-  color: var(--mute);
-  font-weight: 500;
-}
-
-/* Clickable "Passed" stat card button */
-button.stat.stat-passed {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  position: relative;
-}
-
-.stat-passed-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+.stat-passed-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 .stat-passed-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--gr-bg);
-  color: var(--gr);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--gr-bg); color: var(--gr);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   border: 1px solid rgba(27, 127, 75, 0.25);
 }
-
 button.stat.stat-passed:hover {
-  transform: translateY(-2px);
-  border-color: var(--gr);
-  background: var(--gr-bg);
+  transform: translateY(-2px); border-color: var(--gr); background: var(--gr-bg);
   box-shadow: 0 8px 18px rgba(27, 127, 75, 0.16);
 }
-
-button.stat.stat-passed:hover .stat-passed-icon {
-  background: var(--gr);
-  color: #ffffff;
-  border-color: var(--gr);
-}
-
-button.stat.stat-passed:active {
-  transform: translateY(0) scale(0.99);
-}
-
-button.stat.stat-passed:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Clickable "Repeated the level" and "Left without completing" stat card buttons */
-button.stat.stat-repeat,
-button.stat.stat-left {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  position: relative;
-}
+button.stat.stat-passed:hover .stat-passed-icon { background: var(--gr); color: #fff; border-color: var(--gr); }
+button.stat.stat-passed:active { transform: translateY(0) scale(0.99); }
+button.stat.stat-passed:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .stat-repeat-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--ex-bg);
-  color: var(--ex);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--ex-bg); color: var(--ex);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   border: 1px solid rgba(180, 83, 9, 0.25);
 }
-
 button.stat.stat-repeat:hover {
-  transform: translateY(-2px);
-  border-color: var(--ex);
-  background: var(--ex-bg);
+  transform: translateY(-2px); border-color: var(--ex); background: var(--ex-bg);
   box-shadow: 0 8px 18px rgba(180, 83, 9, 0.16);
 }
-
-button.stat.stat-repeat:hover .stat-repeat-icon {
-  background: var(--ex);
-  color: #ffffff;
-  border-color: var(--ex);
-}
-
-button.stat.stat-repeat:active {
-  transform: translateY(0) scale(0.99);
-}
-
-button.stat.stat-repeat:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
+button.stat.stat-repeat:hover .stat-repeat-icon { background: var(--ex); color: #fff; border-color: var(--ex); }
+button.stat.stat-repeat:active { transform: translateY(0) scale(0.99); }
+button.stat.stat-repeat:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .stat-left-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--bad-bg);
-  color: var(--bad);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--bad-bg); color: var(--bad);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   border: 1px solid rgba(179, 38, 30, 0.25);
 }
-
 button.stat.stat-left:hover {
-  transform: translateY(-2px);
-  border-color: var(--bad);
-  background: var(--bad-bg);
+  transform: translateY(-2px); border-color: var(--bad); background: var(--bad-bg);
   box-shadow: 0 8px 18px rgba(179, 38, 30, 0.16);
 }
-
-button.stat.stat-left:hover .stat-left-icon {
-  background: var(--bad);
-  color: #ffffff;
-  border-color: var(--bad);
-}
-
-button.stat.stat-left:active {
-  transform: translateY(0) scale(0.99);
-}
-
-button.stat.stat-left:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Clickable "Active students" stat card button */
-button.stat.stat-active {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  position: relative;
-}
+button.stat.stat-left:hover .stat-left-icon { background: var(--bad); color: #fff; border-color: var(--bad); }
+button.stat.stat-left:active { transform: translateY(0) scale(0.99); }
+button.stat.stat-left:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .stat-active-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--ok-bg);
-  color: var(--teal);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--ok-bg); color: var(--teal);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   border: 1px solid rgba(10, 87, 242, 0.25);
 }
-
 button.stat.stat-active:hover {
-  transform: translateY(-2px);
-  border-color: var(--teal);
-  background: var(--ok-bg);
+  transform: translateY(-2px); border-color: var(--teal); background: var(--ok-bg);
   box-shadow: 0 8px 18px rgba(10, 87, 242, 0.16);
 }
-
-button.stat.stat-active:hover .stat-active-icon {
-  background: var(--teal);
-  color: #ffffff;
-  border-color: var(--teal);
-}
-
-button.stat.stat-active:active {
-  transform: translateY(0) scale(0.99);
-}
-
-button.stat.stat-active:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
+button.stat.stat-active:hover .stat-active-icon { background: var(--teal); color: #fff; border-color: var(--teal); }
+button.stat.stat-active:active { transform: translateY(0) scale(0.99); }
+button.stat.stat-active:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .hero-total {
-  grid-column: 1 / -1;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 20px;
-  border-radius: 14px;
+  grid-column: 1 / -1; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 20px; border-radius: 14px;
   border: 1.5px solid rgba(242, 186, 29, 0.72);
   background: linear-gradient(125deg, #0a57f2 0%, #09359c 55%, #071e5c 100%);
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(10, 87, 242, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --hx: 50%;
-  --hy: 50%;
-  --px: 0;
-  --py: 0;
+  --hx: 50%; --hy: 50%; --px: 0; --py: 0;
 }
-
 .hero-spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
   transition: opacity 0.22s ease;
   background: radial-gradient(240px circle at var(--hx) var(--hy), rgba(242, 186, 29, 0.34), rgba(255, 255, 255, 0.14) 42%, transparent 72%);
 }
-
-.hero-total.is-hovered .hero-spotlight {
-  opacity: 1;
-}
-
+.hero-total.is-hovered .hero-spotlight { opacity: 1; }
 .hero-confetti-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -8px), 0);
   transition: transform 0.16s ease-out;
 }
-
 .hero-left {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 14px;
   transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 3px), 0);
   transition: transform 0.16s ease-out;
 }
-
 .hero-badge {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 2px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: #ffffff;
+  border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
 }
-
 .hero-kicker {
-  display: inline-block;
-  font: 700 10.5px/1.1 var(--bd);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0b1f4d;
-  background: var(--gold);
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-bottom: 3px;
+  display: inline-block; font: 700 10.5px/1.1 var(--bd); letter-spacing: 0.08em;
+  text-transform: uppercase; color: #0b1f4d; background: var(--gold);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 3px;
 }
-
-.hero-title {
-  font: 700 19px/1.15 var(--hd);
-  color: #ffffff;
-}
-
-.hero-sub {
-  font-size: 12.5px;
-  color: rgba(234, 241, 255, 0.9);
-  margin-top: 1px;
-}
-
+.hero-title { font: 700 19px/1.15 var(--hd); color: #ffffff; }
+.hero-sub { font-size: 12.5px; color: rgba(234, 241, 255, 0.9); margin-top: 1px; }
 .hero-right {
-  position: relative;
-  z-index: 1;
+  position: relative; z-index: 1;
   transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * -4px), 0);
   transition: transform 0.16s ease-out;
 }
-
 .hero-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 66px;
-  padding: 6px 16px;
-  border-radius: 12px;
-  border: 2px solid var(--gold);
-  background: rgba(7, 20, 51, 0.55);
-  color: var(--gold);
-  font: 700 28px/1 var(--hd);
-  font-variant-numeric: tabular-nums;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 66px;
+  padding: 6px 16px; border-radius: 12px; border: 2px solid var(--gold);
+  background: rgba(7, 20, 51, 0.55); color: var(--gold);
+  font: 700 28px/1 var(--hd); font-variant-numeric: tabular-nums;
 }
-
 @keyframes heroSparkPop {
   0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
   100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -18px))) scale(1.35); opacity: 0; }
 }
-
 .hero-cursor-spark {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--gold);
-  box-shadow: 0 0 8px var(--gold);
-  pointer-events: none;
-  z-index: 2;
+  position: absolute; width: 8px; height: 8px; border-radius: 999px; background: var(--gold);
+  box-shadow: 0 0 8px var(--gold); pointer-events: none; z-index: 2;
   animation: heroSparkPop 0.68s ease-out forwards;
 }
 
-/* ==========================================================================
-   Tabs, Buttons, Badges & Filter Bars
-   ========================================================================== */
-.tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
+/* Tabs, buttons, badges */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
 .tab {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: 600 14px/1.2 var(--bd);
-  cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; font: 600 14px/1.2 var(--bd); cursor: pointer;
 }
+.tab:hover { border-color: var(--teal); color: var(--teal); }
+.tab[aria-selected="true"] { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
 
-.tab:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.bar input[type="date"], .bar input[type="search"], .bar select {
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; font: 500 14px/1.3 var(--bd); min-height: 38px;
 }
-
-.tab[aria-selected="true"] {
-  background: var(--teal);
-  color: var(--teal-ink);
-  border-color: var(--teal);
-}
-
-.bar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.bar input[type="date"],
-.bar input[type="search"],
-.bar select {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font: 500 14px/1.3 var(--bd);
-  min-height: 38px;
-}
-
 .btn {
-  background: var(--teal);
-  color: var(--teal-ink);
-  border: 1.5px solid var(--teal);
-  border-radius: 8px;
-  padding: 9px 15px;
-  font: 600 14px/1.2 var(--bd);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  background: var(--teal); color: var(--teal-ink); border: 1.5px solid var(--teal);
+  border-radius: 8px; padding: 9px 15px; font: 600 14px/1.2 var(--bd); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
-
-.btn:hover {
-  filter: brightness(1.06);
-}
-
-.btn.sm {
-  padding: 6px 10px;
-  font-size: 13px;
-}
-
-.btn.ghost {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--line);
-}
-
-.btn.ghost:hover {
-  border-color: var(--teal);
-  color: var(--teal);
-}
-
-.acts {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
+.btn:hover { filter: brightness(1.06); }
+.btn.sm { padding: 6px 10px; font-size: 13px; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--teal); color: var(--teal); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .ic {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  vertical-align: middle;
+  background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 8px; width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; vertical-align: middle;
 }
+.ic.has-notes { background: var(--gold); border-color: #c8950a; color: #0b1f4d; }
 
-.ic.has-notes {
-  background: var(--gold);
-  border-color: #c8950a;
-  color: #0b1f4d;
+.lvl-badge, .sess-time, .pill, .tag {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
 }
+.sess-time { background: var(--ok-bg); border-color: var(--teal); color: var(--head); font-variant-numeric: tabular-nums; }
+.pill.low { background: var(--ex-bg); border-color: var(--ex); color: var(--ex); }
+.pill.zero { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
 
-.lvl-badge,
-.sess-time,
-.pill,
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.sess-time {
-  background: var(--ok-bg);
-  border-color: var(--teal);
-  color: var(--head);
-  font-variant-numeric: tabular-nums;
-}
-
-.pill.low {
-  background: var(--ex-bg);
-  border-color: var(--ex);
-  color: var(--ex);
-}
-
-.pill.zero {
-  background: var(--bad-bg);
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-/* ==========================================================================
-   Student Rows, Group Headers & Session Strips
-   ========================================================================== */
+/* Rows, group headers */
 .gh {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-left: 5px solid var(--gold);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin: 14px 0 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--surface); border: 1.5px solid var(--line); border-left: 5px solid var(--gold);
+  border-radius: 10px; padding: 10px 14px; margin: 14px 0 8px;
 }
-
 .gh h3 {
-  margin: 0;
-  font: 700 16px/1.25 var(--hd);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  margin: 0; font: 700 16px/1.25 var(--hd);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
-
 .gt {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  padding: 2px 4px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  background: transparent; border: 0; color: inherit; font: inherit;
+  cursor: pointer; padding: 2px 4px; display: inline-flex; align-items: center; gap: 6px;
 }
-
 .dh {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 0 8px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px; margin: 20px 0 8px;
+  padding-bottom: 6px; border-bottom: 2px solid var(--line);
 }
-
 .row {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 8px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 8px;
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
   animation: cardReveal 0.2s ease both;
 }
-
-.row.ungrouped-collapsed {
-  grid-template-columns: 1fr;
-  padding: 8px 12px;
-}
-
+.row.ungrouped-collapsed { grid-template-columns: 1fr; padding: 8px 12px; }
 .stu-toggle {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  font: 600 15px/1.3 var(--bd);
-  text-align: left;
-  cursor: pointer;
-  padding: 2px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  width: 100%; background: transparent; border: 0; color: var(--ink);
+  font: 600 15px/1.3 var(--bd); text-align: left; cursor: pointer; padding: 2px 4px;
+  display: flex; align-items: center; justify-content: space-between;
 }
-
-.stu-toggle-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
+.stu-toggle-left { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .stu-body {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--line);
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto;
+  gap: 12px; padding-top: 8px; border-top: 1px dashed var(--line);
 }
-
-.nm {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font: 700 16px/1.3 var(--bd);
-}
-
-.meta {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--mute);
-}
-
-.sb {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
+.nm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 700 16px/1.3 var(--bd); }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 13px; color: var(--mute); }
+.sb { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .mk {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 7px;
-  padding: 6px 10px;
-  font: 600 12.5px/1.1 var(--bd);
-  cursor: pointer;
+  background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 7px; padding: 6px 10px; font: 600 12.5px/1.1 var(--bd); cursor: pointer;
 }
+.mk.sm { padding: 4px 8px; font-size: 12px; }
+.mk.c[aria-pressed="true"] { background: var(--gr-bg); color: var(--gr); border-color: var(--gr); }
+.mk.r[aria-pressed="true"] { background: var(--ex-bg); color: var(--ex); border-color: var(--ex); }
+.mk.l[aria-pressed="true"] { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.mk.e[aria-pressed="true"] { background: var(--ex-bg); color: var(--ex); border-color: var(--ex); }
 
-.mk.sm {
-  padding: 4px 8px;
-  font-size: 12px;
-}
-
-.mk.c[aria-pressed="true"] {
-  background: var(--gr-bg);
-  color: var(--gr);
-  border-color: var(--gr);
-}
-
-.mk.r[aria-pressed="true"] {
-  background: var(--ex-bg);
-  color: var(--ex);
-  border-color: var(--ex);
-}
-
-.mk.l[aria-pressed="true"] {
-  background: var(--bad-bg);
-  color: var(--bad);
-  border-color: var(--bad);
-}
-
-.mk.e[aria-pressed="true"] {
-  background: var(--ex-bg);
-  color: var(--ex);
-  border-color: var(--ex);
-}
-
-.sess-row {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-
+.sess-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
 .sess-btn {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  padding: 3px 8px;
-  font: 700 11.5px/1.2 var(--bd);
-  cursor: pointer;
+  background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 6px; padding: 3px 8px; font: 700 11.5px/1.2 var(--bd); cursor: pointer;
 }
+.sess-btn.att { background: var(--gr-bg); color: var(--gr); border-color: var(--gr); }
+.sess-btn.abs { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
 
-.sess-btn.att {
-  background: var(--gr-bg);
-  color: var(--gr);
-  border-color: var(--gr);
+/* ===== NEW: highlighted container grouping expanded group members ===== */
+.group-body {
+  position: relative;
+  margin: -8px 0 14px 12px;
+  padding: 8px 8px 2px 16px;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, var(--grp-bg) 0%, transparent 78%);
 }
-
-.sess-btn.abs {
-  background: var(--bad-bg);
-  color: var(--bad);
-  border-color: var(--bad);
-}
-
-/* ==========================================================================
-   Calendar View
-   ========================================================================== */
-.cal {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-
-.cal2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 720px) {
-  .cal2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.ch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.gd {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.wd {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mute);
-  padding: 4px 0;
-}
-
-.dy {
-  min-height: 44px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font: 600 13px/1.1 var(--bd);
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dy.n {
-  background: transparent;
-  border-color: transparent;
-  cursor: default;
-}
-
-.dy.s {
-  border-style: dashed;
-  border-color: var(--teal);
-}
-
-.dy.P {
-  background: var(--gr-bg);
-  border-color: var(--gr);
-  color: var(--gr);
-}
-
-.dy.A {
-  background: var(--bad-bg);
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-.dy.E {
-  background: var(--ex-bg);
-  border-color: var(--ex);
-  color: var(--ex);
-}
-
-.dy-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.dy-reg-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.dy-tag {
-  font-size: 10px;
-  font-weight: 700;
-  align-self: flex-end;
-}
-
-.lg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--mute);
-  align-items: center;
-}
-
-.sw {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
+.group-body::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
   border-radius: 4px;
-  border: 1.5px solid var(--line);
-  margin-right: 6px;
-  vertical-align: -2px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--gold) 100%);
 }
+.group-body > .row:last-child { margin-bottom: 4px; }
+/* ====================================================================== */
 
-.cal-day-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 10px;
-  margin-top: 14px;
+/* Calendar */
+.cal { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.cal2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .cal2 { grid-template-columns: 1fr; } }
+.ch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.wd { text-align: center; font-size: 12px; font-weight: 700; color: var(--mute); padding: 4px 0; }
+.dy {
+  min-height: 44px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: 600 13px/1.1 var(--bd);
+  cursor: pointer; padding: 4px; display: flex; flex-direction: column; justify-content: space-between;
 }
-
-.cal-day-col {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.cal-day-hd {
-  font-size: 14px;
-  color: var(--head);
-  margin-bottom: 6px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--line);
-}
-
-.cal-day-students {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
+.dy.n { background: transparent; border-color: transparent; cursor: default; }
+.dy.s { border-style: dashed; border-color: var(--teal); }
+.dy.P { background: var(--gr-bg); border-color: var(--gr); color: var(--gr); }
+.dy.A { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.dy.E { background: var(--ex-bg); border-color: var(--ex); color: var(--ex); }
+.dy-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.dy-reg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.dy-tag { font-size: 10px; font-weight: 700; align-self: flex-end; }
+.lg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--mute); align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line); margin-right: 6px; vertical-align: -2px; }
+.cal-day-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+.cal-day-col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cal-day-hd { font-size: 14px; color: var(--head); margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cal-day-students { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .cal-stu-btn {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 13px;
-  color: var(--ink);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
+  width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 8px; font-size: 13px; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
 }
+.cal-stu-btn.active { background: var(--ok-bg); border-color: var(--teal); font-weight: 700; }
+.cal-day-empty { font-size: 12.5px; color: var(--mute); }
 
-.cal-stu-btn.active {
-  background: var(--ok-bg);
-  border-color: var(--teal);
-  font-weight: 700;
-}
-
-.cal-day-empty {
-  font-size: 12.5px;
-  color: var(--mute);
-}
-
-/* ==========================================================================
-   3D Weekly Schedule Grid
-   ========================================================================== */
+/* Schedule */
 .sched-wrap {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  padding: 12px;
-  overflow-x: auto;
-  perspective: 1200px;
-  box-shadow:
-    0 16px 32px rgba(10, 87, 242, 0.14),
-    0 4px 0 rgba(11, 31, 77, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 12px; overflow-x: auto; perspective: 1200px;
+  box-shadow: 0 16px 32px rgba(10, 87, 242, 0.14), 0 4px 0 rgba(11, 31, 77, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
-
-.sched-grid {
-  width: 100%;
-  min-width: 780px;
-  border-collapse: separate;
-  border-spacing: 3px;
-  table-layout: fixed;
-}
-
-.sched-grid th,
-.sched-grid td {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  vertical-align: top;
-}
-
+.sched-grid { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.sched-grid th, .sched-grid td { border: 1px solid var(--line); border-radius: 7px; vertical-align: top; }
 .sched-grid thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  position: sticky; top: 0; z-index: 2;
   background: linear-gradient(180deg, var(--teal) 0%, #083fb5 100%);
-  color: #ffffff;
-  font: 700 13px/1.2 var(--hd);
-  padding: 9px 6px;
-  text-align: center;
+  color: #ffffff; font: 700 13px/1.2 var(--hd); padding: 9px 6px; text-align: center;
   border-bottom: 3px solid var(--gold);
-  box-shadow:
-    0 4px 0 rgba(7, 20, 51, 0.25),
-    0 6px 12px rgba(10, 87, 242, 0.18);
+  box-shadow: 0 4px 0 rgba(7, 20, 51, 0.25), 0 6px 12px rgba(10, 87, 242, 0.18);
 }
-
-.sched-time-col {
-  width: 82px;
-}
-
+.sched-time-col { width: 82px; }
 .sched-slot-lbl {
-  background: var(--bg);
-  color: var(--mute);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-align: center;
-  vertical-align: middle !important;
-  padding: 2px;
+  background: var(--bg); color: var(--mute); font-size: 11.5px; font-weight: 600;
+  text-align: center; vertical-align: middle !important; padding: 2px;
 }
-
 .sched-time-btn {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  padding: 4px 2px;
-  border-radius: 5px;
+  width: 100%; background: transparent; border: 0; color: inherit; font: inherit;
+  cursor: pointer; padding: 4px 2px; border-radius: 5px;
 }
-
-.sched-empty {
-  height: 15px;
-  background: rgba(234, 241, 255, 0.55);
-  box-shadow: inset 0 1px 3px rgba(11, 31, 77, 0.08);
-}
-
+.sched-empty { height: 15px; background: rgba(234, 241, 255, 0.55); box-shadow: inset 0 1px 3px rgba(11, 31, 77, 0.08); }
 .sched-cell[rowspan] {
   padding: 4px 6px;
-  box-shadow:
-    0 4px 0 rgba(11, 31, 77, 0.18),
-    0 8px 14px rgba(11, 31, 77, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 0 rgba(11, 31, 77, 0.18), 0 8px 14px rgba(11, 31, 77, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
+.sched-block { cursor: pointer; border-radius: 6px; padding: 2px 4px; transition: transform 0.15s ease; }
+.sched-block:hover { transform: translateY(-2px); }
+.sched-block-nm { font-weight: 700; font-size: 12px; line-height: 1.2; display: flex; flex-direction: column; gap: 1px; }
+.sched-block-time { font-size: 10.5px; font-weight: 600; opacity: 0.9; }
+.sched-block-lvl, .sched-block-reg { font-size: 10.5px; opacity: 0.85; }
+.sched-row-marked .sched-slot-lbl { background: rgba(242, 186, 29, 0.35); color: var(--ink); font-weight: 700; }
+.sched-row-marked .sched-empty { background: rgba(242, 186, 29, 0.18); }
+.sched-footer-row .sched-empty { height: 22px; }
 
-.sched-block {
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 2px 4px;
-  transition: transform 0.15s ease;
-}
+:root[data-theme="dark"] .sched-wrap { box-shadow: 0 18px 36px rgba(2, 8, 23, 0.55), 0 4px 0 rgba(4, 12, 34, 0.9), inset 0 1px 0 rgba(167, 180, 208, 0.16); }
+:root[data-theme="dark"] .sched-grid th, :root[data-theme="dark"] .sched-grid td { border-color: #334a7e; }
+:root[data-theme="dark"] .sched-grid thead th { border-bottom-color: #4c68a8; box-shadow: 0 4px 0 rgba(3, 10, 28, 0.8), 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+:root[data-theme="dark"] .sched-empty { background: #06112b; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45); }
+:root[data-theme="dark"] .sched-cell[rowspan] { box-shadow: 0 5px 0 rgba(2, 8, 23, 0.72), 0 10px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
+:root[data-theme="dark"] .sched-block { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+:root[data-theme="dark"] .sched-row-marked .sched-slot-lbl { background: rgba(242, 186, 29, 0.25); }
+:root[data-theme="dark"] .sched-row-marked .sched-empty { background: rgba(242, 186, 29, 0.16); }
+:root[data-theme="dark"] .sched-time-btn:hover { background: rgba(242, 186, 29, 0.14); color: var(--gold); }
 
-.sched-block:hover {
-  transform: translateY(-2px);
-}
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 20px; text-align: center; color: var(--mute); }
 
-.sched-block-nm {
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 1.2;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.sched-block-time {
-  font-size: 10.5px;
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-.sched-block-lvl,
-.sched-block-reg {
-  font-size: 10.5px;
-  opacity: 0.85;
-}
-
-.sched-row-marked .sched-slot-lbl {
-  background: rgba(242, 186, 29, 0.35);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.sched-row-marked .sched-empty {
-  background: rgba(242, 186, 29, 0.18);
-}
-
-.sched-footer-row .sched-empty {
-  height: 22px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sched-wrap {
-    box-shadow:
-      0 18px 36px rgba(2, 8, 23, 0.55),
-      0 4px 0 rgba(4, 12, 34, 0.9),
-      inset 0 1px 0 rgba(167, 180, 208, 0.16);
-  }
-  :root:not([data-theme="light"]) .sched-grid th,
-  :root:not([data-theme="light"]) .sched-grid td {
-    border-color: #334a7e;
-  }
-  :root:not([data-theme="light"]) .sched-grid thead th {
-    border-bottom-color: #4c68a8;
-    box-shadow:
-      0 4px 0 rgba(3, 10, 28, 0.8),
-      0 8px 16px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-  :root:not([data-theme="light"]) .sched-empty {
-    background: #06112b;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
-  }
-  :root:not([data-theme="light"]) .sched-cell[rowspan] {
-    box-shadow:
-      0 5px 0 rgba(2, 8, 23, 0.72),
-      0 10px 18px rgba(0, 0, 0, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.35);
-  }
-  :root:not([data-theme="light"]) .sched-block {
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  }
-  :root:not([data-theme="light"]) .sched-row-marked .sched-slot-lbl {
-    background: rgba(242, 186, 29, 0.25);
-  }
-  :root:not([data-theme="light"]) .sched-row-marked .sched-empty {
-    background: rgba(242, 186, 29, 0.16);
-  }
-  :root:not([data-theme="light"]) .sched-time-btn:hover {
-    background: rgba(242, 186, 29, 0.14);
-    color: var(--gold);
-  }
-}
-
-:root[data-theme="dark"] .sched-wrap {
-  box-shadow:
-    0 18px 36px rgba(2, 8, 23, 0.55),
-    0 4px 0 rgba(4, 12, 34, 0.9),
-    inset 0 1px 0 rgba(167, 180, 208, 0.16);
-}
-
-:root[data-theme="dark"] .sched-grid th,
-:root[data-theme="dark"] .sched-grid td {
-  border-color: #334a7e;
-}
-
-:root[data-theme="dark"] .sched-grid thead th {
-  border-bottom-color: #4c68a8;
-  box-shadow:
-    0 4px 0 rgba(3, 10, 28, 0.8),
-    0 8px 16px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-:root[data-theme="dark"] .sched-empty {
-  background: #06112b;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
-}
-
-:root[data-theme="dark"] .sched-cell[rowspan] {
-  box-shadow:
-    0 5px 0 rgba(2, 8, 23, 0.72),
-    0 10px 18px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
-}
-
-:root[data-theme="dark"] .sched-block {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-}
-
-:root[data-theme="dark"] .sched-row-marked .sched-slot-lbl {
-  background: rgba(242, 186, 29, 0.25);
-}
-
-:root[data-theme="dark"] .sched-row-marked .sched-empty {
-  background: rgba(242, 186, 29, 0.16);
-}
-
-:root[data-theme="dark"] .sched-time-btn:hover {
-  background: rgba(242, 186, 29, 0.14);
-  color: var(--gold);
-}
-
-.empty {
-  background: var(--surface);
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  color: var(--mute);
-}
-
-/* ==========================================================================
-   Dialogs / Modals & Form Controls
-   ========================================================================== */
+/* Dialogs */
 dialog {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-top: 5px solid var(--teal);
-  border-radius: 14px;
-  padding: 22px 24px;
-  width: min(520px, 94vw);
-  max-height: 90vh;
-  overflow-y: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-top: 5px solid var(--teal); border-radius: 14px; padding: 22px 24px;
+  width: min(520px, 94vw); max-height: 90vh; overflow-y: auto;
   box-shadow: 0 20px 50px rgba(7, 20, 51, 0.35);
 }
-
-dialog h2 {
-  margin: 0 0 14px;
-  color: var(--head);
-  font: 700 22px/1.2 var(--hd);
+dialog h2 { margin: 0 0 14px; color: var(--head); font: 700 22px/1.2 var(--hd); }
+dialog label { display: block; font: 600 14px/1.3 var(--bd); color: var(--ink); margin: 14px 0 6px; }
+dialog input:not([type="checkbox"]):not([type="radio"]), dialog select, dialog textarea {
+  width: 100%; display: block; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 15px;
 }
+dialog input::placeholder, dialog textarea::placeholder { color: var(--mute); opacity: 0.9; }
+dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 480px) { .g2 { grid-template-columns: 1fr; } }
 
-dialog label {
-  display: block;
-  font: 600 14px/1.3 var(--bd);
-  color: var(--ink);
-  margin: 14px 0 6px;
-}
-
-dialog input:not([type="checkbox"]):not([type="radio"]),
-dialog select,
-dialog textarea {
-  width: 100%;
-  display: block;
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 15px;
-}
-
-dialog input::placeholder,
-dialog textarea::placeholder {
-  color: var(--mute);
-  opacity: 0.9;
-}
-
-dialog .acts {
-  margin-top: 16px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.g2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 480px) {
-  .g2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.days {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.days label {
-  margin: 0;
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.days input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
+.days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.days label { margin: 0; position: relative; display: inline-flex; cursor: pointer; }
+.days input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
 .days span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1.5px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; padding: 8px 12px; border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
   font: 600 14px/1.2 var(--bd);
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
+.days label:hover span { border-color: var(--teal); }
+.days input:checked + span { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.days input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.days label:hover span {
-  border-color: var(--teal);
-}
-
-.days input:checked + span {
-  background: var(--teal);
-  color: var(--teal-ink);
-  border-color: var(--teal);
-}
-
-.days input:focus-visible + span {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.nw {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 8px;
-}
-
-@media (max-width: 700px) {
-  .nw {
-    grid-template-columns: 1fr;
-  }
-}
-
-.np {
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--teal);
-  border-radius: 10px;
-  padding: 0 10px 10px;
-}
-
-.np label {
-  margin-top: 8px;
-}
-
-.np textarea {
-  resize: vertical;
-}
-
-.note {
-  font-size: 13px;
-  color: var(--mute);
-  margin-top: 18px;
-}
+.nw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+@media (max-width: 700px) { .nw { grid-template-columns: 1fr; } }
+.np { border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px; padding: 0 10px 10px; }
+.np label { margin-top: 8px; }
+.np textarea { resize: vertical; }
+.note { font-size: 13px; color: var(--mute); margin-top: 18px; }
 
 @media (max-width: 560px) {
-  .row {
-    grid-template-columns: 1fr;
-  }
-  .acts {
-    justify-content: flex-start;
-  }
+  .row { grid-template-columns: 1fr; }
+  .acts { justify-content: flex-start; }
 }
 
-/* ==========================================================================
-   Floating Light / Dark Theme Toggle Button
-   ========================================================================== */
+/* Theme FAB */
 .theme-fab {
-  position: fixed;
-  right: max(20px, env(safe-area-inset-right, 0px));
+  position: fixed; right: max(20px, env(safe-area-inset-right, 0px));
   bottom: max(20px, env(safe-area-inset-bottom, 0px));
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  border: 2px solid var(--gold);
-  background: var(--surface);
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1000;
+  width: 48px; height: 48px; border-radius: 999px;
+  border: 2px solid var(--gold); background: var(--surface); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 1000;
   box-shadow: 0 6px 20px rgba(7, 20, 51, 0.25);
   transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-
-.theme-fab:hover {
-  transform: translateY(-2px) scale(1.06);
-  box-shadow: 0 10px 24px rgba(7, 20, 51, 0.32);
-}
-
-.theme-fab:active {
-  transform: scale(0.96);
-}
-
-.theme-fab .icon-sun,
-.theme-fab .icon-moon {
-  width: 22px;
-  height: 22px;
-}
-
-:root[data-theme="dark"] .theme-fab .icon-moon {
-  display: none;
-}
-
-:root[data-theme="light"] .theme-fab .icon-sun {
-  display: none;
-}
-
+.theme-fab:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 10px 24px rgba(7, 20, 51, 0.32); }
+.theme-fab:active { transform: scale(0.96); }
+.theme-fab .icon-sun, .theme-fab .icon-moon { width: 22px; height: 22px; }
+:root[data-theme="dark"] .theme-fab .icon-moon { display: none; }
+:root[data-theme="light"] .theme-fab .icon-sun { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-fab .icon-moon {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .theme-fab .icon-sun {
-    display: block;
-  }
+  :root:not([data-theme="light"]) .theme-fab .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-fab .icon-sun { display: block; }
 }
-
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .theme-fab .icon-sun {
-    display: none;
-  }
-  :root:not([data-theme="dark"]) .theme-fab .icon-moon {
-    display: block;
-  }
+  :root:not([data-theme="dark"]) .theme-fab .icon-sun { display: none; }
+  :root:not([data-theme="dark"]) .theme-fab .icon-moon { display: block; }
 }
 </style>
 </head>
@@ -1799,7 +620,7 @@ dialog .acts {
       </div>
     </div>
     <div class="clk">
-      <label class="cl" for="zp" style="margin:0">Second clock: type a country, city, or time zone</label>
+      <label class="cl" for="zp" style="margin:0">Second clock: type a US state, European, Middle Eastern, or African country</label>
       <input id="zp" list="zl" autocomplete="off">
       <b id="ck2">--:--:--</b>
       <span class="sub" id="cd2"></span>
@@ -1865,7 +686,6 @@ dialog .acts {
   <p class="note" id="mode"></p>
 </main>
 
-<!-- Floating Light/Dark Theme Toggle -->
 <button type="button" class="theme-fab" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light/dark mode">
   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="4"/>
@@ -1876,7 +696,6 @@ dialog .acts {
   </svg>
 </button>
 
-<!-- Add / Edit Student Dialog -->
 <dialog id="dlg">
   <h2 id="dt">Add students</h2>
   <label for="fn" id="fnl">Student names</label>
@@ -1900,7 +719,6 @@ dialog .acts {
   </div>
 </dialog>
 
-<!-- Three-Column Notes Dialog -->
 <dialog id="dlg3" style="width:min(780px,94vw)">
   <h2 id="n3t">Notes</h2>
   <div class="nw">
@@ -1923,7 +741,6 @@ dialog .acts {
   </div>
 </dialog>
 
-<!-- Action / Session / Calendar Day Modal -->
 <dialog id="dlg2">
   <h2 id="d2t"></h2>
   <p id="d2p" style="color:var(--mute)"></p>
@@ -1967,26 +784,18 @@ dialog .acts {
   var $ = function(id){ return document.getElementById(id); };
 
   function setSyncState(state, detailText){
-    var badge = $("syncStatus");
-    var labelEl = $("syncText");
+    var badge = $("syncStatus"), labelEl = $("syncText");
     if(!badge || !labelEl) return;
-    var defaults = {
-      synced: "Synced",
-      saving: "Saving…",
-      offline: "Offline",
-      error: "Sync error"
-    };
+    var defaults = {synced: "Synced", saving: "Saving…", offline: "Offline", error: "Sync error"};
     badge.setAttribute("data-state", state);
     labelEl.textContent = detailText || defaults[state] || "Synced";
   }
 
-  function cloneData(obj){
-    return JSON.parse(JSON.stringify(obj));
-  }
+  function cloneData(obj){ return JSON.parse(JSON.stringify(obj)); }
 
   function esc(x){
     return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){
-      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
 
@@ -2051,9 +860,7 @@ dialog .acts {
   }
 
   function fmtD(d){
-    return d
-      ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})
-      : "date not set";
+    return d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "date not set";
   }
 
   function normalizeStudent(raw){
@@ -2071,78 +878,51 @@ dialog .acts {
     s.sessions = (s.sessions && typeof s.sessions === "object") ? s.sessions : {};
     s.sessDates = (s.sessDates && typeof s.sessDates === "object") ? s.sessDates : {};
     s.notes = (s.notes && typeof s.notes === "object")
-      ? {
-          info: String(s.notes.info || ""),
-          good: String(s.notes.good || ""),
-          bad: String(s.notes.bad || "")
-        }
+      ? {info: String(s.notes.info || ""), good: String(s.notes.good || ""), bad: String(s.notes.bad || "")}
       : {info: "", good: "", bad: ""};
     return s;
   }
 
-  /* ==========================================================================
-     Session Counts & Two-Way S1..S8 <-> Calendar/Register Sync
-     ========================================================================== */
   function getLinkedSessionDatesMap(s){
     var map = {};
-    var sd = s.sessDates || {};
-    var ss = s.sessions || {};
+    var sd = s.sessDates || {}, ss = s.sessions || {};
     for(var n = 1; n <= 8; n++){
       var k = String(n);
-      if(sd[k] && (ss[k] === "P" || ss[k] === "A")){
-        map[sd[k]] = {slot: n, mark: ss[k]};
-      }
+      if(sd[k] && (ss[k] === "P" || ss[k] === "A")) map[sd[k]] = {slot: n, mark: ss[k]};
     }
     return map;
   }
 
   function cnt(s, mark){
-    var count = 0;
-    var att = s.att || {};
-    var linkedDates = getLinkedSessionDatesMap(s);
+    var count = 0, att = s.att || {}, linkedDates = getLinkedSessionDatesMap(s);
     for(var d in att){
       if(!Object.prototype.hasOwnProperty.call(att, d)) continue;
       if(linkedDates[d]) continue;
       if(att[d] === mark) count++;
     }
     var ss = s.sessions || {};
-    for(var n = 1; n <= 8; n++){
-      if(ss[String(n)] === mark) count++;
-    }
+    for(var n = 1; n <= 8; n++) if(ss[String(n)] === mark) count++;
     return count;
   }
 
-  function used(s){
-    return cnt(s, "P") + cnt(s, "A");
-  }
-
-  function left(s){
-    return (s.total || 0) - used(s);
-  }
+  function used(s){ return cnt(s, "P") + cnt(s, "A"); }
+  function left(s){ return (s.total || 0) - used(s); }
 
   function exc(s){
-    var n = 0;
-    var att = s.att || {};
-    for(var k in att){
-      if(Object.prototype.hasOwnProperty.call(att, k) && att[k] === "E") n++;
-    }
+    var n = 0, att = s.att || {};
+    for(var k in att) if(Object.prototype.hasOwnProperty.call(att, k) && att[k] === "E") n++;
     return n;
   }
 
   function sessNo(s, d){
-    var n = 0;
-    var att = s.att || {};
+    var n = 0, att = s.att || {};
     for(var k in att){
-      if(Object.prototype.hasOwnProperty.call(att, k) && k < d && (att[k] === "P" || att[k] === "A")){
-        n++;
-      }
+      if(Object.prototype.hasOwnProperty.call(att, k) && k < d && (att[k] === "P" || att[k] === "A")) n++;
     }
     return n + 1;
   }
 
-  function over(s, n){
-    return n > (s.total || 0) ? " (over paid sessions)" : "";
-  }
+  function over(s, n){ return n > (s.total || 0) ? " (over paid sessions)" : ""; }
 
   function tagDay(s, d){
     var t = iso(new Date());
@@ -2157,9 +937,8 @@ dialog .acts {
   }
 
   function tagWeek(s, dy){
-    var K = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    var now = new Date();
-    var t = iso(now);
+    var K = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    var now = new Date(), t = iso(now);
     var k = K.indexOf(dy);
     var d = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + k - now.getDay()));
     var v = (s.att || {})[d];
@@ -2186,10 +965,7 @@ dialog .acts {
     if(regSec && !regSec.hidden){
       var usedElsewhere = false;
       for(var n = 1; n <= 8; n++){
-        if(n !== slotNum && (s.sessDates || {})[String(n)] === regDate){
-          usedElsewhere = true;
-          break;
-        }
+        if(n !== slotNum && (s.sessDates || {})[String(n)] === regDate){ usedElsewhere = true; break; }
       }
       if(!usedElsewhere) return regDate;
     }
@@ -2198,8 +974,7 @@ dialog .acts {
     var matches = 0;
     for(var i = 0; i < 180; i++){
       var cand = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-      var dName = JS2D[cand.getDay()];
-      if(schedDays.indexOf(dName) > -1){
+      if(schedDays.indexOf(JS2D[cand.getDay()]) > -1){
         matches++;
         if(matches === slotNum) return iso(cand);
       }
@@ -2212,26 +987,18 @@ dialog .acts {
     copyStudent.sessions = copyStudent.sessions || {};
     copyStudent.sessDates = copyStudent.sessDates || {};
 
-    if(newMark){
-      copyStudent.att[dateStr] = newMark;
-    } else {
-      delete copyStudent.att[dateStr];
-    }
+    if(newMark) copyStudent.att[dateStr] = newMark;
+    else delete copyStudent.att[dateStr];
 
-    if(newMark === "E"){
-      return;
-    }
+    if(newMark === "E") return;
 
     var matchedSlot = null;
     for(var n = 1; n <= 8; n++){
       var k = String(n);
       if(copyStudent.sessDates[k] === dateStr){
         matchedSlot = k;
-        if(newMark === "P" || newMark === "A"){
-          copyStudent.sessions[k] = newMark;
-        } else {
-          delete copyStudent.sessions[k];
-        }
+        if(newMark === "P" || newMark === "A") copyStudent.sessions[k] = newMark;
+        else delete copyStudent.sessions[k];
       }
     }
 
@@ -2248,17 +1015,16 @@ dialog .acts {
   }
 
   function sessionStrip(s){
-    var ss = s.sessions || {};
-    var sd = s.sessDates || {};
+    var ss = s.sessions || {}, sd = s.sessDates || {};
     var html = '<div class="sess-row" role="group" aria-label="Sessions S1 to S8 for ' + esc(s.name) + '">';
     for(var n = 1; n <= 8; n++){
       var k = String(n);
-      var st = ss[k] || "";
-      var dt = sd[k] || "";
+      var st = ss[k] || "", dt = sd[k] || "";
       var cls = "sess-btn" + (st === "P" ? " att" : st === "A" ? " abs" : "");
       var stateLabel = st === "P" ? "Attended" : st === "A" ? "Absent" : "Unmarked";
       var title = "S" + n + " (" + stateLabel + (dt ? " · " + fmtD(dt) : "") + ") — Click to set";
-      html += '<button type="button" class="' + cls + '" data-sess="' + n + '" data-id="' + esc(s.id) + '" title="' + esc(title) + '" aria-label="Session ' + n + ' for ' + esc(s.name) + ': ' + stateLabel + '">S' + n + '</button>';
+      html += '<button type="button" class="' + cls + '" data-sess="' + n + '" data-id="' + esc(s.id) +
+        '" title="' + esc(title) + '" aria-label="Session ' + n + ' for ' + esc(s.name) + ': ' + stateLabel + '">S' + n + '</button>';
     }
     html += "</div>";
     return html;
@@ -2317,9 +1083,7 @@ dialog .acts {
           delete c.sessDates[k];
           delete c.att[prevDate];
         }
-        if(c.att[chosenDate]){
-          delete c.att[chosenDate];
-        }
+        if(c.att[chosenDate]) delete c.att[chosenDate];
       }
 
       save(c);
@@ -2327,61 +1091,41 @@ dialog .acts {
     };
   }
 
-  /* ==========================================================================
-     Storage (localStorage with safe try/catch)
-     ========================================================================== */
   function lsGet(){
     try{
       var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       return Array.isArray(raw) ? raw.map(normalizeStudent) : [];
-    }catch(e){
-      return [];
-    }
+    }catch(e){ return []; }
   }
 
   function lsSet(){
-    try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-    }catch(e){}
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }catch(e){}
   }
 
   function save(s, skipRender){
     var norm = normalizeStudent(s);
     var idx = students.findIndex(function(x){ return x.id === norm.id; });
-    if(idx < 0) students.push(norm);
-    else students[idx] = norm;
+    if(idx < 0) students.push(norm); else students[idx] = norm;
     lsSet();
     if(!skipRender) render();
-    if(cloudHooks && typeof cloudHooks.upsertStudent === "function"){
-      cloudHooks.upsertStudent(norm);
-    }
+    if(cloudHooks && typeof cloudHooks.upsertStudent === "function") cloudHooks.upsertStudent(norm);
   }
 
   function removeStudent(id){
     students = students.filter(function(x){ return x.id !== id; });
     lsSet();
     render();
-    if(cloudHooks && typeof cloudHooks.deleteStudent === "function"){
-      cloudHooks.deleteStudent(id);
-    }
+    if(cloudHooks && typeof cloudHooks.deleteStudent === "function") cloudHooks.deleteStudent(id);
   }
 
-  /* ==========================================================================
-     Grouping, Notes & Status Controls
-     ========================================================================== */
-  function active(){
-    return students.filter(function(s){ return !s.status; });
-  }
+  function active(){ return students.filter(function(s){ return !s.status; }); }
 
   function groups(list){
     var m = {}, o = [];
     list.forEach(function(s){
       var g = String(s.group || "").trim();
       if(!g) return;
-      if(!m[g]){
-        m[g] = [];
-        o.push(g);
-      }
+      if(!m[g]){ m[g] = []; o.push(g); }
       m[g].push(s);
     });
     o.sort(function(a, b){ return a.localeCompare(b); });
@@ -2389,26 +1133,21 @@ dialog .acts {
   }
 
   function soloStudents(list){
-    return (list || []).filter(function(s){
-      return !String(s.group || "").trim();
-    }).sort(function(a, b){
-      return (a.name || "").localeCompare(b.name || "");
-    });
+    return (list || []).filter(function(s){ return !String(s.group || "").trim(); })
+      .sort(function(a, b){ return (a.name || "").localeCompare(b.name || ""); });
   }
 
   function getGroupLevel(g){
     if(!g || !Array.isArray(g.list)) return "";
     for(var i = 0; i < g.list.length; i++){
-      var st = g.list[i];
-      if(st && st.level) return String(st.level).trim();
+      if(g.list[i] && g.list[i].level) return String(g.list[i].level).trim();
     }
     return "";
   }
 
   function levelBadge(lvl){
     var clean = String(lvl || "").trim();
-    if(!clean) return "";
-    return '<span class="lvl-badge">' + esc(clean) + "</span>";
+    return clean ? '<span class="lvl-badge">' + esc(clean) + "</span>" : "";
   }
 
   function gHead(g, reg, key, col, isStuGroup){
@@ -2433,7 +1172,8 @@ dialog .acts {
   function noteBtn(s){
     var h = hasNotes(s);
     var fill = h ? "#0B1F4D" : "none";
-    return '<button type="button" class="ic' + (h ? " has-notes" : "") + '" data-n="' + esc(s.id) + '" title="Notes" aria-label="Notes for ' + esc(s.name) + (h ? " (has notes)" : "") + '">' +
+    return '<button type="button" class="ic' + (h ? " has-notes" : "") + '" data-n="' + esc(s.id) +
+      '" title="Notes" aria-label="Notes for ' + esc(s.name) + (h ? " (has notes)" : "") + '">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + fill + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>' +
       '<path d="M14 3v6h6"/>' +
@@ -2450,9 +1190,6 @@ dialog .acts {
       "</div>";
   }
 
-  /* ==========================================================================
-     Rendering Views
-     ========================================================================== */
   function fillLevels(sel, includeAll){
     sel.innerHTML = (includeAll ? '<option value="">All levels</option>' : "") +
       LEVELS.map(function(l){ return "<option>" + esc(l) + "</option>"; }).join("");
@@ -2460,13 +1197,10 @@ dialog .acts {
 
   function fillGroups(){
     var gs = [];
-    active().forEach(function(s){
-      if(s.group && gs.indexOf(s.group) < 0) gs.push(s.group);
-    });
+    active().forEach(function(s){ if(s.group && gs.indexOf(s.group) < 0) gs.push(s.group); });
     gs.sort(function(a, b){ return a.localeCompare(b); });
     ["rg", "fg2"].forEach(function(id){
-      var el = $(id);
-      var cur = el.value;
+      var el = $(id), cur = el.value;
       el.innerHTML = '<option value="">All groups</option>' +
         gs.map(function(g){ return "<option>" + esc(g) + "</option>"; }).join("");
       el.value = cur;
@@ -2515,84 +1249,34 @@ dialog .acts {
             '<div class="hero-sub">Celebrating every learner you teach across every class</div>' +
           "</div>" +
         "</div>" +
-        '<div class="hero-right">' +
-          '<span class="hero-count">' + students.length + "</span>" +
-        "</div>" +
+        '<div class="hero-right"><span class="hero-count">' + students.length + "</span></div>" +
       "</div>";
 
-    var passedIconSvg =
-      '<span class="stat-passed-icon" aria-hidden="true">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M20 6 9 17l-5-5"/>' +
-        '</svg>' +
-      '</span>';
-
-    var repeatIconSvg =
-      '<span class="stat-repeat-icon" aria-hidden="true">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M17 2l4 4-4 4"/>' +
-          '<path d="M3 11v-1a4 4 0 0 1 4-4h14"/>' +
-          '<path d="M7 22l-4-4 4-4"/>' +
-          '<path d="M21 13v1a4 4 0 0 1-4 4H3"/>' +
-        '</svg>' +
-      '</span>';
-
-    var leftIconSvg =
-      '<span class="stat-left-icon" aria-hidden="true">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
-          '<polyline points="16 17 21 12 16 7"/>' +
-          '<line x1="21" y1="12" x2="9" y2="12"/>' +
-        '</svg>' +
-      '</span>';
-
-    var activeIconSvg =
-      '<span class="stat-active-icon" aria-hidden="true">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>' +
-          '<circle cx="9" cy="7" r="4"/>' +
-          '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>' +
-          '<path d="M16 3.13a4 4 0 0 1 0 7.75"/>' +
-        '</svg>' +
-      '</span>';
+    var passedIconSvg = '<span class="stat-passed-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+    var repeatIconSvg = '<span class="stat-repeat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>';
+    var leftIconSvg = '<span class="stat-left-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>';
+    var activeIconSvg = '<span class="stat-active-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>';
 
     $("stats").innerHTML =
       heroBanner +
       '<button type="button" class="stat stat-active" id="activeStatBtn" style="border-left-color:var(--teal)" aria-label="View All students tab (' + actList.length + ' active students)">' +
-        '<div class="stat-passed-top"><b>' + actList.length + '</b>' + activeIconSvg + '</div>' +
-        '<span>Active students</span>' +
-      '</button>' +
+        '<div class="stat-passed-top"><b>' + actList.length + '</b>' + activeIconSvg + '</div><span>Active students</span></button>' +
       '<button type="button" class="stat stat-passed" id="passedStatBtn" style="border-left-color:var(--gr)" aria-label="View Passed tab (' + nd + ' students)">' +
-        '<div class="stat-passed-top"><b>' + nd + '</b>' + passedIconSvg + '</div>' +
-        '<span>Passed</span>' +
-      '</button>' +
+        '<div class="stat-passed-top"><b>' + nd + '</b>' + passedIconSvg + '</div><span>Passed</span></button>' +
       '<button type="button" class="stat stat-repeat" id="repeatStatBtn" style="border-left-color:var(--ex)" aria-label="View Repeated the level tab (' + nr + ' students)">' +
-        '<div class="stat-passed-top"><b>' + nr + '</b>' + repeatIconSvg + '</div>' +
-        '<span>Repeated the level</span>' +
-      '</button>' +
+        '<div class="stat-passed-top"><b>' + nr + '</b>' + repeatIconSvg + '</div><span>Repeated the level</span></button>' +
       '<button type="button" class="stat stat-left" id="leftStatBtn" style="border-left-color:var(--bad)" aria-label="View Left without completing tab (' + nl + ' students)">' +
-        '<div class="stat-passed-top"><b>' + nl + '</b>' + leftIconSvg + '</div>' +
-        '<span>Left without completing</span>' +
-      '</button>';
+        '<div class="stat-passed-top"><b>' + nl + '</b>' + leftIconSvg + '</div><span>Left without completing</span></button>';
 
     function bindStatTabJump(btnId, tabIndex, statusKey){
       var btn = $(btnId);
       if(!btn) return;
       btn.addEventListener("click", function(){
-        if(tabIndex === 2){
-          expandedDays = {};
-          expandedGroups = {};
-          expandedUngrouped = {};
-          expandedStuDetails = {};
-        } else if(statusKey){
-          expandedArchPanels[statusKey] = true;
-          renderArch();
-        }
+        if(tabIndex === 2){ expandedDays = {}; expandedGroups = {}; expandedUngrouped = {}; expandedStuDetails = {}; }
+        else if(statusKey){ expandedArchPanels[statusKey] = true; renderArch(); }
         setTab(tabIndex);
         var tabsEl = document.querySelector(".tabs");
-        if(tabsEl && typeof tabsEl.scrollIntoView === "function"){
-          tabsEl.scrollIntoView({behavior: "smooth", block: "nearest"});
-        }
+        if(tabsEl && typeof tabsEl.scrollIntoView === "function") tabsEl.scrollIntoView({behavior: "smooth", block: "nearest"});
       });
     }
 
@@ -2647,12 +1331,9 @@ dialog .acts {
                 "<span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span>" +
                 "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
                 (exc(s) ? "<span>" + exc(s) + (exc(s) > 1 ? " exceptions given" : " exception given") + "</span>" : "") +
-                pill(s) +
-                tagDay(s, date) +
+                pill(s) + tagDay(s, date) +
                 "<span>Registered " + fmtD(s.reg) + "</span>" +
-              "</div>" +
-              statBtns(s) +
-              sessionStrip(s)
+              "</div>" + statBtns(s) + sessionStrip(s)
             : "") +
         "</div>" +
         '<div class="acts">' +
@@ -2671,19 +1352,21 @@ dialog .acts {
         var t = st.time || "99:99";
         return t < best ? t : best;
       }, "99:99");
+
+      var groupHtml = col ? "" :
+        '<div class="group-body" role="group" aria-label="Students in group ' + esc(g.name) + '">' +
+          g.list.map(rowf).join("") +
+        "</div>";
+
       regItems.push({
         time: minTime,
         label: g.name,
-        html: gHead(g, true, regKey, col) + (col ? "" : g.list.map(rowf).join(""))
+        html: gHead(g, true, regKey, col) + groupHtml
       });
     });
 
     soloStudents(list).forEach(function(s){
-      regItems.push({
-        time: s.time || "99:99",
-        label: s.name,
-        html: rowf(s)
-      });
+      regItems.push({time: s.time || "99:99", label: s.name, html: rowf(s)});
     });
 
     regItems.sort(function(a, b){
@@ -2708,11 +1391,9 @@ dialog .acts {
       return;
     }
 
-    var FULL = {
-      Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday",
-      Thu: "Thursday", Fri: "Friday", Sat: "Saturday"
-    };
+    var FULL = {Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday"};
     var out = "";
+
     DAYS.forEach(function(dy){
       var dl = list.filter(function(s){ return (s.days || []).indexOf(dy) > -1; }).sort(function(a, b){
         return (a.time || "").localeCompare(b.time || "") || a.name.localeCompare(b.name);
@@ -2724,6 +1405,7 @@ dialog .acts {
       if(dc) return;
 
       var dayItems = [];
+
       groups(dl).forEach(function(g){
         var key = dy + "|" + g.name;
         var col = !expandedGroups[key];
@@ -2731,23 +1413,25 @@ dialog .acts {
           var t = st.time || "99:99";
           return t < best ? t : best;
         }, "99:99");
-        dayItems.push({
-          time: minTime,
-          label: g.name,
-          html: gHead(g, false, key, col, true) + (col ? "" : g.list.map(function(s){
-            var detailKey = dy + ":" + s.id;
-            var isOpen = !!expandedStuDetails[detailKey];
-            return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : "") + '">' +
-              "<div>" +
-                '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + sessionTimeBadge(s) + noteBtn(s) + "</div>" +
-                (isOpen
-                  ? '<div class="meta"><span>' + esc(s.level) + "</span><span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span><span>" + left(s) + " sessions left</span>" + tagWeek(s, dy) + "</div>" + statBtns(s) + sessionStrip(s)
-                  : "") +
-              "</div>" +
-              '<div class="acts"><button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button><button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button></div>' +
-            "</div>";
-          }).join(""))
-        });
+
+        var groupRowsHtml = g.list.map(function(s){
+          var detailKey = dy + ":" + s.id;
+          var isOpen = !!expandedStuDetails[detailKey];
+          return '<div class="row ' + esc(s.status || "") + (isOpen ? " ungrouped-expanded" : "") + '">' +
+            "<div>" +
+              '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + sessionTimeBadge(s) + noteBtn(s) + "</div>" +
+              (isOpen
+                ? '<div class="meta"><span>' + esc(s.level) + "</span><span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span><span>" + left(s) + " sessions left</span>" + tagWeek(s, dy) + "</div>" + statBtns(s) + sessionStrip(s)
+                : "") +
+            "</div>" +
+            '<div class="acts"><button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button><button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button></div>' +
+          "</div>";
+        }).join("");
+
+        var groupHtml = col ? "" :
+          '<div class="group-body" role="group" aria-label="Students in group ' + esc(g.name) + '">' + groupRowsHtml + "</div>";
+
+        dayItems.push({time: minTime, label: g.name, html: gHead(g, false, key, col, true) + groupHtml});
       });
 
       soloStudents(dl).forEach(function(s){
@@ -2774,6 +1458,7 @@ dialog .acts {
 
       out += dayItems.map(function(item){ return item.html; }).join("");
     });
+
     $("stuList").innerHTML = out || '<div class="empty">No students have class days set.</div>';
   }
 
@@ -2781,31 +1466,248 @@ dialog .acts {
   var calId = "";
   function renderCal(){
     var s = students.find(function(x){ return x.id === calId; }) || active()[0] || students[0];
-    if(!s){
-      $("calBody").innerHTML = '<div class="empty">No students yet.</div>';
-      return;
-    }
+    if(!s){ $("calBody").innerHTML = '<div class="empty">No students yet.</div>'; return; }
     calId = s.id;
     $("calBody").innerHTML = '<div class="cal"><h2>' + esc(s.name) + '</h2><p class="sub">' + esc(s.level) + " · " + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</p>" + sessionStrip(s) + "</div>";
+  }
+
+  function schedBlockPalette(key, isGroup){
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var lightPalette = [
+      {bg: "#dbeafe", bd: "#0A57F2", tx: "#0B1F4D"},
+      {bg: "#fef3c7", bd: "#d97706", tx: "#451a03"},
+      {bg: "#d1fae5", bd: "#059669", tx: "#064e3b"},
+      {bg: "#e0e7ff", bd: "#4f46e5", tx: "#1e1b4b"},
+      {bg: "#fce7f3", bd: "#db2777", tx: "#500724"},
+      {bg: "#cffafe", bd: "#0891b2", tx: "#083344"}
+    ];
+    var darkPalette = [
+      {bg: "rgba(10, 87, 242, 0.34)", bd: "#4f8df9", tx: "#EAF1FF"},
+      {bg: "rgba(242, 186, 29, 0.24)", bd: "#F2BA1D", tx: "#fef3c7"},
+      {bg: "rgba(16, 185, 129, 0.26)", bd: "#34d399", tx: "#d1fae5"},
+      {bg: "rgba(99, 102, 241, 0.30)", bd: "#818cf8", tx: "#e0e7ff"},
+      {bg: "rgba(236, 72, 153, 0.26)", bd: "#f472b6", tx: "#fce7f3"},
+      {bg: "rgba(6, 182, 212, 0.26)", bd: "#22d3ee", tx: "#cffafe"}
+    ];
+    var pal = isDark ? darkPalette : lightPalette;
+    if(!isGroup){
+      return isDark
+        ? {bg: "rgba(47, 111, 245, 0.22)", bd: "#60a5fa", tx: "#EAF1FF"}
+        : {bg: "#eaf1ff", bd: "#2F6FF5", tx: "#0B1F4D"};
+    }
+    var hash = 0, str = String(key || "");
+    for(var i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    return pal[Math.abs(hash) % pal.length];
+  }
+
+  function openSchedGroupDialog(block){
+    var members = (block.students || []).slice().sort(function(a, b){
+      return (a.name || "").localeCompare(b.name || "");
+    });
+    var listHtml = '<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">' +
+      members.map(function(st){
+        return '<button type="button" class="btn ghost" style="justify-content:space-between;width:100%" data-sched-edit-id="' + esc(st.id) + '">' +
+          '<span><strong>' + esc(st.name) + '</strong> <span class="sub" style="margin-left:6px">' + esc(st.level) + '</span></span>' +
+          '<span style="font-size:12.5px;color:var(--teal)">Edit ▸</span>' +
+        '</button>';
+      }).join("") +
+    '</div>';
+
+    ask(
+      block.label,
+      block.day + " · " + formatSessionRange(block.time, block.duration) + " (" + members.length + " students)",
+      listHtml,
+      "",
+      null
+    );
+
+    $("d2in").onclick = function(e){
+      var btn = e.target.closest("button[data-sched-edit-id]");
+      if(!btn) return;
+      var st = students.find(function(x){ return x.id === btn.getAttribute("data-sched-edit-id"); });
+      if($("dlg2").open) $("dlg2").close();
+      if(st) openForm(st);
+    };
   }
 
   function renderSched(){
     var bodyEl = $("schedBody");
     if(!bodyEl) return;
-    bodyEl.innerHTML = '<div class="sched-wrap"><p class="sub" style="margin:0">Weekly schedule ready (' + active().length + ' active students).</p></div>';
+
+    var actList = active().filter(function(s){
+      return Array.isArray(s.days) && s.days.length && parseTimeMinutes(s.time) !== null;
+    });
+
+    if(!actList.length){
+      bodyEl.innerHTML = '<div class="empty">No active students have scheduled class days and times yet. Click <strong>Add students</strong> to build your weekly schedule.</div>';
+      return;
+    }
+
+    // Build blocks keyed by day + startSlot + (group name or individual student id)
+    var blockMap = {};
+    var allBlocks = [];
+    var minStart = Infinity;
+    var maxEnd = -Infinity;
+
+    actList.forEach(function(s){
+      var startMins = parseTimeMinutes(s.time);
+      if(startMins === null) return;
+      var slotStart = Math.floor(startMins / 30) * 30;
+      var dur = getSessionDurationMinutes(s);
+      var endMins = slotStart + dur;
+      if(slotStart < minStart) minStart = slotStart;
+      if(endMins > maxEnd) maxEnd = endMins;
+
+      var grpName = String(s.group || "").trim();
+      (s.days || []).forEach(function(dy){
+        if(DAYS.indexOf(dy) < 0) return;
+        var bKey = grpName ? (dy + "|" + slotStart + "|grp:" + grpName.toLowerCase()) : (dy + "|" + slotStart + "|stu:" + s.id);
+        if(!blockMap[bKey]){
+          var blk = {
+            key: bKey,
+            day: dy,
+            time: s.time,
+            slotStart: slotStart,
+            duration: dur,
+            span: Math.max(1, Math.round(dur / 30)),
+            isGroup: !!grpName,
+            label: grpName || s.name,
+            level: s.level || "",
+            students: []
+          };
+          blockMap[bKey] = blk;
+          allBlocks.push(blk);
+        }
+        blockMap[bKey].students.push(s);
+        if(dur > blockMap[bKey].duration){
+          blockMap[bKey].duration = dur;
+          blockMap[bKey].span = Math.max(1, Math.round(dur / 30));
+        }
+      });
+    });
+
+    if(!allBlocks.length){
+      bodyEl.innerHTML = '<div class="empty">No classes fall on Sat–Fri. Check student class days to view the weekly schedule.</div>';
+      return;
+    }
+
+    // Dynamic 30-min range with a small buffer (fallback to 14:00–22:00 if narrow)
+    var gridStart = Math.max(0, Math.floor((minStart - 30) / 30) * 30);
+    var gridEnd = Math.min(24 * 60 + 60, Math.ceil((maxEnd + 30) / 30) * 30);
+    if(gridEnd - gridStart < 240){
+      gridStart = Math.min(gridStart, 14 * 60);
+      gridEnd = Math.max(gridEnd, 22 * 60);
+    }
+
+    // Build lookup by day -> slotStart -> array of blocks starting there
+    var byDaySlot = {};
+    DAYS.forEach(function(dy){ byDaySlot[dy] = {}; });
+    allBlocks.forEach(function(b){
+      if(!byDaySlot[b.day][b.slotStart]) byDaySlot[b.day][b.slotStart] = [];
+      byDaySlot[b.day][b.slotStart].push(b);
+    });
+
+    // Track remaining rowspan occupied cells per day
+    var occupied = {};
+    DAYS.forEach(function(dy){ occupied[dy] = 0; });
+
+    var theadHtml = '<thead><tr><th class="sched-time-col">Time</th>' +
+      DAYS.map(function(dy){ return '<th>' + esc(dy) + '</th>'; }).join("") +
+      '</tr></thead>';
+
+    var tbodyHtml = '<tbody>';
+    for(var slot = gridStart; slot < gridEnd; slot += 30){
+      var isMarked = !!markedScheduleSlots[slot];
+      tbodyHtml += '<tr class="' + (isMarked ? 'sched-row-marked' : '') + '">';
+      tbodyHtml += '<td class="sched-slot-lbl"><button type="button" class="sched-time-btn" data-slot="' + slot + '" aria-pressed="' + isMarked + '" title="Highlight ' + esc(formatMinutes12(slot)) + ' row">' + esc(formatMinutes12(slot)) + '</button></td>';
+
+      DAYS.forEach(function(dy){
+        if(occupied[dy] > 0){
+          occupied[dy]--;
+          return;
+        }
+        var blocksHere = byDaySlot[dy][slot];
+        if(!blocksHere || !blocksHere.length){
+          tbodyHtml += '<td class="sched-empty"></td>';
+          return;
+        }
+
+        // Compute max rowspan for this cell if multiple classes start at the exact same slot
+        var maxSpan = blocksHere.reduce(function(m, b){ return Math.max(m, b.span); }, 1);
+        occupied[dy] = maxSpan - 1;
+
+        var inner = blocksHere.map(function(b){
+          var col = schedBlockPalette(b.label, b.isGroup);
+          var regTxt = b.isGroup
+            ? (b.students.length + (b.students.length === 1 ? " student" : " students"))
+            : "1-on-1";
+          return '<div class="sched-block" role="button" tabindex="0" data-sched-key="' + esc(b.key) + '" ' +
+            'style="background:' + col.bg + ';border-left:4px solid ' + col.bd + ';color:' + col.tx + ';margin-bottom:' + (blocksHere.length > 1 ? '4px' : '0') + '">' +
+              '<div class="sched-block-nm"><span>' + esc(b.label) + '</span></div>' +
+              '<div class="sched-block-time">' + esc(formatSessionRange(b.time, b.duration)) + '</div>' +
+              '<div class="sched-block-lvl">' + esc(b.level) + '</div>' +
+              '<div class="sched-block-reg">' + esc(regTxt) + '</div>' +
+            '</div>';
+        }).join("");
+
+        tbodyHtml += '<td class="sched-cell" rowspan="' + maxSpan + '">' + inner + '</td>';
+      });
+
+      tbodyHtml += '</tr>';
+    }
+
+    tbodyHtml += '<tr class="sched-footer-row"><td class="sched-slot-lbl">' + esc(formatMinutes12(gridEnd)) + '</td>' +
+      DAYS.map(function(){ return '<td class="sched-empty"></td>'; }).join("") +
+      '</tr>';
+    tbodyHtml += '</tbody>';
+
+    bodyEl.innerHTML =
+      '<div class="sched-wrap">' +
+        '<table class="sched-grid" aria-label="Weekly class schedule">' + theadHtml + tbodyHtml + '</table>' +
+      '</div>';
+
+    // Store block lookup for click handlers
+    bodyEl._schedBlocks = blockMap;
+    if(!bodyEl._schedBound){
+      bodyEl._schedBound = true;
+      bodyEl.addEventListener("click", function(e){
+        var timeBtn = e.target.closest("button.sched-time-btn");
+        if(timeBtn){
+          var sl = parseInt(timeBtn.getAttribute("data-slot"), 10);
+          if(!isNaN(sl)){
+            markedScheduleSlots[sl] = !markedScheduleSlots[sl];
+            renderSched();
+          }
+          return;
+        }
+        var blkEl = e.target.closest(".sched-block");
+        if(blkEl){
+          var map = bodyEl._schedBlocks || {};
+          var blk = map[blkEl.getAttribute("data-sched-key")];
+          if(!blk) return;
+          if(blk.isGroup && blk.students.length > 1) openSchedGroupDialog(blk);
+          else if(blk.students[0]) openForm(blk.students[0]);
+        }
+      });
+      bodyEl.addEventListener("keydown", function(e){
+        if(e.key !== "Enter" && e.key !== " ") return;
+        var blkEl = e.target.closest(".sched-block");
+        if(!blkEl) return;
+        e.preventDefault();
+        blkEl.click();
+      });
+    }
   }
 
   function buildStudentInlineCalendar(s){
     var m1 = new Date(calM.getFullYear(), calM.getMonth(), 1);
     var m2 = new Date(calM.getFullYear(), calM.getMonth() + 1, 1);
     var linkedByDate = {};
-    var sd = s.sessDates || {};
-    var ss = s.sessions || {};
+    var sd = s.sessDates || {}, ss = s.sessions || {};
     for(var n = 1; n <= 8; n++){
       var k = String(n);
-      if(sd[k] && (ss[k] === "P" || ss[k] === "A")){
-        linkedByDate[sd[k]] = "S" + n;
-      }
+      if(sd[k] && (ss[k] === "P" || ss[k] === "A")) linkedByDate[sd[k]] = "S" + n;
     }
     var names = {P: "Present", A: "Absent", E: "Exception"};
 
@@ -2827,20 +1729,21 @@ dialog .acts {
           (sBadge ? '<span class="dy-tag">' + esc(sBadge) + "</span>" : "") +
           "</button>";
       }
-      return '<div class="cal"><h3 style="margin:0 0 8px;font:700 15px/1.2 var(--hd);color:var(--head)">' + esc(dt.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + '</h3><div class="gd">' +
+      return '<div class="cal"><h3 style="margin:0 0 8px;font:700 15px/1.2 var(--hd);color:var(--head)">' +
+        esc(dt.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + '</h3><div class="gd">' +
         DAYS.map(function(w){ return '<div class="wd">' + w + "</div>"; }).join("") +
-        cells +
-        "</div></div>";
+        cells + "</div></div>";
     }
 
     return '<div style="grid-column:1 / -1;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)">' +
       '<div class="ch" style="margin-bottom:8px">' +
         '<button type="button" class="btn sm ghost" data-stu-nav="-1" aria-label="Previous month">Previous</button>' +
-        '<span style="font-weight:700;font-size:14px;color:var(--head)">' + esc(s.name) + " — " + esc(m1.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + " to " + esc(m2.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + "</span>" +
+        '<span style="font-weight:700;font-size:14px;color:var(--head)">' + esc(s.name) + " — " +
+          esc(m1.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + " to " +
+          esc(m2.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) + "</span>" +
         '<button type="button" class="btn sm ghost" data-stu-nav="1" aria-label="Next month">Next</button>' +
       "</div>" +
-      '<div class="cal2">' + renderMonthCard(m1) + renderMonthCard(m2) + "</div>" +
-    "</div>";
+      '<div class="cal2">' + renderMonthCard(m1) + renderMonthCard(m2) + "</div></div>";
   }
 
   function archRow(s){
@@ -2868,9 +1771,7 @@ dialog .acts {
                   "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
                   "<span>Registered " + fmtD(s.reg) + "</span>" +
                 "</div>" +
-              "</div>" +
-              actionsHtml +
-              calHtml +
+              "</div>" + actionsHtml + calHtml +
             "</div>"
           : "") +
       "</div>";
@@ -2883,9 +1784,7 @@ dialog .acts {
           "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
           "<span>Registered " + fmtD(s.reg) + "</span>" +
         "</div>" +
-      "</div>" +
-      actionsHtml +
-      calHtml +
+      "</div>" + actionsHtml + calHtml +
     "</div>";
   }
 
@@ -2941,10 +1840,7 @@ dialog .acts {
       return true;
     }
     var n = e.target.closest("button[data-n]");
-    if(n){
-      noteDlg(n.getAttribute("data-n"));
-      return true;
-    }
+    if(n){ noteDlg(n.getAttribute("data-n")); return true; }
     var b = e.target.closest("button[data-s]");
     if(b){
       var s = students.find(function(x){ return x.id === b.getAttribute("data-id"); });
@@ -3028,12 +1924,22 @@ dialog .acts {
       renderReg($("date").value || iso(new Date()));
       return;
     }
-    if(rowAct(e)) return;
-    var delBtn = e.target.closest("button[data-a='del']");
-    if(delBtn){
-      removeStudent(delBtn.getAttribute("data-id"));
+    var bulk = e.target.closest("button[data-gm]");
+    if(bulk){
+      var groupName = bulk.getAttribute("data-g");
+      var bulkMark = bulk.getAttribute("data-gm");
+      var d = $("date").value || iso(new Date());
+      students.filter(function(s){ return !s.status && (s.group || "") === groupName; }).forEach(function(s){
+        var cp = cloneData(s);
+        applyMarkToDateAndSync(cp, d, bulkMark);
+        save(cp, true);
+      });
+      render();
       return;
     }
+    if(rowAct(e)) return;
+    var delBtn = e.target.closest("button[data-a='del']");
+    if(delBtn){ removeStudent(delBtn.getAttribute("data-id")); return; }
     var editBtn = e.target.closest("button[data-a='edit']");
     if(editBtn){
       var st = students.find(function(x){ return x.id === editBtn.getAttribute("data-id"); });
@@ -3044,10 +1950,10 @@ dialog .acts {
     if(mBtn){
       var s = students.find(function(x){ return x.id === mBtn.getAttribute("data-id"); });
       if(!s) return;
-      var d = $("date").value || iso(new Date());
+      var dd = $("date").value || iso(new Date());
       var cp = cloneData(s);
       var m = mBtn.getAttribute("data-m");
-      applyMarkToDateAndSync(cp, d, (cp.att || {})[d] === m ? "" : m);
+      applyMarkToDateAndSync(cp, dd, (cp.att || {})[dd] === m ? "" : m);
       save(cp);
     }
   });
@@ -3088,11 +1994,7 @@ dialog .acts {
       var toggle = e.target.closest("button[data-arch-key], button[data-gk]");
       if(toggle){
         var key = toggle.getAttribute("data-arch-key") || toggle.getAttribute("data-gk");
-        if(key){
-          expandedArchItems[key] = !expandedArchItems[key];
-          renderArch();
-          return;
-        }
+        if(key){ expandedArchItems[key] = !expandedArchItems[key]; renderArch(); return; }
       }
       if(rowAct(e)) return;
       var b = e.target.closest("button[data-a='del']");
@@ -3145,84 +2047,191 @@ dialog .acts {
     $("dlg").close();
   };
 
-  var ZONE_TO_COUNTRY = {
-    "Africa/Cairo": "Egypt",
-    "Africa/Casablanca": "Morocco",
-    "Africa/Johannesburg": "South Africa",
-    "Africa/Lagos": "Nigeria",
-    "Africa/Nairobi": "Kenya",
-    "America/Chicago": "United States",
-    "America/Denver": "United States",
-    "America/Los_Angeles": "United States",
-    "America/Mexico_City": "Mexico",
-    "America/New_York": "United States",
-    "America/Sao_Paulo": "Brazil",
-    "America/Toronto": "Canada",
-    "Asia/Bangkok": "Thailand",
-    "Asia/Dubai": "United Arab Emirates",
-    "Asia/Hong_Kong": "Hong Kong",
-    "Asia/Jakarta": "Indonesia",
-    "Asia/Jerusalem": "Israel",
-    "Asia/Karachi": "Pakistan",
-    "Asia/Kolkata": "India",
-    "Asia/Kuala_Lumpur": "Malaysia",
-    "Asia/Manila": "Philippines",
-    "Asia/Riyadh": "Saudi Arabia",
-    "Asia/Seoul": "South Korea",
-    "Asia/Shanghai": "China",
-    "Asia/Singapore": "Singapore",
-    "Asia/Taipei": "Taiwan",
-    "Asia/Tokyo": "Japan",
-    "Australia/Melbourne": "Australia",
-    "Australia/Perth": "Australia",
-    "Australia/Sydney": "Australia",
-    "Europe/Berlin": "Germany",
-    "Europe/Istanbul": "Turkey",
-    "Europe/London": "United Kingdom",
-    "Europe/Madrid": "Spain",
-    "Europe/Moscow": "Russia",
-    "Europe/Paris": "France",
-    "Europe/Rome": "Italy",
-    "Europe/Zurich": "Switzerland",
-    "Pacific/Auckland": "New Zealand",
-    "Pacific/Honolulu": "United States",
-    "UTC": "International"
-  };
+  /* ===== Time zones & clocks ===== */
+  var CURATED_ZONES = [
+    // 50 US States
+    {label: "USA — Alabama", tz: "America/Chicago"},
+    {label: "USA — Alaska", tz: "America/Anchorage"},
+    {label: "USA — Arizona", tz: "America/Phoenix"},
+    {label: "USA — Arkansas", tz: "America/Chicago"},
+    {label: "USA — California", tz: "America/Los_Angeles"},
+    {label: "USA — Colorado", tz: "America/Denver"},
+    {label: "USA — Connecticut", tz: "America/New_York"},
+    {label: "USA — Delaware", tz: "America/New_York"},
+    {label: "USA — Florida", tz: "America/New_York"},
+    {label: "USA — Georgia", tz: "America/New_York"},
+    {label: "USA — Hawaii", tz: "Pacific/Honolulu"},
+    {label: "USA — Idaho", tz: "America/Boise"},
+    {label: "USA — Illinois", tz: "America/Chicago"},
+    {label: "USA — Indiana", tz: "America/Indiana/Indianapolis"},
+    {label: "USA — Iowa", tz: "America/Chicago"},
+    {label: "USA — Kansas", tz: "America/Chicago"},
+    {label: "USA — Kentucky", tz: "America/Kentucky/Louisville"},
+    {label: "USA — Louisiana", tz: "America/Chicago"},
+    {label: "USA — Maine", tz: "America/New_York"},
+    {label: "USA — Maryland", tz: "America/New_York"},
+    {label: "USA — Massachusetts", tz: "America/New_York"},
+    {label: "USA — Michigan", tz: "America/Detroit"},
+    {label: "USA — Minnesota", tz: "America/Chicago"},
+    {label: "USA — Mississippi", tz: "America/Chicago"},
+    {label: "USA — Missouri", tz: "America/Chicago"},
+    {label: "USA — Montana", tz: "America/Denver"},
+    {label: "USA — Nebraska", tz: "America/Chicago"},
+    {label: "USA — Nevada", tz: "America/Los_Angeles"},
+    {label: "USA — New Hampshire", tz: "America/New_York"},
+    {label: "USA — New Jersey", tz: "America/New_York"},
+    {label: "USA — New Mexico", tz: "America/Denver"},
+    {label: "USA — New York", tz: "America/New_York"},
+    {label: "USA — North Carolina", tz: "America/New_York"},
+    {label: "USA — North Dakota", tz: "America/Chicago"},
+    {label: "USA — Ohio", tz: "America/New_York"},
+    {label: "USA — Oklahoma", tz: "America/Chicago"},
+    {label: "USA — Oregon", tz: "America/Los_Angeles"},
+    {label: "USA — Pennsylvania", tz: "America/New_York"},
+    {label: "USA — Rhode Island", tz: "America/New_York"},
+    {label: "USA — South Carolina", tz: "America/New_York"},
+    {label: "USA — South Dakota", tz: "America/Chicago"},
+    {label: "USA — Tennessee", tz: "America/Chicago"},
+    {label: "USA — Texas", tz: "America/Chicago"},
+    {label: "USA — Utah", tz: "America/Denver"},
+    {label: "USA — Vermont", tz: "America/New_York"},
+    {label: "USA — Virginia", tz: "America/New_York"},
+    {label: "USA — Washington", tz: "America/Los_Angeles"},
+    {label: "USA — West Virginia", tz: "America/New_York"},
+    {label: "USA — Wisconsin", tz: "America/Chicago"},
+    {label: "USA — Wyoming", tz: "America/Denver"},
 
-  var allZones = Object.keys(ZONE_TO_COUNTRY);
-  try{
-    if(typeof Intl !== "undefined" && typeof Intl.supportedValuesOf === "function"){
-      Intl.supportedValuesOf("timeZone").forEach(function(z){
-        if(allZones.indexOf(z) < 0) allZones.push(z);
-      });
-    }
-  }catch(e){}
-  if(allZones.indexOf("UTC") < 0) allZones.push("UTC");
+    // European countries
+    {label: "Albania", tz: "Europe/Tirane"},
+    {label: "Andorra", tz: "Europe/Andorra"},
+    {label: "Austria", tz: "Europe/Vienna"},
+    {label: "Belarus", tz: "Europe/Minsk"},
+    {label: "Belgium", tz: "Europe/Brussels"},
+    {label: "Bosnia and Herzegovina", tz: "Europe/Sarajevo"},
+    {label: "Bulgaria", tz: "Europe/Sofia"},
+    {label: "Croatia", tz: "Europe/Zagreb"},
+    {label: "Cyprus", tz: "Asia/Nicosia"},
+    {label: "Czechia", tz: "Europe/Prague"},
+    {label: "Denmark", tz: "Europe/Copenhagen"},
+    {label: "Estonia", tz: "Europe/Tallinn"},
+    {label: "Finland", tz: "Europe/Helsinki"},
+    {label: "France", tz: "Europe/Paris"},
+    {label: "Germany", tz: "Europe/Berlin"},
+    {label: "Greece", tz: "Europe/Athens"},
+    {label: "Hungary", tz: "Europe/Budapest"},
+    {label: "Iceland", tz: "Atlantic/Reykjavik"},
+    {label: "Ireland", tz: "Europe/Dublin"},
+    {label: "Italy", tz: "Europe/Rome"},
+    {label: "Kosovo", tz: "Europe/Belgrade"},
+    {label: "Latvia", tz: "Europe/Riga"},
+    {label: "Liechtenstein", tz: "Europe/Vaduz"},
+    {label: "Lithuania", tz: "Europe/Vilnius"},
+    {label: "Luxembourg", tz: "Europe/Luxembourg"},
+    {label: "Malta", tz: "Europe/Malta"},
+    {label: "Moldova", tz: "Europe/Chisinau"},
+    {label: "Monaco", tz: "Europe/Monaco"},
+    {label: "Montenegro", tz: "Europe/Podgorica"},
+    {label: "Netherlands", tz: "Europe/Amsterdam"},
+    {label: "North Macedonia", tz: "Europe/Skopje"},
+    {label: "Norway", tz: "Europe/Oslo"},
+    {label: "Poland", tz: "Europe/Warsaw"},
+    {label: "Portugal", tz: "Europe/Lisbon"},
+    {label: "Romania", tz: "Europe/Bucharest"},
+    {label: "Russia", tz: "Europe/Moscow"},
+    {label: "San Marino", tz: "Europe/San_Marino"},
+    {label: "Serbia", tz: "Europe/Belgrade"},
+    {label: "Slovakia", tz: "Europe/Bratislava"},
+    {label: "Slovenia", tz: "Europe/Ljubljana"},
+    {label: "Spain", tz: "Europe/Madrid"},
+    {label: "Sweden", tz: "Europe/Stockholm"},
+    {label: "Switzerland", tz: "Europe/Zurich"},
+    {label: "Ukraine", tz: "Europe/Kyiv"},
+    {label: "United Kingdom", tz: "Europe/London"},
+    {label: "Vatican City", tz: "Europe/Vatican"},
 
-  function guessCountry(tz){
-    if(ZONE_TO_COUNTRY[tz]) return ZONE_TO_COUNTRY[tz];
-    var parts = tz.split("/");
-    return parts.length > 1 ? parts[0].replace(/_/g, " ") : tz.replace(/_/g, " ");
-  }
+    // Middle Eastern countries
+    {label: "Bahrain", tz: "Asia/Bahrain"},
+    {label: "Egypt", tz: "Africa/Cairo"},
+    {label: "Iran", tz: "Asia/Tehran"},
+    {label: "Iraq", tz: "Asia/Baghdad"},
+    {label: "Israel", tz: "Asia/Jerusalem"},
+    {label: "Jordan", tz: "Asia/Amman"},
+    {label: "Kuwait", tz: "Asia/Kuwait"},
+    {label: "Lebanon", tz: "Asia/Beirut"},
+    {label: "Oman", tz: "Asia/Muscat"},
+    {label: "Palestine", tz: "Asia/Gaza"},
+    {label: "Qatar", tz: "Asia/Qatar"},
+    {label: "Saudi Arabia", tz: "Asia/Riyadh"},
+    {label: "Syria", tz: "Asia/Damascus"},
+    {label: "Turkey", tz: "Europe/Istanbul"},
+    {label: "United Arab Emirates", tz: "Asia/Dubai"},
+    {label: "Yemen", tz: "Asia/Aden"},
+
+    // African countries
+    {label: "Algeria", tz: "Africa/Algiers"},
+    {label: "Angola", tz: "Africa/Luanda"},
+    {label: "Benin", tz: "Africa/Porto-Novo"},
+    {label: "Botswana", tz: "Africa/Gaborone"},
+    {label: "Burkina Faso", tz: "Africa/Ouagadougou"},
+    {label: "Burundi", tz: "Africa/Bujumbura"},
+    {label: "Cabo Verde", tz: "Atlantic/Cape_Verde"},
+    {label: "Cameroon", tz: "Africa/Douala"},
+    {label: "Central African Republic", tz: "Africa/Bangui"},
+    {label: "Chad", tz: "Africa/Ndjamena"},
+    {label: "Comoros", tz: "Indian/Comoro"},
+    {label: "Democratic Republic of the Congo", tz: "Africa/Kinshasa"},
+    {label: "Republic of the Congo", tz: "Africa/Brazzaville"},
+    {label: "Cote d'Ivoire", tz: "Africa/Abidjan"},
+    {label: "Djibouti", tz: "Africa/Djibouti"},
+    {label: "Equatorial Guinea", tz: "Africa/Malabo"},
+    {label: "Eritrea", tz: "Africa/Asmara"},
+    {label: "Eswatini", tz: "Africa/Mbabane"},
+    {label: "Ethiopia", tz: "Africa/Addis_Ababa"},
+    {label: "Gabon", tz: "Africa/Libreville"},
+    {label: "Gambia", tz: "Africa/Banjul"},
+    {label: "Ghana", tz: "Africa/Accra"},
+    {label: "Guinea", tz: "Africa/Conakry"},
+    {label: "Guinea-Bissau", tz: "Africa/Bissau"},
+    {label: "Kenya", tz: "Africa/Nairobi"},
+    {label: "Lesotho", tz: "Africa/Maseru"},
+    {label: "Liberia", tz: "Africa/Monrovia"},
+    {label: "Libya", tz: "Africa/Tripoli"},
+    {label: "Madagascar", tz: "Indian/Antananarivo"},
+    {label: "Malawi", tz: "Africa/Blantyre"},
+    {label: "Mali", tz: "Africa/Bamako"},
+    {label: "Mauritania", tz: "Africa/Nouakchott"},
+    {label: "Mauritius", tz: "Indian/Mauritius"},
+    {label: "Morocco", tz: "Africa/Casablanca"},
+    {label: "Mozambique", tz: "Africa/Maputo"},
+    {label: "Namibia", tz: "Africa/Windhoek"},
+    {label: "Niger", tz: "Africa/Niamey"},
+    {label: "Nigeria", tz: "Africa/Lagos"},
+    {label: "Rwanda", tz: "Africa/Kigali"},
+    {label: "Sao Tome and Principe", tz: "Africa/Sao_Tome"},
+    {label: "Senegal", tz: "Africa/Dakar"},
+    {label: "Seychelles", tz: "Indian/Mahe"},
+    {label: "Sierra Leone", tz: "Africa/Freetown"},
+    {label: "Somalia", tz: "Africa/Mogadishu"},
+    {label: "South Africa", tz: "Africa/Johannesburg"},
+    {label: "South Sudan", tz: "Africa/Juba"},
+    {label: "Sudan", tz: "Africa/Khartoum"},
+    {label: "Tanzania", tz: "Africa/Dar_es_Salaam"},
+    {label: "Togo", tz: "Africa/Lome"},
+    {label: "Tunisia", tz: "Africa/Tunis"},
+    {label: "Uganda", tz: "Africa/Kampala"},
+    {label: "Zambia", tz: "Africa/Lusaka"},
+    {label: "Zimbabwe", tz: "Africa/Harare"}
+  ];
+
+  var ZL = {}, zTz = "", zName = "";
+  CURATED_ZONES.forEach(function(item){
+    ZL[item.label] = item.tz;
+  });
 
   function formatZoneOption(tz){
-    var country = guessCountry(tz);
-    var city = tz.split("/").slice(1).join(" / ").replace(/_/g, " ");
-    if(city && city.toLowerCase() !== country.toLowerCase()){
-      return country + " — " + city;
-    }
-    return country;
+    var found = CURATED_ZONES.find(function(item){ return item.tz === tz; });
+    return found ? found.label : "";
   }
-
-  var ZL = {};
-  var zTz = "";
-  var zName = "";
-
-  allZones.forEach(function(tz){
-    var label = formatZoneOption(tz);
-    ZL[label] = tz;
-    if(!ZL[tz]) ZL[tz] = tz;
-  });
 
   function resolveZone(raw){
     var val = String(raw || "").trim();
@@ -3238,62 +2247,47 @@ dialog .acts {
     return null;
   }
 
-  var sortedZoneLabels = allZones.map(formatZoneOption).sort(function(a, b){ return a.localeCompare(b); });
+  var sortedZoneLabels = CURATED_ZONES.map(function(item){ return item.label; }).sort(function(a, b){ return a.localeCompare(b); });
   function renderZoneOptions(filterText){
     var q = String(filterText || "").trim().toLowerCase();
-    var matches = q
-      ? sortedZoneLabels.filter(function(lbl){
-          return lbl.toLowerCase().indexOf(q) > -1;
-        })
-      : sortedZoneLabels;
-    $("zl").innerHTML = matches.slice(0, 60).map(function(lbl){
-      return '<option value="' + esc(lbl) + '">';
-    }).join("");
+    var matches = q ? sortedZoneLabels.filter(function(lbl){ return lbl.toLowerCase().indexOf(q) > -1; }) : sortedZoneLabels;
+    $("zl").innerHTML = matches.slice(0, 180).map(function(lbl){ return '<option value="' + esc(lbl) + '">'; }).join("");
   }
   renderZoneOptions("");
 
   try{
     var savedZone = JSON.parse(localStorage.getItem(ZONE_STORAGE_KEY) || "null");
-    if(savedZone && savedZone.tz){
-      zTz = savedZone.tz;
-      zName = savedZone.n && ZL[savedZone.n] ? savedZone.n : formatZoneOption(savedZone.tz);
+    if(savedZone && savedZone.n && ZL[savedZone.n]){
+      zName = savedZone.n;
+      zTz = ZL[savedZone.n];
+    } else if(savedZone && savedZone.tz){
+      var fallbackLbl = formatZoneOption(savedZone.tz);
+      if(fallbackLbl){
+        zName = fallbackLbl;
+        zTz = ZL[fallbackLbl];
+      } else {
+        localStorage.removeItem(ZONE_STORAGE_KEY);
+      }
     }
   }catch(e){}
 
   function persistZoneSetting(){
     try{
-      if(zTz){
-        localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
-      } else {
-        localStorage.removeItem(ZONE_STORAGE_KEY);
-      }
+      if(zTz) localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
+      else localStorage.removeItem(ZONE_STORAGE_KEY);
     }catch(e){}
-    if(cloudHooks && typeof cloudHooks.saveSettings === "function"){
-      cloudHooks.saveSettings({n: zName, tz: zTz});
-    }
+    if(cloudHooks && typeof cloudHooks.saveSettings === "function") cloudHooks.saveSettings({n: zName, tz: zTz});
   }
 
   function zf(tz){
     if(!tz) return {t: "--:--:--", d: ""};
     var d = new Date();
     var off = "";
-    var t = d.toLocaleTimeString("en-GB", {
-      timeZone: tz,
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }).toUpperCase();
-    var dt = d.toLocaleDateString("en-GB", {
-      timeZone: tz,
-      weekday: "short",
-      day: "numeric",
-      month: "short"
-    });
+    var t = d.toLocaleTimeString("en-GB", {timeZone: tz, hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true}).toUpperCase();
+    var dt = d.toLocaleDateString("en-GB", {timeZone: tz, weekday: "short", day: "numeric", month: "short"});
     try{
       off = new Intl.DateTimeFormat("en-GB", {timeZone: tz, timeZoneName: "shortOffset"})
-        .formatToParts(d)
-        .filter(function(p){ return p.type === "timeZoneName"; })[0]
+        .formatToParts(d).filter(function(p){ return p.type === "timeZoneName"; })[0]
         .value.replace("GMT", "UTC");
     }catch(e){}
     return {t: t, d: dt + (off ? " · " + off : "")};
@@ -3315,8 +2309,7 @@ dialog .acts {
     var typed = String(this.value || "");
     renderZoneOptions(typed);
     if(!typed.trim()){
-      zTz = "";
-      zName = "";
+      zTz = ""; zName = "";
       persistZoneSetting();
       tick();
       if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
@@ -3324,656 +2317,252 @@ dialog .acts {
   });
   $("zp").addEventListener("change", function(){
     if(!String(this.value || "").trim()){
-      zTz = "";
-      zName = "";
-      this.value = "";
-      persistZoneSetting();
-      tick();
+      zTz = ""; zName = ""; this.value = "";
+      persistZoneSetting(); tick();
       if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
       return;
     }
     var found = resolveZone(this.value);
     if(found){
-      zTz = found.tz;
-      zName = found.label;
-      this.value = zName;
-      persistZoneSetting();
-      tick();
+      zTz = found.tz; zName = found.label; this.value = zName;
+      persistZoneSetting(); tick();
       if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
     } else {
-      zTz = "";
-      zName = "";
-      this.value = "";
-      persistZoneSetting();
-      tick();
+      zTz = ""; zName = ""; this.value = "";
+      persistZoneSetting(); tick();
       if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
     }
   });
-  $("zp").addEventListener("focus", function(){ this.select(); });
-  $("zp").addEventListener("blur", function(){ this.value = zName; });
 
-  /* ==========================================================================
-     Cloud Firestore Real-Time Bridge
-     ========================================================================== */
-  window.__TET_REGISTER_BRIDGE__ = {
-    applyRemoteStudents: function(remoteList){
-      suppressRemoteEcho = true;
-      try{
-        students = Array.isArray(remoteList) ? remoteList.map(normalizeStudent) : [];
-        lsSet();
-        render();
-      }finally{
-        suppressRemoteEcho = false;
-      }
-    },
-    applyRemoteSettings: function(settings){
-      if(!settings || typeof settings !== "object") return;
-      if(settings.tz){
-        var resolved = resolveZone(settings.n || settings.tz) || {
-          label: formatZoneOption(settings.tz),
-          tz: settings.tz
-        };
-        zTz = resolved.tz;
-        zName = resolved.label;
-        $("zp").value = zName;
-        try{
-          localStorage.setItem(ZONE_STORAGE_KEY, JSON.stringify({n: zName, tz: zTz}));
-        }catch(e){}
-        tick();
-        if(typeof window.__updateSecondWeather === "function") window.__updateSecondWeather();
-      }
-    },
-    getLocalSnapshot: function(){
-      return {
-        students: students.map(normalizeStudent),
-        settings: {n: zName, tz: zTz}
-      };
-    },
-    setStatus: function(state, text){
-      setSyncState(state, text);
-    },
-    registerHooks: function(hooks){
-      cloudHooks = hooks;
-    }
-  };
-
-  /* ==========================================================================
-     Initialize Application
-     ========================================================================== */
-  fillLevels($("fl2"), false);
-  fillLevels($("fl"), true);
-  $("fd").innerHTML = DAYS.map(function(d){
-    return "<label><input type=\"checkbox\" value=\"" + esc(d) + "\"><span>" + esc(d) + "</span></label>";
-  }).join("");
-  $("date").value = iso(new Date());
-  $("today").textContent = new Date().toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-
-  students = lsGet();
-  if(!students.length){
-    var todayStr = iso(new Date());
-    var todayDay = dayOf(todayStr);
-    var otherDay = todayDay === "Sat" ? "Tue" : "Sat";
-    students = [
-      normalizeStudent({
-        id: "demo_rawan",
-        name: "Razan",
-        group: "",
-        level: "B1.3",
-        time: "22:00",
-        days: [todayDay],
-        total: 8,
-        reg: "2026-11-28",
-        att: {},
-        sessions: {},
-        sessDates: {},
-        notes: {info: "", good: "", bad: ""}
-      }),
-      normalizeStudent({
-        id: "demo_s3",
-        name: "Omar Khalil",
-        group: "Morning B1.2 Group",
-        level: "B1.2",
-        time: "10:30",
-        days: [otherDay, "Thu"],
-        total: 8,
-        reg: todayStr,
-        att: {},
-        sessions: {"1": "P"},
-        sessDates: {},
-        notes: {info: "Preparing for IELTS.", good: "Confident presenter.", bad: ""}
-      })
-    ];
-    lsSet();
-  }
-  render();
-  tick();
   setInterval(tick, 1000);
+  tick();
 
-  /* ==========================================================================
-     Live Cairo Weather Forecast (Celsius & Fahrenheit via Open-Meteo)
-     ========================================================================== */
-  (function initCairoWeather(){
-    var el = $("cairoWeather");
+  /* ===== Weather (Open-Meteo, no API key) ===== */
+  var WMO = {
+    0: ["☀️", "Clear sky"], 1: ["🌤️", "Mainly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
+    45: ["🌫️", "Fog"], 48: ["🌫️", "Rime fog"],
+    51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌦️", "Dense drizzle"],
+    56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
+    61: ["🌧️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"],
+    66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
+    71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["❄️", "Heavy snow"], 77: ["❄️", "Snow grains"],
+    80: ["🌦️", "Rain showers"], 81: ["🌧️", "Showers"], 82: ["⛈️", "Violent showers"],
+    85: ["🌨️", "Snow showers"], 86: ["❄️", "Heavy snow showers"],
+    95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm with hail"], 99: ["⛈️", "Severe thunderstorm"]
+  };
+  function wDesc(code){ return WMO[code] || ["🌡️", "—"]; }
+
+  function renderWeather(el, data, label){
     if(!el) return;
-
-    var WEATHER_CODES = {
-      0: {icon: "☀️", label: "Clear sky"},
-      1: {icon: "🌤️", label: "Mainly clear"},
-      2: {icon: "⛅", label: "Partly cloudy"},
-      3: {icon: "☁️", label: "Overcast"},
-      45: {icon: "🌫️", label: "Fog"},
-      61: {icon: "🌦️", label: "Light rain"},
-      63: {icon: "🌧️", label: "Rain"},
-      95: {icon: "⛈️", label: "Thunderstorm"}
-    };
-
-    function cToF(c){
-      return Math.round((c * 9) / 5 + 32);
-    }
-
-    function fmtTemp(c){
-      if(typeof c !== "number" || isNaN(c)) return "--";
-      return Math.round(c) + "°C / " + cToF(c) + "°F";
-    }
-
-    function renderWeatherError(){
-      el.innerHTML =
-        '<span class="clk-weather-main" style="color:var(--mute);font-weight:500">' +
-          '<span class="clk-weather-icon" aria-hidden="true">🌐</span>' +
-          '<span>Weather unavailable offline</span>' +
-        '</span>';
-    }
-
-    function fetchCairoWeather(){
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Africa%2FCairo&forecast_days=1";
-      fetch(url)
-        .then(function(res){
-          if(!res.ok) throw new Error("Weather HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(data){
-          var cur = data && data.current;
-          var daily = data && data.daily;
-          if(!cur || typeof cur.temperature_2m !== "number"){
-            renderWeatherError();
-            return;
-          }
-          var info = WEATHER_CODES[cur.weather_code] || {icon: "🌡️", label: "Forecast"};
-          var hi = daily && Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null;
-          var lo = daily && Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null;
-          var rangeHtml = (typeof hi === "number" && typeof lo === "number")
-            ? '<span class="clk-weather-range">H: ' + esc(fmtTemp(hi)) + " · L: " + esc(fmtTemp(lo)) + "</span>"
-            : "";
-
-          el.innerHTML =
-            '<span class="clk-weather-main">' +
-              '<span class="clk-weather-icon" aria-hidden="true">' + info.icon + "</span>" +
-              '<span class="clk-weather-temp">' + esc(fmtTemp(cur.temperature_2m)) + "</span>" +
-              "<span>" + esc(info.label) + "</span>" +
-            "</span>" +
-            rangeHtml;
-        })
-        .catch(renderWeatherError);
-    }
-
-    fetchCairoWeather();
-    setInterval(fetchCairoWeather, 30 * 60 * 1000);
-    window.addEventListener("online", fetchCairoWeather);
-
-    var secondEl = $("secondWeather");
-    var secondReqSeq = 0;
-
-    function extractCityQuery(tz, label){
-      if(tz){
-        var parts = String(tz).split("/");
-        if(parts.length > 1){
-          var cityPart = parts[parts.length - 1].replace(/_/g, " ").trim();
-          if(cityPart) return cityPart;
-        }
-      }
-      if(label){
-        var dashParts = String(label).split("—");
-        return dashParts[dashParts.length - 1].trim();
-      }
-      return "";
-    }
-
-    function renderSecondMessage(icon, text){
-      if(!secondEl) return;
-      secondEl.hidden = false;
-      secondEl.innerHTML =
-        '<span class="clk-weather-main" style="color:var(--mute);font-weight:500">' +
-          '<span class="clk-weather-icon" aria-hidden="true">' + icon + "</span>" +
-          "<span>" + esc(text) + "</span>" +
-        '</span>';
-    }
-
-    function fetchSecondWeather(){
-      if(!secondEl) return;
-      if(!zTz){
-        secondEl.hidden = true;
-        secondEl.innerHTML = "";
-        return;
-      }
-      var cityQuery = extractCityQuery(zTz, zName);
-      if(!cityQuery || cityQuery.toUpperCase() === "UTC"){
-        renderSecondMessage("🌐", "Select a city for weather");
-        return;
-      }
-      var reqId = ++secondReqSeq;
-      renderSecondMessage("🌤️", "Loading " + cityQuery + " weather…");
-
-      var geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(cityQuery) + "&count=1&language=en&format=json";
-      fetch(geoUrl)
-        .then(function(res){
-          if(!res.ok) throw new Error("Geo HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(geoData){
-          if(reqId !== secondReqSeq) return null;
-          var place = geoData && Array.isArray(geoData.results) && geoData.results[0];
-          if(!place || typeof place.latitude !== "number" || typeof place.longitude !== "number"){
-            renderSecondMessage("📍", "Weather not found for " + cityQuery);
-            return null;
-          }
-          var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
-            "&longitude=" + place.longitude +
-            "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min" +
-            "&timezone=" + encodeURIComponent(zTz) + "&forecast_days=1";
-          return fetch(wxUrl).then(function(r){
-            if(!r.ok) throw new Error("Wx HTTP " + r.status);
-            return r.json();
-          });
-        })
-        .then(function(data){
-          if(!data || reqId !== secondReqSeq) return;
-          var cur = data && data.current;
-          var daily = data && data.daily;
-          if(!cur || typeof cur.temperature_2m !== "number"){
-            renderSecondMessage("🌐", "Weather unavailable");
-            return;
-          }
-          var info = WEATHER_CODES[cur.weather_code] || {icon: "🌡️", label: "Forecast"};
-          var hi = daily && Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null;
-          var lo = daily && Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null;
-          var rangeHtml = (typeof hi === "number" && typeof lo === "number")
-            ? '<span class="clk-weather-range">H: ' + esc(fmtTemp(hi)) + " · L: " + esc(fmtTemp(lo)) + "</span>"
-            : "";
-
-          secondEl.hidden = false;
-          secondEl.innerHTML =
-            '<span class="clk-weather-main">' +
-              '<span class="clk-weather-icon" aria-hidden="true">' + info.icon + "</span>" +
-              '<span class="clk-weather-temp">' + esc(fmtTemp(cur.temperature_2m)) + "</span>" +
-              "<span>" + esc(info.label) + "</span>" +
-            "</span>" +
-            rangeHtml;
-        })
-        .catch(function(){
-          if(reqId !== secondReqSeq) return;
-          renderSecondMessage("🌐", "Weather unavailable offline");
-        });
-    }
-
-    window.__updateSecondWeather = fetchSecondWeather;
-    fetchSecondWeather();
-    setInterval(fetchSecondWeather, 30 * 60 * 1000);
-    window.addEventListener("online", fetchSecondWeather);
-  })();
-
-  /* ==========================================================================
-     Theme Toggle (Light / Dark)
-     ========================================================================== */
-  var THEME_KEY = "acad_theme";
-  var themeBtn = $("themeToggle");
-
-  function getActiveTheme(){
-    var explicit = document.documentElement.getAttribute("data-theme");
-    if(explicit === "dark" || explicit === "light") return explicit;
-    return "light";
+    var cur = data && data.current, daily = data && data.daily;
+    if(!cur){ el.hidden = true; return; }
+    var desc = wDesc(cur.weather_code);
+    var temp = Math.round(cur.temperature_2m);
+    var hi = daily && daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[0]) : null;
+    var lo = daily && daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[0]) : null;
+    el.hidden = false;
+    el.innerHTML =
+      '<span class="clk-weather-main"><span class="clk-weather-icon" aria-hidden="true">' + desc[0] + "</span><span>" +
+        (label ? esc(label) + " · " : "") + esc(desc[1]) + "</span></span>" +
+      '<span class="clk-weather-temp">' + temp + "°C</span>" +
+      (hi !== null && lo !== null ? '<span class="clk-weather-range">' + lo + "° / " + hi + "°</span>" : "");
   }
 
-  function applyTheme(theme){
-    document.documentElement.setAttribute("data-theme", theme);
-    if(themeBtn){
-      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-      themeBtn.setAttribute("aria-label", label);
-      themeBtn.setAttribute("title", label);
-    }
+  function fetchWeatherByCoords(lat, lon, el, label){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    fetch(url).then(function(r){ return r.json(); }).then(function(d){
+      renderWeather(el, d, label);
+    }).catch(function(){
+      if(el){ el.hidden = false; el.innerHTML = '<span class="clk-weather-main"><span class="clk-weather-icon" aria-hidden="true">📡</span><span>Weather unavailable</span></span>'; }
+    });
   }
 
-  try{
-    var savedTheme = localStorage.getItem(THEME_KEY);
-    if(savedTheme === "dark" || savedTheme === "light"){
-      applyTheme(savedTheme);
-    } else {
-      applyTheme(getActiveTheme());
-    }
-  }catch(e){
-    applyTheme(getActiveTheme());
+  function geocode(name, cb){
+    if(!name){ cb(null); return; }
+    var city = String(name).split("—").pop().trim();
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.results && d.results.length){
+          cb({lat: d.results[0].latitude, lon: d.results[0].longitude});
+        } else cb(null);
+      }).catch(function(){ cb(null); });
   }
 
-  /* ==========================================================================
-     Animated Background Snowfall
-     ========================================================================== */
-  (function initSnow(){
+  // Cairo
+  fetchWeatherByCoords(30.0444, 31.2357, $("cairoWeather"), "Cairo");
+
+  window.__updateSecondWeather = function(){
+    var el = $("secondWeather");
+    if(!el) return;
+    if(!zTz){ el.hidden = true; el.innerHTML = ""; return; }
+    var label = zName || formatZoneOption(zTz);
+    geocode(label, function(pos){
+      if(!pos){ el.hidden = false; el.innerHTML = '<span class="clk-weather-main"><span class="clk-weather-icon" aria-hidden="true">📡</span><span>No weather data</span></span>'; return; }
+      fetchWeatherByCoords(pos.lat, pos.lon, el, null);
+    });
+  };
+  if(zTz) window.__updateSecondWeather();
+
+  /* ===== Ambient snow ===== */
+  (function snow(){
     var canvas = $("snowCanvas");
-    if(!canvas || typeof canvas.getContext !== "function") return;
+    if(!canvas) return;
     var ctx = canvas.getContext("2d");
     if(!ctx) return;
-
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(reducedMotion) return;
-
-    var width = 0;
-    var height = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var flakes = [];
-
-    function createFlake(randomY){
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
-        r: 1.5 + Math.random() * 3.4,
-        speedY: 0.55 + Math.random() * 1.15,
-        drift: 0.35 + Math.random() * 0.85,
-        phase: Math.random() * Math.PI * 2,
-        alpha: 0.35 + Math.random() * 0.55
-      };
-    }
+    var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     function resize(){
-      width = window.innerWidth || document.documentElement.clientWidth || 1024;
-      height = window.innerHeight || document.documentElement.clientHeight || 768;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var targetCount = Math.min(80, Math.max(24, Math.floor((width * height) / 21000)));
-      if(flakes.length === 0){
-        for(var i = 0; i < targetCount; i++) flakes.push(createFlake(true));
-      } else if(flakes.length > targetCount){
-        flakes.length = targetCount;
-      } else {
-        while(flakes.length < targetCount) flakes.push(createFlake(true));
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var count = Math.max(28, Math.min(90, Math.round((W * H) / 26000)));
+      flakes = [];
+      for(var i = 0; i < count; i++){
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1 + Math.random() * 2.4,
+          vy: 0.35 + Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.4,
+          a: 0.25 + Math.random() * 0.5,
+          ph: Math.random() * Math.PI * 2
+        });
       }
+    }
+
+    function frame(t){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        f.y += f.vy;
+        f.x += f.vx + Math.sin((t / 1400) + f.ph) * 0.35;
+        if(f.y > H + 6){ f.y = -6; f.x = Math.random() * W; }
+        if(f.x < -6) f.x = W + 6;
+        if(f.x > W + 6) f.x = -6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
     }
 
     resize();
     window.addEventListener("resize", resize);
-
-    function drawFrame(now){
-      var isDark = getActiveTheme() === "dark";
-      ctx.clearRect(0, 0, width, height);
-
-      for(var i = 0; i < flakes.length; i++){
-        var f = flakes[i];
-        f.y += f.speedY;
-        f.x += Math.sin(now * 0.001 * f.drift + f.phase) * 0.45;
-
-        if(f.y - f.r > height){
-          flakes[i] = createFlake(false);
-          continue;
-        }
-        if(f.x < -12) f.x = width + 12;
-        if(f.x > width + 12) f.x = -12;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = isDark
-          ? "rgba(234, 241, 255, " + (f.alpha * 0.85).toFixed(3) + ")"
-          : "rgba(255, 255, 255, " + (f.alpha * 0.92).toFixed(3) + ")";
-        ctx.fill();
-      }
-
-      window.requestAnimationFrame(drawFrame);
-    }
-
-    window.requestAnimationFrame(drawFrame);
+    requestAnimationFrame(frame);
   })();
 
-  /* ==========================================================================
-     Interactive Mouse Effects on the Celebratory Hero Banner
-     ========================================================================== */
-  (function initHeroInteractivity(){
-    var statsEl = $("stats");
-    if(!statsEl) return;
-    var lastSpark = 0;
+  /* ===== Hero spotlight + cursor sparks ===== */
+  (function heroFx(){
+    var hero = document.querySelector(".hero-total");
+    if(!hero) return;
+    document.addEventListener("mousemove", function(e){
+      var h = document.querySelector(".hero-total");
+      if(!h) return;
+      var r = h.getBoundingClientRect();
+      if(e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom){
+        h.classList.add("is-hovered");
+        h.style.setProperty("--hx", (e.clientX - r.left) + "px");
+        h.style.setProperty("--hy", (e.clientY - r.top) + "px");
+        h.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        h.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      } else {
+        h.classList.remove("is-hovered");
+      }
+    }, {passive: true});
 
-    statsEl.addEventListener("pointermove", function(e){
-      var hero = e.target.closest(".hero-total");
-      if(!hero) return;
-      var rect = hero.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      var px = (x / Math.max(rect.width, 1)) - 0.5;
-      var py = (y / Math.max(rect.height, 1)) - 0.5;
-
-      hero.classList.add("is-hovered");
-      hero.style.setProperty("--hx", x.toFixed(1) + "px");
-      hero.style.setProperty("--hy", y.toFixed(1) + "px");
-      hero.style.setProperty("--px", px.toFixed(3));
-      hero.style.setProperty("--py", py.toFixed(3));
-
-      var now = performance.now ? performance.now() : Date.now();
-      if(now - lastSpark > 65){
-        lastSpark = now;
+    document.addEventListener("click", function(e){
+      var h = document.querySelector(".hero-total");
+      if(!h) return;
+      var r = h.getBoundingClientRect();
+      if(e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom){
         var spark = document.createElement("span");
         spark.className = "hero-cursor-spark";
-        spark.style.left = x.toFixed(1) + "px";
-        spark.style.top = y.toFixed(1) + "px";
-        spark.style.setProperty("--dx", ((Math.random() - 0.5) * 32).toFixed(1) + "px");
-        spark.style.setProperty("--dy", (-12 - Math.random() * 20).toFixed(1) + "px");
-        hero.appendChild(spark);
-        setTimeout(function(){
-          if(spark.parentNode) spark.parentNode.removeChild(spark);
-        }, 680);
+        spark.style.left = (e.clientX - r.left) + "px";
+        spark.style.top = (e.clientY - r.top) + "px";
+        spark.style.setProperty("--dx", ((Math.random() - 0.5) * 26).toFixed(1) + "px");
+        spark.style.setProperty("--dy", (-14 - Math.random() * 18).toFixed(1) + "px");
+        h.appendChild(spark);
+        setTimeout(function(){ spark.remove(); }, 700);
       }
-    });
-
-    statsEl.addEventListener("pointerleave", function(){
-      var hero = statsEl.querySelector(".hero-total");
-      if(!hero) return;
-      hero.classList.remove("is-hovered");
-      hero.style.setProperty("--px", "0");
-      hero.style.setProperty("--py", "0");
     });
   })();
-})();
-</script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    doc,
-    setDoc,
-    deleteDoc,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyANZT2kuncc7y5pztg3qJa_94ahXJErPEU",
-    authDomain: "tet-class-register.firebaseapp.com",
-    projectId: "tet-class-register",
-    storageBucket: "tet-class-register.firebasestorage.app",
-    messagingSenderId: "802518030275",
-    appId: "1:802518030275:web:2785ee24ac3455b31fcf76",
-    measurementId: "G-R1TEC9DN0R"
-  };
+  /* ===== Theme toggle ===== */
+  (function theme(){
+    var root = document.documentElement;
+    var fab = $("themeToggle");
+    var stored = null;
+    try{ stored = localStorage.getItem("acad_theme"); }catch(e){}
+    if(stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
 
-  const bridge = window.__TET_REGISTER_BRIDGE__;
-
-  import("https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js")
-    .then(({ getAnalytics, isSupported }) => {
-      if (typeof isSupported === "function") {
-        isSupported().then((ok) => {
-          if (ok) {
-            const appForAnalytics = initializeApp(firebaseConfig, "tet-analytics");
-            getAnalytics(appForAnalytics);
-          }
-        }).catch(() => {});
-      }
-    })
-    .catch(() => {});
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  const TEACHER_WORKSPACE = "trusted_english_trainers_teacher";
-  const studentsCol = collection(db, "registers", TEACHER_WORKSPACE, "students");
-  const settingsDoc = doc(db, "registers", TEACHER_WORKSPACE, "meta", "clock_settings");
-
-  let pendingWrites = 0;
-
-  function updateOnlineState() {
-    if (!bridge) return;
-    if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      bridge.setStatus("offline", "Offline");
-    } else if (pendingWrites > 0) {
-      bridge.setStatus("saving", "Saving…");
-    } else {
-      bridge.setStatus("synced", "Synced");
+    function currentIsDark(){
+      var attr = root.getAttribute("data-theme");
+      if(attr === "dark") return true;
+      if(attr === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
-  }
 
-  window.addEventListener("online", updateOnlineState);
-  window.addEventListener("offline", () => {
-    if (bridge) bridge.setStatus("offline", "Offline");
-  });
-
-  async function upsertStudentToCloud(studentObj) {
-    if (!studentObj || !studentObj.id) return;
-    pendingWrites += 1;
-    bridge?.setStatus("saving", "Saving…");
-    try {
-      const ref = doc(db, "registers", TEACHER_WORKSPACE, "students", String(studentObj.id));
-      await setDoc(ref, JSON.parse(JSON.stringify(studentObj)));
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      updateOnlineState();
-    } catch (err) {
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        bridge?.setStatus("offline", "Offline");
-      } else {
-        bridge?.setStatus("error", "Sync error");
+    function syncLabel(){
+      var dark = currentIsDark();
+      if(fab){
+        fab.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        fab.title = dark ? "Switch to light mode" : "Switch to dark mode";
       }
     }
-  }
 
-  async function deleteStudentFromCloud(studentId) {
-    if (!studentId) return;
-    pendingWrites += 1;
-    bridge?.setStatus("saving", "Saving…");
-    try {
-      const ref = doc(db, "registers", TEACHER_WORKSPACE, "students", String(studentId));
-      await deleteDoc(ref);
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      updateOnlineState();
-    } catch (err) {
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        bridge?.setStatus("offline", "Offline");
-      } else {
-        bridge?.setStatus("error", "Sync error");
-      }
-    }
-  }
-
-  async function saveSettingsToCloud(settingsObj) {
-    if (!settingsObj || !settingsObj.tz) return;
-    pendingWrites += 1;
-    bridge?.setStatus("saving", "Saving…");
-    try {
-      await setDoc(settingsDoc, {
-        n: String(settingsObj.n || ""),
-        tz: String(settingsObj.tz || ""),
-        updatedAt: Date.now()
-      }, { merge: true });
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      updateOnlineState();
-    } catch (err) {
-      pendingWrites = Math.max(0, pendingWrites - 1);
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        bridge?.setStatus("offline", "Offline");
-      } else {
-        bridge?.setStatus("error", "Sync error");
-      }
-    }
-  }
-
-  bridge?.registerHooks({
-    upsertStudent: upsertStudentToCloud,
-    deleteStudent: deleteStudentFromCloud,
-    saveSettings: saveSettingsToCloud
-  });
-
-  let seededIfEmpty = false;
-
-  onSnapshot(
-    studentsCol,
-    (snapshot) => {
-      const remoteStudents = [];
-      snapshot.forEach((d) => {
-        const data = d.data() || {};
-        if (!data.id) data.id = d.id;
-        remoteStudents.push(data);
+    if(fab){
+      fab.addEventListener("click", function(){
+        var next = currentIsDark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try{ localStorage.setItem("acad_theme", next); }catch(e){}
+        fab.classList.add("is-switching");
+        setTimeout(function(){ fab.classList.remove("is-switching"); }, 340);
+        syncLabel();
+        if($("sch") && !$("sch").hidden) renderSched();
       });
-
-      const snapLocal = bridge?.getLocalSnapshot();
-      if (!seededIfEmpty && snapshot.empty && snapLocal && snapLocal.students.length > 0) {
-        seededIfEmpty = true;
-        snapLocal.students.forEach((st) => {
-          upsertStudentToCloud(st);
-        });
-      } else {
-        seededIfEmpty = true;
-        bridge?.applyRemoteStudents(remoteStudents);
-      }
-
-      if (pendingWrites === 0) {
-        updateOnlineState();
-      }
-    },
-    () => {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        bridge?.setStatus("offline", "Offline");
-      } else {
-        bridge?.setStatus("error", "Sync error");
-      }
+      syncLabel();
     }
-  );
+  })();
 
-  onSnapshot(
-    settingsDoc,
-    (docSnap) => {
-      if (docSnap.exists()) {
-        bridge?.applyRemoteSettings(docSnap.data());
-      } else {
-        const snapLocal = bridge?.getLocalSnapshot();
-        if (snapLocal && snapLocal.settings && snapLocal.settings.tz) {
-          saveSettingsToCloud(snapLocal.settings);
-        }
-      }
-      if (pendingWrites === 0) {
-        updateOnlineState();
-      }
-    },
-    () => {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        bridge?.setStatus("offline", "Offline");
-      } else {
-        bridge?.setStatus("error", "Sync error");
-      }
-    }
-  );
+  /* ===== Init ===== */
+  students = lsGet();
+
+  $("fd").innerHTML = DAYS.map(function(d){
+    return '<label><input type="checkbox" value="' + d + '"><span>' + d + "</span></label>";
+  }).join("");
+
+  fillLevels($("fl"), true);
+  fillLevels($("fl2"), false);
+
+  var now = new Date();
+  $("date").value = iso(now);
+  $("today").textContent = now.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric"});
+
+  setSyncState("synced", "Saved locally");
+  render();
+
+  /* ===== Seed demo data on first run so the grouping is visible ===== */
+  if(!students.length){
+    var demo = [
+      {id: "d1", name: "Sarah", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
+      {id: "d2", name: "Shahd", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
+      {id: "d3", name: "Karim", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
+      {id: "d4", name: "Omar", level: "A2.1", time: "17:30", days: ["Sat", "Mon", "Wed"], group: "", reg: iso(new Date())},
+      {id: "d5", name: "Layla", level: "A2.1", time: "18:00", days: ["Sat", "Mon", "Wed"], group: "", reg: iso(new Date())}
+    ];
+    demo.forEach(function(d){ students.push(normalizeStudent(d)); });
+    lsSet();
+    render();
+  }
+})();
 </script>
 </body>
 </html>

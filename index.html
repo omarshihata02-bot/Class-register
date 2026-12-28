@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>TRUSTED ENGLISH TRAINERS — Class register</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M5 6.5C5 4.84315 6.34315 3.5 8 3.5H33C34.6569 3.5 36 4.84315 36 6.5V12.5C36 14.1569 34.6569 15.5 33 15.5H15.5L11.2 19.3C10.2 20.18 8.6 19.47 8.6 18.14V15.5H8C6.34315 15.5 5 14.1569 5 12.5V6.5Z' fill='%23F2BA1D'/%3E%3Crect x='5' y='17.5' width='31' height='10.5' rx='3' fill='%230A57F2'/%3E%3Cpath d='M5 30.5C5 29.1193 6.11929 28 7.5 28H14.2L18.4 24.1C19.4 23.18 21 23.89 21 25.25V28H33.5C34.8807 28 36 29.1193 36 30.5V34.5C36 35.8807 34.8807 37 33.5 37H7.5C6.11929 37 5 35.8807 5 34.5V30.5Z' fill='%230A57F2'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
@@ -98,7 +99,7 @@ body {
 }
 
 header, .clk, .stat, .row, .cal, .cal-day-col, .sched-wrap, .theme-fab,
-input, select, textarea, .btn, .mk, .dh {
+input, select, textarea, .btn, .mk, .dh, .chip {
   transition: background-color 0.28s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.16s ease;
 }
 
@@ -394,10 +395,9 @@ button.stat.stat-active:focus-visible { outline: 3px solid var(--focus); outline
   border-radius: 7px; padding: 6px 10px; font: 600 12.5px/1.1 var(--bd); cursor: pointer;
 }
 .mk.sm { padding: 4px 8px; font-size: 12px; }
-.mk.c[aria-pressed="true"] { background: var(--gr-bg); color: var(--gr); border-color: var(--gr); }
-.mk.r[aria-pressed="true"] { background: var(--ex-bg); color: var(--ex); border-color: var(--ex); }
-.mk.l[aria-pressed="true"] { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
-.mk.e[aria-pressed="true"] { background: var(--ex-bg); color: var(--ex); border-color: var(--ex); }
+.mk.p[aria-pressed="true"], .mk.c[aria-pressed="true"] { background: var(--gr-bg); color: var(--gr); border-color: var(--gr); }
+.mk.a[aria-pressed="true"], .mk.l[aria-pressed="true"] { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.mk.r[aria-pressed="true"], .mk.e[aria-pressed="true"] { background: var(--ex-bg); color: var(--ex); border-color: var(--ex); }
 
 .sess-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
 .sess-btn {
@@ -407,7 +407,7 @@ button.stat.stat-active:focus-visible { outline: 3px solid var(--focus); outline
 .sess-btn.att { background: var(--gr-bg); color: var(--gr); border-color: var(--gr); }
 .sess-btn.abs { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
 
-/* ===== NEW: highlighted container grouping expanded group members ===== */
+/* Highlighted container grouping expanded group members */
 .group-body {
   position: relative;
   margin: -8px 0 14px 12px;
@@ -424,7 +424,6 @@ button.stat.stat-active:focus-visible { outline: 3px solid var(--focus); outline
   background: linear-gradient(180deg, var(--teal) 0%, var(--gold) 100%);
 }
 .group-body > .row:last-child { margin-bottom: 4px; }
-/* ====================================================================== */
 
 /* Calendar */
 .cal { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -542,11 +541,21 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .days input:checked + span { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
 .days input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+/* Notes dialog with selectable chips */
 .nw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-@media (max-width: 700px) { .nw { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .nw { grid-template-columns: 1fr; } }
 .np { border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px; padding: 0 10px 10px; }
 .np label { margin-top: 8px; }
 .np textarea { resize: vertical; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.chip {
+  background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 4px 10px; font: 600 12px/1.25 var(--bd); cursor: pointer;
+}
+.chip:hover { border-color: var(--teal); color: var(--teal); }
+.chip[aria-pressed="true"] { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.np-init .chip[aria-pressed="true"] { background: var(--ex); color: #fff; border-color: var(--ex); }
+.np-final .chip[aria-pressed="true"] { background: var(--gr); color: #fff; border-color: var(--gr); }
 .note { font-size: 13px; color: var(--mute); margin-top: 18px; }
 
 @media (max-width: 560px) {
@@ -719,20 +728,23 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   </div>
 </dialog>
 
-<dialog id="dlg3" style="width:min(780px,94vw)">
+<dialog id="dlg3" style="width:min(880px,95vw)">
   <h2 id="n3t">Notes</h2>
   <div class="nw">
     <div class="np">
-      <label for="n3i">Personal information</label>
-      <textarea id="n3i" rows="7"></textarea>
+      <label for="n3i">Personal information &amp; personality</label>
+      <div class="chip-group" id="n3iChips" role="group" aria-label="Student personality traits"></div>
+      <textarea id="n3i" rows="5" placeholder="Write personal notes, interests, background…"></textarea>
     </div>
-    <div class="np" style="border-top-color:var(--gr)">
-      <label for="n3g">Good things</label>
-      <textarea id="n3g" rows="7"></textarea>
+    <div class="np np-init" style="border-top-color:var(--ex)">
+      <label for="n3g">Initial assessment</label>
+      <div class="chip-group" id="n3gChips" role="group" aria-label="Initial assessment options"></div>
+      <textarea id="n3g" rows="5" placeholder="Write initial assessment notes…"></textarea>
     </div>
-    <div class="np" style="border-top-color:var(--bad)">
-      <label for="n3b">Bad things</label>
-      <textarea id="n3b" rows="7"></textarea>
+    <div class="np np-final" style="border-top-color:var(--gr)">
+      <label for="n3b">Final assessment</label>
+      <div class="chip-group" id="n3bChips" role="group" aria-label="Final assessment options"></div>
+      <textarea id="n3b" rows="5" placeholder="Write final assessment notes…"></textarea>
     </div>
   </div>
   <div class="acts" style="margin-top:12px">
@@ -760,6 +772,24 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     for(var i = 1; i <= 3; i++) LEVELS.push(l + "." + i);
   });
 
+  var PERSONALITY_OPTIONS = [
+    "Shy", "Confident", "Talkative", "Quiet", "Motivated",
+    "Distracted", "Analytical", "Creative", "Patient", "Impatient",
+    "Cooperative", "Independent"
+  ];
+
+  var INITIAL_ASSESS_OPTIONS = [
+    "Strong listening", "Needs speaking practice", "Limited vocabulary",
+    "Frequent grammar errors", "Good pronunciation", "Hesitant speaker",
+    "Reads well", "Struggles with writing", "Fast learner", "Needs more confidence"
+  ];
+
+  var FINAL_ASSESS_OPTIONS = [
+    "Ready for next level", "Strong improvement", "More fluent",
+    "Improved vocabulary", "Better grammar accuracy", "Consistent attendance",
+    "Needs more practice", "Recommend repeating", "Confident speaker", "Excellent progress"
+  ];
+
   var DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
   var JS2D = {6: "Sat", 0: "Sun", 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri"};
   var STORAGE_KEY = "acad_students";
@@ -767,19 +797,17 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 
   var students = [];
   var editing = null;
-  var collapsed = {};
   var expandedDays = {};
   var expandedGroups = {};
-  var expandedUngrouped = {};
   var expandedRegGroups = {};
   var expandedStuDetails = {};
   var expandedArchPanels = {};
   var expandedArchItems = {};
   var markedScheduleSlots = {};
   var noteId = "";
+  var noteDraftTags = {personality: [], initial: [], final: []};
   var okFn = null;
   var cloudHooks = null;
-  var suppressRemoteEcho = false;
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -877,9 +905,15 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     s.att = (s.att && typeof s.att === "object") ? s.att : {};
     s.sessions = (s.sessions && typeof s.sessions === "object") ? s.sessions : {};
     s.sessDates = (s.sessDates && typeof s.sessDates === "object") ? s.sessDates : {};
-    s.notes = (s.notes && typeof s.notes === "object")
-      ? {info: String(s.notes.info || ""), good: String(s.notes.good || ""), bad: String(s.notes.bad || "")}
-      : {info: "", good: "", bad: ""};
+    var rn = (s.notes && typeof s.notes === "object") ? s.notes : {};
+    s.notes = {
+      info: String(rn.info || ""),
+      personality: Array.isArray(rn.personality) ? rn.personality.slice() : [],
+      initial: String(rn.initial != null ? rn.initial : (rn.good || "")),
+      initialTags: Array.isArray(rn.initialTags) ? rn.initialTags.slice() : [],
+      final: String(rn.final != null ? rn.final : (rn.bad || "")),
+      finalTags: Array.isArray(rn.finalTags) ? rn.finalTags.slice() : []
+    };
     return s;
   }
 
@@ -982,13 +1016,37 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     return regDate;
   }
 
-  function applyMarkToDateAndSync(copyStudent, dateStr, newMark){
+  function applyMarkToDateAndSync(copyStudent, dateStr, newMark, forcedSlot){
     copyStudent.att = copyStudent.att || {};
     copyStudent.sessions = copyStudent.sessions || {};
     copyStudent.sessDates = copyStudent.sessDates || {};
 
     if(newMark) copyStudent.att[dateStr] = newMark;
     else delete copyStudent.att[dateStr];
+
+    // If the user explicitly picked a session slot (or cleared it)
+    if(forcedSlot !== undefined){
+      // Detach any other session currently pointing to this date
+      for(var n = 1; n <= 8; n++){
+        var k = String(n);
+        if(copyStudent.sessDates[k] === dateStr && k !== String(forcedSlot)){
+          delete copyStudent.sessDates[k];
+          delete copyStudent.sessions[k];
+        }
+      }
+      if(forcedSlot){
+        var fk = String(forcedSlot);
+        copyStudent.sessDates[fk] = dateStr;
+        if(newMark === "P" || newMark === "A"){
+          copyStudent.sessions[fk] = newMark;
+        } else {
+          delete copyStudent.sessions[fk];
+          // Keep the date assigned if mark is empty/E? If clearing mark, unlink session mark.
+          if(!newMark) delete copyStudent.sessDates[fk];
+        }
+      }
+      return;
+    }
 
     if(newMark === "E") return;
 
@@ -1091,6 +1149,62 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     };
   }
 
+  function openCalendarDateDialog(sid, ds){
+    var st = students.find(function(x){ return x.id === sid; });
+    if(!st || !ds) return;
+    var curMark = (st.att || {})[ds] || "";
+    var curSlot = "";
+    var sd = st.sessDates || {};
+    for(var n = 1; n <= 8; n++){
+      if(sd[String(n)] === ds){ curSlot = String(n); break; }
+    }
+
+    var slotOptions = '<option value="">None / Auto</option>';
+    for(var sNum = 1; sNum <= 8; sNum++){
+      var sk = String(sNum);
+      var existingDate = sd[sk] && sd[sk] !== ds ? " (" + fmtD(sd[sk]) + ")" : "";
+      slotOptions += '<option value="' + sk + '"' + (curSlot === sk ? ' selected' : '') + '>Session S' + sk + existingDate + '</option>';
+    }
+
+    ask(
+      st.name + " — " + fmtD(ds),
+      "Select a session number and attendance status for this date:",
+      '<label for="d2calSlot" style="margin-top:0">Session number</label>' +
+      '<select id="d2calSlot" style="margin-bottom:12px">' + slotOptions + '</select>' +
+      '<label style="margin-top:0">Attendance</label>' +
+      '<div class="acts" style="justify-content:flex-start;margin-top:6px">' +
+        '<button type="button" class="mk p" data-cal-mark="P" aria-pressed="' + (curMark === "P") + '">Present</button>' +
+        '<button type="button" class="mk a" data-cal-mark="A" aria-pressed="' + (curMark === "A") + '">Absent</button>' +
+        '<button type="button" class="mk e" data-cal-mark="E" aria-pressed="' + (curMark === "E") + '">Exception</button>' +
+        '<button type="button" class="mk" data-cal-mark="">Clear</button>' +
+      '</div>',
+      "Save",
+      function(){
+        var latest = students.find(function(x){ return x.id === sid; });
+        if(!latest) return true;
+        var chosenSlot = ($("d2calSlot") && $("d2calSlot").value) || "";
+        var cp = cloneData(latest);
+        var activeBtn = $("d2in").querySelector("button[data-cal-mark][aria-pressed='true']");
+        var markToUse = activeBtn ? activeBtn.getAttribute("data-cal-mark") : curMark;
+        applyMarkToDateAndSync(cp, ds, markToUse, chosenSlot);
+        save(cp);
+        return true;
+      }
+    );
+
+    $("d2in").onclick = function(ev){
+      var mb = ev.target.closest("button[data-cal-mark]");
+      if(!mb) return;
+      var latest = students.find(function(x){ return x.id === sid; });
+      if(!latest) return;
+      var chosenSlot = ($("d2calSlot") && $("d2calSlot").value) || "";
+      var cp = cloneData(latest);
+      applyMarkToDateAndSync(cp, ds, mb.getAttribute("data-cal-mark"), chosenSlot);
+      save(cp);
+      if($("dlg2").open) $("dlg2").close();
+    };
+  }
+
   function lsGet(){
     try{
       var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -1166,7 +1280,14 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 
   function hasNotes(s){
     var n = s.notes || {};
-    return !!((n.info || "").trim() || (n.good || "").trim() || (n.bad || "").trim());
+    return !!(
+      (n.info || "").trim() ||
+      (n.initial || "").trim() ||
+      (n.final || "").trim() ||
+      (Array.isArray(n.personality) && n.personality.length) ||
+      (Array.isArray(n.initialTags) && n.initialTags.length) ||
+      (Array.isArray(n.finalTags) && n.finalTags.length)
+    );
   }
 
   function noteBtn(s){
@@ -1272,7 +1393,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
       var btn = $(btnId);
       if(!btn) return;
       btn.addEventListener("click", function(){
-        if(tabIndex === 2){ expandedDays = {}; expandedGroups = {}; expandedUngrouped = {}; expandedStuDetails = {}; }
+        if(tabIndex === 2){ expandedDays = {}; expandedGroups = {}; expandedStuDetails = {}; }
         else if(statusKey){ expandedArchPanels[statusKey] = true; renderArch(); }
         setTab(tabIndex);
         var tabsEl = document.querySelector(".tabs");
@@ -1341,6 +1462,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
           '<button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button>' +
           '<button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button>' +
         "</div>" +
+        (isOpen ? buildStudentInlineCalendar(s) : "") +
       "</div>";
     };
 
@@ -1425,6 +1547,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
                 : "") +
             "</div>" +
             '<div class="acts"><button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button><button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button></div>' +
+            (isOpen ? buildStudentInlineCalendar(s) : "") +
           "</div>";
         }).join("");
 
@@ -1448,6 +1571,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
                 : "") +
             "</div>" +
             '<div class="acts"><button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button><button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button></div>' +
+            (isOpen ? buildStudentInlineCalendar(s) : "") +
           "</div>"
         });
       });
@@ -1491,7 +1615,6 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     }
     calId = s.id;
 
-    // Bind selector dropdown changes once
     ["csPassed", "csRepeat", "csLeft"].forEach(function(selId){
       var el = $(selId);
       if(!el || el._calBound) return;
@@ -1573,33 +1696,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         }
         var dayBtn = e.target.closest("button[data-stu-cal-id]");
         if(dayBtn){
-          var sid = dayBtn.getAttribute("data-stu-cal-id");
-          var ds = dayBtn.getAttribute("data-date");
-          var st = students.find(function(x){ return x.id === sid; });
-          if(!st || !ds) return;
-          var curMark = (st.att || {})[ds] || "";
-          ask(
-            st.name + " — " + fmtD(ds),
-            "Mark attendance for this date:",
-            '<div class="acts" style="justify-content:flex-start">' +
-              '<button type="button" class="mk p" data-cal-mark="P" aria-pressed="' + (curMark === "P") + '">Present</button>' +
-              '<button type="button" class="mk a" data-cal-mark="A" aria-pressed="' + (curMark === "A") + '">Absent</button>' +
-              '<button type="button" class="mk e" data-cal-mark="E" aria-pressed="' + (curMark === "E") + '">Exception</button>' +
-              '<button type="button" class="mk" data-cal-mark="">Clear</button>' +
-            '</div>',
-            "Done",
-            function(){ return true; }
-          );
-          $("d2in").onclick = function(ev){
-            var mb = ev.target.closest("button[data-cal-mark]");
-            if(!mb) return;
-            var latest = students.find(function(x){ return x.id === sid; });
-            if(!latest) return;
-            var cp = cloneData(latest);
-            applyMarkToDateAndSync(cp, ds, mb.getAttribute("data-cal-mark"));
-            save(cp);
-            if($("dlg2").open) $("dlg2").close();
-          };
+          openCalendarDateDialog(dayBtn.getAttribute("data-stu-cal-id"), dayBtn.getAttribute("data-date"));
           return;
         }
         rowAct(e);
@@ -1652,7 +1749,6 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     var minStart = 24 * 60;
     var maxEnd = 0;
 
-    // Build blocks per day and merge students sharing the same group + day + start time.
     DAYS.forEach(function(dy){
       var dayStudents = actList.filter(function(s){
         return (s.days || []).indexOf(dy) > -1 && parseTimeMinutes(s.time) !== null;
@@ -1735,7 +1831,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
             ? (block.group + " (" + block.students.map(function(st){ return st.name; }).join(", ") + ")")
             : block.students[0].name;
           cells += '<td class="sched-cell" rowspan="' + block.spanSlots + '" style="background:' + pal.bg + ';border-color:' + pal.border + ';color:' + pal.text + '">' +
-            '<div class="sched-block" data-sched-ids="' + esc(ids) + '" data-sched-group="' + esc(block.group) + '" title="Click to edit">' +
+            '<div class="sched-block" data-sched-ids="' + esc(ids) + '" data-sched-group="' + esc(block.group) + '" title="Click to open calendar">' +
               '<div class="sched-block-nm">' + esc(titleText) + "</div>" +
               '<div class="sched-block-time">' + esc(formatSessionRange(
                 Math.floor(block.startMins / 60) + ":" + (block.startMins % 60 < 10 ? "0" : "") + (block.startMins % 60),
@@ -1780,24 +1876,24 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         var ids = (blk.getAttribute("data-sched-ids") || "").split(",").filter(Boolean);
         if(!ids.length) return;
         if(ids.length === 1){
-          var st = students.find(function(x){ return x.id === ids[0]; });
-          if(st) openForm(st);
+          calId = ids[0];
+          setTab(3);
           return;
         }
         var groupName = blk.getAttribute("data-sched-group") || "Group";
         var pickerHtml = ids.map(function(id){
           var st = students.find(function(x){ return x.id === id; });
           if(!st) return "";
-          return '<button type="button" class="btn ghost" style="width:100%;justify-content:space-between;margin-bottom:6px" data-pick-edit="' + esc(st.id) + '">' +
+          return '<button type="button" class="btn ghost" style="width:100%;justify-content:space-between;margin-bottom:6px" data-pick-cal="' + esc(st.id) + '">' +
             '<span>' + esc(st.name) + '</span><span class="sub" style="margin:0">' + esc(st.level) + "</span></button>";
         }).join("");
-        ask(groupName, "Choose a student to edit:", pickerHtml, "", null);
+        ask(groupName, "Choose a student to open their calendar:", pickerHtml, "", null);
         $("d2in").onclick = function(ev){
-          var pick = ev.target.closest("button[data-pick-edit]");
+          var pick = ev.target.closest("button[data-pick-cal]");
           if(!pick) return;
-          var st = students.find(function(x){ return x.id === pick.getAttribute("data-pick-edit"); });
+          calId = pick.getAttribute("data-pick-cal");
           if($("dlg2").open) $("dlg2").close();
-          if(st) openForm(st);
+          setTab(3);
         };
       });
     }
@@ -1811,6 +1907,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     for(var n = 1; n <= 8; n++){
       var k = String(n);
       if(sd[k] && (ss[k] === "P" || ss[k] === "A")) linkedByDate[sd[k]] = "S" + n;
+      else if(sd[k]) linkedByDate[sd[k]] = "S" + n;
     }
     var names = {P: "Present", A: "Absent", E: "Exception"};
 
@@ -1924,15 +2021,32 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     });
   }
 
+  function renderChipGroup(containerId, options, selectedArr, tagKey){
+    var el = $(containerId);
+    if(!el) return;
+    el.innerHTML = options.map(function(opt){
+      var on = selectedArr.indexOf(opt) > -1;
+      return '<button type="button" class="chip" data-tag-key="' + esc(tagKey) + '" data-tag-val="' + esc(opt) + '" aria-pressed="' + on + '">' + esc(opt) + '</button>';
+    }).join("");
+  }
+
   function noteDlg(id){
     var s = students.find(function(x){ return x.id === id; });
     if(!s) return;
     noteId = id;
     var n = s.notes || {};
+    noteDraftTags = {
+      personality: Array.isArray(n.personality) ? n.personality.slice() : [],
+      initial: Array.isArray(n.initialTags) ? n.initialTags.slice() : [],
+      final: Array.isArray(n.finalTags) ? n.finalTags.slice() : []
+    };
     $("n3t").textContent = "Notes: " + s.name;
     $("n3i").value = n.info || "";
-    $("n3g").value = n.good || "";
-    $("n3b").value = n.bad || "";
+    $("n3g").value = n.initial || "";
+    $("n3b").value = n.final || "";
+    renderChipGroup("n3iChips", PERSONALITY_OPTIONS, noteDraftTags.personality, "personality");
+    renderChipGroup("n3gChips", INITIAL_ASSESS_OPTIONS, noteDraftTags.initial, "initial");
+    renderChipGroup("n3bChips", FINAL_ASSESS_OPTIONS, noteDraftTags.final, "final");
     $("dlg3").showModal();
   }
 
@@ -2013,6 +2127,17 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   $("fl").onchange = renderStu;
 
   $("regList").addEventListener("click", function(e){
+    var navBtn = e.target.closest("button[data-stu-nav]");
+    if(navBtn){
+      calM = new Date(calM.getFullYear(), calM.getMonth() + parseInt(navBtn.getAttribute("data-stu-nav"), 10), 1);
+      renderReg($("date").value || iso(new Date()));
+      return;
+    }
+    var dayBtn = e.target.closest("button[data-stu-cal-id]");
+    if(dayBtn){
+      openCalendarDateDialog(dayBtn.getAttribute("data-stu-cal-id"), dayBtn.getAttribute("data-date"));
+      return;
+    }
     var toggle = e.target.closest("button[data-stu-cal-toggle]");
     if(toggle){
       var k = toggle.getAttribute("data-stu-cal-toggle");
@@ -2062,6 +2187,17 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   });
 
   $("stuList").addEventListener("click", function(e){
+    var navBtn = e.target.closest("button[data-stu-nav]");
+    if(navBtn){
+      calM = new Date(calM.getFullYear(), calM.getMonth() + parseInt(navBtn.getAttribute("data-stu-nav"), 10), 1);
+      renderStu();
+      return;
+    }
+    var dayBtn = e.target.closest("button[data-stu-cal-id]");
+    if(dayBtn){
+      openCalendarDateDialog(dayBtn.getAttribute("data-stu-cal-id"), dayBtn.getAttribute("data-date"));
+      return;
+    }
     var toggle = e.target.closest("button[data-stu-cal-toggle]");
     if(toggle){
       var k = toggle.getAttribute("data-stu-cal-toggle");
@@ -2094,6 +2230,11 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         renderArch();
         return;
       }
+      var dayBtn = e.target.closest("button[data-stu-cal-id]");
+      if(dayBtn){
+        openCalendarDateDialog(dayBtn.getAttribute("data-stu-cal-id"), dayBtn.getAttribute("data-date"));
+        return;
+      }
       var toggle = e.target.closest("button[data-arch-key], button[data-gk]");
       if(toggle){
         var key = toggle.getAttribute("data-arch-key") || toggle.getAttribute("data-gk");
@@ -2105,12 +2246,32 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     });
   });
 
+  $("dlg3").addEventListener("click", function(e){
+    var chip = e.target.closest("button[data-tag-key]");
+    if(!chip) return;
+    var key = chip.getAttribute("data-tag-key");
+    var val = chip.getAttribute("data-tag-val");
+    var arr = noteDraftTags[key];
+    if(!arr) return;
+    var idx = arr.indexOf(val);
+    if(idx > -1) arr.splice(idx, 1);
+    else arr.push(val);
+    chip.setAttribute("aria-pressed", String(arr.indexOf(val) > -1));
+  });
+
   $("n3c").onclick = function(){ $("dlg3").close(); };
   $("n3s").onclick = function(){
     var s = students.find(function(x){ return x.id === noteId; });
     if(s){
       var c = cloneData(s);
-      c.notes = {info: $("n3i").value.trim(), good: $("n3g").value.trim(), bad: $("n3b").value.trim()};
+      c.notes = {
+        info: $("n3i").value.trim(),
+        personality: noteDraftTags.personality.slice(),
+        initial: $("n3g").value.trim(),
+        initialTags: noteDraftTags.initial.slice(),
+        final: $("n3b").value.trim(),
+        finalTags: noteDraftTags.final.slice()
+      };
       save(c);
     }
     $("dlg3").close();
@@ -2129,7 +2290,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     var days = [].filter.call(document.querySelectorAll("#fd input"), function(i){ return i.checked; }).map(function(i){ return i.value; });
     if(!names.length){ $("err").textContent = "Enter the student's name."; return; }
     if(!days.length){ $("err").textContent = "Select at least one class day."; return; }
-    var baseObj = editing ? cloneData(editing) : {id: "", att: {}, sessions: {}, sessDates: {}, notes: {info: "", good: "", bad: ""}};
+    var baseObj = editing ? cloneData(editing) : {id: "", att: {}, sessions: {}, sessDates: {}, notes: {info: "", personality: [], initial: "", initialTags: [], final: "", finalTags: []}};
     baseObj.level = $("fl2").value;
     baseObj.time = $("ft").value || "17:00";
     baseObj.days = days;
@@ -2493,7 +2654,6 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
       }).catch(function(){ cb(null); });
   }
 
-  // Cairo
   fetchWeatherByCoords(30.0444, 31.2357, $("cairoWeather"), "Cairo");
 
   window.__updateSecondWeather = function(){
@@ -2564,8 +2724,6 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 
   /* ===== Hero spotlight + cursor sparks ===== */
   (function heroFx(){
-    var hero = document.querySelector(".hero-total");
-    if(!hero) return;
     document.addEventListener("mousemove", function(e){
       var h = document.querySelector(".hero-total");
       if(!h) return;
@@ -2652,7 +2810,6 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   setSyncState("synced", "Saved locally");
   render();
 
-  /* ===== Seed demo data on first run so the grouping is visible ===== */
   if(!students.length){
     var demo = [
       {id: "d1", name: "Sarah", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},

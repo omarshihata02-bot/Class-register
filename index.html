@@ -592,10 +592,18 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .np { border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px; padding: 0 10px 10px; }
 .np label { margin-top: 8px; }
 .np textarea { resize: vertical; }
-.chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.np-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.np-head label { margin: 0; }
+.gen { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 17px; }
+.gen:hover { border-color: var(--teal); }
+.chip-group { margin: 6px 0 8px; }
+.chip-group h3 { margin: 10px 0 4px; font: 700 12px/1.3 var(--bd); color: var(--mute); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+.pair.gram { grid-template-columns: minmax(0, 1fr) 46px 46px; align-items: center; }
+.pair.gram span { font: 600 11.5px/1.25 var(--bd); }
 .chip {
-  background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
-  border-radius: 999px; padding: 4px 10px; font: 600 12px/1.25 var(--bd); cursor: pointer;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 3px 5px; min-height: 26px; font: 500 11px/1.2 var(--bd); cursor: pointer;
 }
 .chip:hover { border-color: var(--teal); color: var(--teal); }
 .chip[aria-pressed="true"] { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
@@ -671,6 +679,13 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .fb-ed:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .fb-ed:empty::before { content: attr(data-ph); color: var(--mute); }
 .fb-ed ul, .fb-ed ol { margin: 4px 0; padding-inline-start: 24px; }
+.fb-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+#dlg4.max { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+#dlg4.max:has(details[open]) details:not([open]) { display: none; }
+@media (min-width: 800px) {
+  #dlg4.max .fb-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+}
+#dlg3 > .acts { position: sticky; bottom: -22px; background: var(--surface); padding: 10px 0; }
 </style>
 </head>
 <body>
@@ -816,18 +831,18 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   <h2 id="n3t">Notes</h2>
   <div class="nw">
     <div class="np">
-      <label for="n3i">Personal information &amp; personality</label>
+      <div class="np-head"><label for="n3i">Personal information &amp; personality</label><button type="button" class="gen" data-gen="personality" title="Generate comment" aria-label="Generate personality comment">✨</button></div>
       <div class="chip-group" id="n3iChips" role="group" aria-label="Student personality traits"></div>
       <textarea id="n3i" rows="5" placeholder="Write personal notes, interests, background…"></textarea>
     </div>
     <div class="np np-init" style="border-top-color:var(--ex)">
-      <label for="n3g">Initial assessment</label>
+      <div class="np-head"><label for="n3g">Initial assessment</label><button type="button" class="gen" data-gen="initial" title="Generate comment" aria-label="Generate initial comment">✨</button></div>
       <div class="rubric-list" id="n3gRubric"></div>
       <div class="chip-group" id="n3gChips" role="group" aria-label="Initial assessment options"></div>
       <textarea id="n3g" rows="3" placeholder="Write initial assessment notes…"></textarea>
     </div>
     <div class="np np-final" style="border-top-color:var(--gr)">
-      <label for="n3b">Final assessment</label>
+      <div class="np-head"><label for="n3b">Final assessment</label><button type="button" class="gen" data-gen="final" title="Generate comment" aria-label="Generate final comment">✨</button></div>
       <div class="rubric-list" id="n3bRubric"></div>
       <div class="chip-group" id="n3bChips" role="group" aria-label="Final assessment options"></div>
       <textarea id="n3b" rows="3" placeholder="Write final assessment notes…"></textarea>
@@ -841,7 +856,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 
 <dialog id="dlg4" aria-labelledby="fbT">
   <div class="fb-top">
-    <div class="fb-head"><h2 id="fbT">Language feedback</h2><button type="button" class="btn sm" id="fbX">Save and close</button></div>
+    <div class="fb-head"><h2 id="fbT">Language feedback</h2><div class="fb-btns"><button type="button" class="btn sm ghost" id="fbMax" aria-pressed="false">⛶ Maximize</button><button type="button" class="btn sm" id="fbX">Save and close</button></div></div>
     <div class="fb-bar" id="fbBar" role="toolbar" aria-label="Writing tools"><button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><button type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1.</button><button type="button" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">•</button><button type="button" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent">⇤</button><button type="button" data-cmd="indent" title="Increase indent" aria-label="Increase indent">⇥</button><button type="button" data-cmd="justifyLeft" title="Align left" aria-label="Align left">Left</button><button type="button" data-cmd="justifyCenter" title="Align center" aria-label="Align center">Center</button><button type="button" data-cmd="justifyRight" title="Align right" aria-label="Align right">Right</button><button type="button" data-cmd="undo" title="Undo" aria-label="Undo">↶</button><button type="button" data-cmd="redo" title="Redo" aria-label="Redo">↷</button><button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">Clear format</button>
       <select id="fbSize" aria-label="Text size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Medium</option><option value="5">Large</option><option value="6">Extra large</option></select>
       <label>Color <input type="color" id="fbColor" value="#d32f2f"></label>
@@ -870,22 +885,50 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     for(var i = 1; i <= 3; i++) LEVELS.push(l + "." + i);
   });
 
+  /* Each pair is [strength, opposite]. */
   var PERSONALITY_OPTIONS = [
-    "Shy", "Confident", "Talkative", "Quiet", "Motivated",
-    "Distracted", "Analytical", "Creative", "Patient", "Impatient",
-    "Cooperative", "Independent"
+    ["Social style", [
+      ["Confident", "Shy"], ["Talkative", "Quiet"],
+      ["Friendly", "Distant"],
+      ["Cooperative", "Uncooperative"], 
+      ["Good listener", "Often interrupts"]
+    ]],
+    ["Learning attitude", [
+      ["Motivated", "Unmotivated"], ["Focused", "Distracted"],
+      ["Curious", "Indifferent"], ["Hardworking", "Passive"],
+      ["Organized", "Disorganized"], ["Punctual", "Often late"],
+      ["Independent", "Needs guidance"], ["Accepts feedback", "Sensitive to feedback"],
+      ["Calm", "Anxious"]
+    ]]
   ];
 
   var INITIAL_ASSESS_OPTIONS = [
-    "Strong listening", "Needs speaking practice", "Limited vocabulary",
-    "Frequent grammar errors", "Good pronunciation", "Hesitant speaker",
-    "Reads well", "Struggles with writing", "Fast learner", "Needs more confidence"
+    ["Skills", [
+      ["Strong listening", "Weak listening"], ["Confident speaker", "Hesitant speaker"],
+      ["Good speaking", "Needs speaking practice"], ["Good vocabulary", "Limited vocabulary"],
+      ["Accurate grammar", "Frequent grammar errors"], ["Good pronunciation", "Weak pronunciation"],
+      ["Reads well", "Struggles with reading"], 
+      ["Fast learner", "Slow learner"]
+    ]]
   ];
 
   var FINAL_ASSESS_OPTIONS = [
-    "Ready for next level", "Strong improvement", "More fluent",
-    "Improved vocabulary", "Better grammar accuracy", "Consistent attendance",
-    "Needs more practice", "Recommend repeating", "Confident speaker", "Excellent progress"
+    ["Progress", [
+      ["Ready for next level", "Recommend repeating"], 
+      ["Strong improvement", "Little improvement"], ["More fluent", "Still hesitant"],
+      ["Improved vocabulary", "Vocabulary needs work"], ["Better grammar accuracy", "Grammar needs work"],
+      ["Improved listening", "Listening needs work"], ["Improved pronunciation", "Pronunciation needs work"],
+      ["Confident speaker", "Lacks confidence"], ["Well practised", "Needs more practice"],
+      ["Consistent attendance", "Irregular attendance"]
+    ]]
+  ];
+
+  var GRAMMAR_TOPICS = [
+    "Present simple", "Present continuous", "Present perfect", 
+    "Past simple", "Future forms",
+    "Questions and negatives", "Subject–verb agreement", "Articles", "Prepositions",
+    "Countable and uncountable", "Gerunds and infinitives", 
+    "Word order"
   ];
 
   var RUBRIC_CRITERIA = [
@@ -1435,8 +1478,8 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
       html += '<details data-sn="' + n + '"><summary>Session ' + n + '<small>' + (date ? esc(fmtD(date)) : "") +
         (FB_FIELDS.some(function(f){ return d[f[0]]; }) ? " ✓ written" : "") + '</small></summary><div class="fb-body">' +
         FB_FIELDS.map(function(f){
-          return '<h3>' + f[1] + '</h3><div class="fb-ed" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="Session ' + n + ": " + f[1] +
-            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + (d[f[0]] || "") + "</div>";
+          return '<div><h3>' + f[1] + '</h3><div class="fb-ed" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="Session ' + n + ": " + f[1] +
+            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + (d[f[0]] || "") + "</div></div>";
         }).join("") + "</div></details>";
     }
     $("fbList").innerHTML = html;
@@ -1503,6 +1546,13 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
   });
   $("fbX").onclick = function(){ $("dlg4").close(); };
+  function fbSetMax(on){
+    $("dlg4").classList.toggle("max", on);
+    $("fbMax").setAttribute("aria-pressed", String(on));
+    $("fbMax").textContent = on ? "❐ Restore size" : "⛶ Maximize";
+  }
+  $("fbMax").onclick = function(){ fbSetMax(!$("dlg4").classList.contains("max")); };
+  $("dlg4").addEventListener("close", function(){ fbSetMax(false); });
   $("dlg4").addEventListener("close", function(){ fbSave(); render(); });
   window.addEventListener("pagehide", fbSave);
 
@@ -1916,28 +1966,19 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
-  function pickScheduleBlockPalette(seedStr, darkMode){
-    var palettes = darkMode
-      ? [
-          {bg: "#173c8a", border: "#5b8eff", text: "#eef4ff"},
-          {bg: "#164e39", border: "#4fd194", text: "#e6fff2"},
-          {bg: "#5c3b12", border: "#f2ba1d", text: "#fff4d1"},
-          {bg: "#4a245e", border: "#c58aff", text: "#f7edff"},
-          {bg: "#144b5e", border: "#4ec5e8", text: "#e7faff"}
-        ]
-      : [
-          {bg: "#dce8ff", border: "#0a57f2", text: "#0b1f4d"},
-          {bg: "#d3efdf", border: "#1b7f4b", text: "#0c3b23"},
-          {bg: "#fde5c8", border: "#b45309", text: "#451a03"},
-          {bg: "#efe0ff", border: "#6d28d9", text: "#2e1065"},
-          {bg: "#d6f2fa", border: "#0284c7", text: "#082f49"}
-        ];
-    var hash = 0;
-    for(var i = 0; i < seedStr.length; i++){
-      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
-      hash |= 0;
-    }
-    return palettes[Math.abs(hash) % palettes.length];
+  function pickScheduleBlockPalette(seedStr, dark){
+    var keys = [];
+    students.forEach(function(st){
+      var g = String(st.group || "").trim().toLowerCase();
+      var k = g ? "grp:" + g : "stu:" + st.id;
+      if(keys.indexOf(k) < 0) keys.push(k);
+    });
+    // golden-angle steps keep neighbouring hues far apart; lightness varies every 12 colours
+    var i = Math.max(0, keys.indexOf(seedStr));
+    var h = Math.round((i * 137.508 + 210) % 360), band = Math.floor(i / 12) % 3;
+    return dark
+      ? {bg: "hsl(" + h + ",48%," + (22 + band * 5) + "%)", border: "hsl(" + h + ",75%,62%)", text: "#fff"}
+      : {bg: "hsl(" + h + ",75%," + (87 - band * 6) + "%)", border: "hsl(" + h + ",70%,40%)", text: "hsl(" + h + ",70%,13%)"};
   }
 
   function renderSched(){
@@ -2236,13 +2277,25 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     });
   }
 
-  function renderChipGroup(containerId, options, selectedArr, tagKey){
+  function renderChipGroup(containerId, groups, selectedArr, tagKey){
     var el = $(containerId);
     if(!el) return;
-    el.innerHTML = options.map(function(opt){
-      var on = selectedArr.indexOf(opt) > -1;
-      return '<button type="button" class="chip" data-tag-key="' + esc(tagKey) + '" data-tag-val="' + esc(opt) + '" aria-pressed="' + on + '">' + esc(opt) + '</button>';
+    function chip(val, label){
+      return '<button type="button" class="chip" data-tag-key="' + esc(tagKey) + '" data-tag-val="' + esc(val) +
+        '" aria-label="' + esc(val) + '" aria-pressed="' + (selectedArr.indexOf(val) > -1) + '">' + esc(label) + '</button>';
+    }
+    var html = groups.map(function(g){
+      return '<h3>' + g[0] + '</h3>' + g[1].map(function(p){
+        return '<div class="pair">' + chip(p[0], p[0]) + chip(p[1], p[1]) + '</div>';
+      }).join("");
     }).join("");
+    if(tagKey !== "personality"){
+      html += '<h3>Grammar</h3>' + GRAMMAR_TOPICS.map(function(t){
+        var low = t.toLowerCase();
+        return '<div class="pair gram"><span>' + t + '</span>' + chip("Good in " + low, "Good") + chip("Weak in " + low, "Weak") + '</div>';
+      }).join("");
+    }
+    el.innerHTML = html;
   }
 
   function renderRubricGroup(containerId, scoresObj, scopeKey){
@@ -2498,6 +2551,12 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     if(idx > -1) arr.splice(idx, 1);
     else arr.push(val);
     chip.setAttribute("aria-pressed", String(arr.indexOf(val) > -1));
+    if(idx === -1){
+      [].forEach.call(chip.parentNode.querySelectorAll("button[data-tag-key]"), function(other){
+        var i = arr.indexOf(other.getAttribute("data-tag-val"));
+        if(other !== chip && i > -1){ arr.splice(i, 1); other.setAttribute("aria-pressed", "false"); }
+      });
+    }
   });
 
   $("dlg3").addEventListener("change", function(e){
@@ -2508,6 +2567,69 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     if(!noteDraftScores[scope]) noteDraftScores[scope] = {};
     if(sel.value) noteDraftScores[scope][crit] = parseInt(sel.value, 10);
     else delete noteDraftScores[scope][crit];
+  });
+
+  var genLast = {};
+  function buildComment(sec, s){
+    var good = [], weak = [], gGood = [], gWeak = [], out = [];
+    var box = $({personality: "n3iChips", initial: "n3gChips", final: "n3bChips"}[sec]);
+    [].forEach.call(box.querySelectorAll('.chip[aria-pressed="true"]'), function(c){
+      var first = c === c.parentNode.querySelector(".chip");
+      if(c.parentNode.classList.contains("gram")) (first ? gGood : gWeak).push(c.parentNode.querySelector("span").textContent.toLowerCase());
+      else (first ? good : weak).push(c.getAttribute("data-tag-val").toLowerCase());
+    });
+    function add(title, list){ if(list.length) out.push(title + ": " + list.join(", ") + "."); }
+    add("Strengths", good);
+    add(sec === "personality" ? "Areas to support" : "Needs work", weak);
+    add("Grammar strengths", gGood);
+    add("Grammar to practise", gWeak);
+    if(sec !== "personality"){
+      var sc = noteDraftScores[sec] || {}, before = noteDraftScores.initial || {};
+      var rated = RUBRIC_CRITERIA.filter(function(k){ return sc[k]; });
+      if(rated.length){
+        var avg = rated.reduce(function(t, k){ return t + sc[k]; }, 0) / rated.length;
+        var level = avg >= 8 ? "very strong" : avg >= 6 ? "good" : avg >= 4 ? "developing" : "at an early stage";
+        out.push("Overall performance is " + level + " (average " + avg.toFixed(1) + "/10).");
+        var named = function(k){ return k.toLowerCase() + " (" + sc[k] + "/10)"; };
+        add("Best rated", rated.filter(function(k){ return sc[k] >= 7; }).map(named));
+        add("Focus next on", rated.filter(function(k){ return sc[k] < 6; }).map(named));
+        if(sec === "final"){
+          var moved = function(dir){
+            return rated.filter(function(k){ return before[k] && (sc[k] - before[k]) * dir > 0; })
+              .map(function(k){ return k.toLowerCase() + " (" + before[k] + " to " + sc[k] + ")"; });
+          };
+          add("Improved since the initial assessment", moved(1));
+          add("Lower than at the initial assessment", moved(-1));
+        }
+      }
+      var present = cnt(s, "P"), absent = cnt(s, "A");
+      if(sec === "final" && present + absent) out.push("Attendance: " + present + " attended, " + absent + " missed.");
+    }
+    if(!good.length && !weak.length && !gGood.length && !gWeak.length && !out.length) return "";
+    var who = String(s.name || "The student").trim().split(/\s+/)[0];
+    var heading = {personality: "personal profile", initial: "initial assessment", final: "final assessment"}[sec];
+    return who + " – " + heading + ". " + out.join(" ");
+  }
+
+  $("dlg3").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-gen]");
+    if(!btn) return;
+    var sec = btn.getAttribute("data-gen");
+    var s = students.find(function(x){ return x.id === noteId; });
+    if(!s) return;
+    var field = $({personality: "n3i", initial: "n3g", final: "n3b"}[sec]);
+    var text = buildComment(sec, s);
+    if(!text){
+      btn.textContent = "☝️"; btn.title = "Select some traits or ratings first";
+      field.placeholder = "Select some traits or ratings first, then press ✨";
+      setTimeout(function(){ btn.textContent = "✨"; btn.title = "Generate comment"; }, 1500);
+      return;
+    }
+    var key = noteId + sec, old = genLast[key];
+    if(old && field.value.indexOf(old) > -1) field.value = field.value.replace(old, function(){ return text; });
+    else field.value = (field.value.trim() ? field.value.trim() + "\n\n" : "") + text;
+    genLast[key] = text;
+    field.scrollIntoView({block: "nearest"});
   });
 
   $("n3c").onclick = function(){ $("dlg3").close(); };

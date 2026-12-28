@@ -686,6 +686,13 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   #dlg4.max .fb-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
 }
 #dlg3 > .acts { position: sticky; bottom: -22px; background: var(--surface); padding: 10px 0; }
+.lv-item { position: relative; border-bottom: 1px solid var(--line); }
+.lv-item summary { padding: 12px 48px 12px 4px; cursor: pointer; font: 700 15px var(--hd); }
+.lv-item > .ic { position: absolute; top: 5px; right: 2px; }
+.lv-item input { width: 100%; box-sizing: border-box; margin: 0 0 4px; }
+.lv-item p { font-size: 12px; margin: 0 0 8px; min-height: 1em; color: var(--mute); }
+a.ic { text-decoration: none; }
+.ic.no-link { opacity: .45; }
 </style>
 </head>
 <body>
@@ -711,6 +718,8 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         <span class="sync-dot" aria-hidden="true"></span>
         <span id="syncText">Connecting…</span>
       </span>
+      <button type="button" class="btn ghost sm" id="langBtn" data-noi18n lang="ar">العربية</button>
+      <button type="button" class="btn ghost sm" id="lvOpen" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-4M12 20v-9M19 20V5"/></svg>Level</button>
       <button class="btn" id="add">Add students</button>
     </div>
   </header>
@@ -854,6 +863,12 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   </div>
 </dialog>
 
+<dialog id="dlgLv" aria-labelledby="lvT" style="width:min(520px,94vw)">
+  <h2 id="lvT">Levels</h2>
+  <div id="lvList"></div>
+  <div class="acts" style="margin-top:12px"><button type="button" class="btn" id="lvClose">Done</button></div>
+</dialog>
+
 <dialog id="dlg4" aria-labelledby="fbT">
   <div class="fb-top">
     <div class="fb-head"><h2 id="fbT">Language feedback</h2><div class="fb-btns"><button type="button" class="btn sm ghost" id="fbMax" aria-pressed="false">⛶ Maximize</button><button type="button" class="btn sm" id="fbX">Save and close</button></div></div>
@@ -881,7 +896,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   "use strict";
 
   var LEVELS = ["A0"];
-  ["A1", "A2", "B1", "B2", "C1"].forEach(function(l){
+  ["A1", "A2", "B1", "B2", "C1", "C2"].forEach(function(l){
     for(var i = 1; i <= 3; i++) LEVELS.push(l + "." + i);
   });
 
@@ -1438,6 +1453,58 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     );
   }
 
+  var LINK_KEY = "acad_level_links", levelLinks = {};
+  try{ levelLinks = JSON.parse(localStorage.getItem(LINK_KEY) || "{}") || {}; }catch(e){}
+
+  function cleanLink(v){
+    v = String(v || "").trim();
+    if(!v) return "";
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v;
+    try{ var u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : null; }catch(e){ return null; }
+  }
+
+  function linkBtn(lvl, icon){
+    var url = cleanLink(levelLinks[lvl]);
+    var svg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + "</svg>";
+    return url
+      ? '<a class="ic" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="Open ' + esc(lvl) + ' link" aria-label="Open ' + esc(lvl) + ' link">' + svg + "</a>"
+      : '<button type="button" class="ic no-link" data-lv="' + esc(lvl) + '" title="Add a link for ' + esc(lvl) + '" aria-label="Add a link for ' + esc(lvl) + '">' + svg + "</button>";
+  }
+  var CHAIN = '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>';
+  var ARROW = '<path d="M7 17 17 7M8 7h9v9"/>';
+
+  function openLevels(focusLvl){
+    $("lvList").innerHTML = LEVELS.map(function(l){
+      return '<div class="lv-item"><details data-level="' + l + '"' + (l === focusLvl ? " open" : "") + "><summary>" + l + "</summary>" +
+        '<input type="url" aria-label="Link for ' + l + '" placeholder="Paste the ' + l + ' link" value="' + esc(levelLinks[l] || "") + '"><p role="status"></p></details>' +
+        linkBtn(l, ARROW) + "</div>";
+    }).join("");
+    $("dlgLv").showModal();
+    var el = focusLvl && $("lvList").querySelector('[data-level="' + focusLvl + '"]');
+    if(el){ el.scrollIntoView({block: "center"}); el.querySelector("input").focus(); }
+  }
+
+  $("lvOpen").onclick = function(){ openLevels(); };
+  $("lvClose").onclick = function(){ $("dlgLv").close(); };
+  $("lvList").addEventListener("input", function(e){
+    var box = e.target.closest("details"), lvl = box.getAttribute("data-level");
+    var url = cleanLink(e.target.value), msg = box.querySelector("p");
+    if(url === null){ msg.textContent = "Use a web address that starts with http or https."; delete levelLinks[lvl]; }
+    else { if(url) levelLinks[lvl] = url; else delete levelLinks[lvl]; msg.textContent = url ? "Saved" : ""; }
+    try{ localStorage.setItem(LINK_KEY, JSON.stringify(levelLinks)); }catch(err){ msg.textContent = "This browser could not save the link."; }
+    box.nextElementSibling.outerHTML = linkBtn(lvl, ARROW);
+    render();
+  });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-lv]");
+    if(!b) return;
+    var lvl = b.getAttribute("data-lv");
+    if($("dlgLv").open){
+      var d = $("lvList").querySelector('[data-level="' + lvl + '"]');
+      d.open = true; d.querySelector("input").focus();
+    } else openLevels(lvl);
+  });
+
   function noteBtn(s){
     var h = hasNotes(s);
     var fill = h ? "#0B1F4D" : "none";
@@ -1448,7 +1515,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
       '<path d="M14 3v6h6"/>' +
       '<line x1="8" y1="13" x2="16" y2="13"/>' +
       '<line x1="8" y1="17" x2="13" y2="17"/>' +
-      "</svg></button>" + fbBtn(s) + "</span>";
+      "</svg></button>" + fbBtn(s) + linkBtn(s.level, CHAIN) + "</span>";
   }
 
   function fbBtn(s){
@@ -2569,48 +2636,91 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     else delete noteDraftScores[scope][crit];
   });
 
-  var genLast = {};
-  function buildComment(sec, s){
-    var good = [], weak = [], gGood = [], gWeak = [], out = [];
-    var box = $({personality: "n3iChips", initial: "n3gChips", final: "n3bChips"}[sec]);
-    [].forEach.call(box.querySelectorAll('.chip[aria-pressed="true"]'), function(c){
-      var first = c === c.parentNode.querySelector(".chip");
-      if(c.parentNode.classList.contains("gram")) (first ? gGood : gWeak).push(c.parentNode.querySelector("span").textContent.toLowerCase());
-      else (first ? good : weak).push(c.getAttribute("data-tag-val").toLowerCase());
-    });
-    function add(title, list){ if(list.length) out.push(title + ": " + list.join(", ") + "."); }
-    add("Strengths", good);
-    add(sec === "personality" ? "Areas to support" : "Needs work", weak);
-    add("Grammar strengths", gGood);
-    add("Grammar to practise", gWeak);
-    if(sec !== "personality"){
-      var sc = noteDraftScores[sec] || {}, before = noteDraftScores.initial || {};
-      var rated = RUBRIC_CRITERIA.filter(function(k){ return sc[k]; });
-      if(rated.length){
-        var avg = rated.reduce(function(t, k){ return t + sc[k]; }, 0) / rated.length;
-        var level = avg >= 8 ? "very strong" : avg >= 6 ? "good" : avg >= 4 ? "developing" : "at an early stage";
-        out.push("Overall performance is " + level + " (average " + avg.toFixed(1) + "/10).");
-        var named = function(k){ return k.toLowerCase() + " (" + sc[k] + "/10)"; };
-        add("Best rated", rated.filter(function(k){ return sc[k] >= 7; }).map(named));
-        add("Focus next on", rated.filter(function(k){ return sc[k] < 6; }).map(named));
-        if(sec === "final"){
-          var moved = function(dir){
-            return rated.filter(function(k){ return before[k] && (sc[k] - before[k]) * dir > 0; })
-              .map(function(k){ return k.toLowerCase() + " (" + before[k] + " to " + sc[k] + ")"; });
-          };
-          add("Improved since the initial assessment", moved(1));
-          add("Lower than at the initial assessment", moved(-1));
-        }
-      }
-      var present = cnt(s, "P"), absent = cnt(s, "A");
-      if(sec === "final" && present + absent) out.push("Attendance: " + present + " attended, " + absent + " missed.");
-    }
-    if(!good.length && !weak.length && !gGood.length && !gWeak.length && !out.length) return "";
-    var who = String(s.name || "The student").trim().split(/\s+/)[0];
-    var heading = {personality: "personal profile", initial: "initial assessment", final: "final assessment"}[sec];
-    return who + " – " + heading + ". " + out.join(" ");
+  /* For each pair: a sentence predicate for the strength, a next step for the opposite. */
+  var PHRASES = {
+    "Confident":"carries themselves with confidence","Shy":"become more comfortable speaking in front of others",
+    "Talkative":"contributes readily to discussion","Quiet":"take a more active part in discussion",
+    "Friendly":"builds a warm rapport with others","Distant":"engage more openly with classmates",
+    "Cooperative":"works well with classmates","Uncooperative":"cooperate more during pair and group work",
+    "Good listener":"listens attentively to others","Often interrupts":"allow others to finish before responding",
+    "Motivated":"shows clear motivation","Unmotivated":"set personal goals that build motivation",
+    "Focused":"stays focused during lessons","Distracted":"maintain concentration throughout the lesson",
+    "Curious":"asks questions with genuine curiosity","Indifferent":"show greater interest in lesson topics",
+    "Hardworking":"puts consistent effort into tasks","Passive":"take more initiative in class",
+    "Organized":"keeps work well organised","Disorganized":"organise notes and materials more carefully",
+    "Punctual":"arrives on time","Often late":"arrive on time more consistently",
+    "Independent":"works independently","Needs guidance":"build confidence in working without support",
+    "Accepts feedback":"responds constructively to feedback","Sensitive to feedback":"see feedback as a normal part of learning",
+    "Calm":"remains calm when challenged","Anxious":"manage anxiety when using English",
+    "Strong listening":"follows spoken English well","Weak listening":"practise listening to natural speech",
+    "Confident speaker":"speaks with confidence","Hesitant speaker":"speak with less hesitation","Lacks confidence":"develop greater confidence when speaking",
+    "Good speaking":"expresses ideas effectively when speaking","Needs speaking practice":"practise speaking more regularly",
+    "Good vocabulary":"draws on a good range of vocabulary","Limited vocabulary":"widen their everyday vocabulary",
+    "Accurate grammar":"uses grammar accurately","Frequent grammar errors":"reduce recurring grammatical errors",
+    "Good pronunciation":"pronounces words clearly","Weak pronunciation":"work on clearer pronunciation",
+    "Reads well":"reads with good understanding","Struggles with reading":"read short texts regularly",
+    "Fast learner":"picks up new language quickly","Slow learner":"revisit new language often so that it becomes secure",
+    "Strong improvement":"has made strong progress over the course","Little improvement":"set focused targets, as progress has been limited so far",
+    "More fluent":"now speaks more fluently","Still hesitant":"continue building fluency",
+    "Improved vocabulary":"has expanded their vocabulary","Vocabulary needs work":"continue widening their vocabulary",
+    "Better grammar accuracy":"now uses grammar more accurately","Grammar needs work":"consolidate key grammar structures",
+    "Improved listening":"has developed stronger listening skills","Listening needs work":"practise listening more often",
+    "Improved pronunciation":"has improved in pronunciation","Pronunciation needs work":"keep refining pronunciation",
+    "Well practised":"has practised consistently","Needs more practice":"practise more between lessons",
+    "Consistent attendance":"has attended consistently","Irregular attendance":"attend lessons more regularly"
+  };
+
+  function joinList(a){
+    return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1];
   }
 
+  function buildComment(sec, s){
+    var good = [], weak = [], gGood = [], gWeak = [], out = [], ready = "";
+    var box = $({personality: "n3iChips", initial: "n3gChips", final: "n3bChips"}[sec]);
+    [].forEach.call(box.querySelectorAll('.chip[aria-pressed="true"]'), function(c){
+      var first = c === c.parentNode.querySelector(".chip"), tag = c.getAttribute("data-tag-val");
+      if(c.parentNode.classList.contains("gram")) (first ? gGood : gWeak).push(tag.replace(/^(Good|Weak) in /, ""));
+      else if(tag === "Ready for next level" || tag === "Recommend repeating") ready = tag;
+      else (first ? good : weak).push(PHRASES[tag] || tag.toLowerCase());
+    });
+    var sc = sec === "personality" ? {} : (noteDraftScores[sec] || {});
+    var rated = RUBRIC_CRITERIA.filter(function(k){ return sc[k]; });
+    if(!good.length && !weak.length && !gGood.length && !gWeak.length && !rated.length && !ready) return "";
+
+    var who = String(s.name || "The student").trim().split(/\s+/)[0];
+    var low = function(k){ return k.toLowerCase(); };
+    if(rated.length){
+      var avg = rated.reduce(function(t, k){ return t + sc[k]; }, 0) / rated.length;
+      var band = avg >= 8 ? "a very strong" : avg >= 6 ? "a good" : avg >= 4 ? "a developing" : "an early-stage";
+      out.push((sec === "initial" ? "At the initial assessment, " + who + " demonstrated " : "By the end of the course, " + who + " demonstrated ") +
+        band + " level of performance, with an average rating of " + avg.toFixed(1) + " out of 10.");
+      var best = rated.filter(function(k){ return sc[k] >= 7; }), focus = rated.filter(function(k){ return sc[k] < 6; });
+      if(best.length) out.push("Particular strengths were observed in " + joinList(best.map(low)) + ".");
+      if(focus.length) out.push("Further development is needed in " + joinList(focus.map(low)) + ".");
+      if(sec === "final"){
+        var before = noteDraftScores.initial || {};
+        var moved = function(dir){ return rated.filter(function(k){ return before[k] && (sc[k] - before[k]) * dir > 0; })
+          .map(function(k){ return low(k) + " (from " + before[k] + " to " + sc[k] + ")"; }); };
+        var up = moved(1), down = moved(-1);
+        if(up.length) out.push("Compared with the initial assessment, measurable progress was recorded in " + joinList(up) + ".");
+        if(down.length) out.push("Ratings were lower than at the start in " + joinList(down) + ", which merits attention.");
+      }
+    }
+    for(var i = 0; i < good.length; i += 3) out.push((i ? who + " also " : who + " ") + joinList(good.slice(i, i + 3)) + ".");
+    if(gGood.length) out.push("In grammar, " + who + " shows a sound command of " + joinList(gGood) + ".");
+    if(gWeak.length) out.push("Additional practice is recommended with " + joinList(gWeak) + ".");
+    for(var j = 0; j < weak.length; j += 3) out.push((j ? "It would also benefit " : "To support further progress, it would benefit ") + who + " to " + joinList(weak.slice(j, j + 3)) + ".");
+    if(sec === "final"){
+      var present = cnt(s, "P"), total = present + cnt(s, "A");
+      if(total) out.push(who + " attended " + present + " of " + total + " recorded sessions.");
+      if(ready) out.push(ready === "Ready for next level"
+        ? "Overall, " + who + " is ready to progress to the next level."
+        : "Overall, it is recommended that " + who + " repeat the current level to build a more secure foundation.");
+    }
+    return out.join(" ");
+  }
+
+  var genLast = {};
   $("dlg3").addEventListener("click", function(e){
     var btn = e.target.closest("button[data-gen]");
     if(!btn) return;
@@ -3197,6 +3307,94 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     lsSet();
     render();
   }
+})();
+</script>
+<style>[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}[dir=rtl] .lv-item summary{padding:12px 4px 12px 48px}[dir=rtl] .lv-item>.ic{right:auto;left:2px}[dir=rtl] input[type=url]{direction:ltr}</style>
+<script>
+(function(){
+  var D = {};
+  `TRUSTED ENGLISH TRAINERS=مدربو لغة إنجليزية موثوقون|Class register=سجل الحصص|Connecting…=جارٍ الاتصال…|Level=المستوى|Levels=المستويات|Add students=إضافة طلاب|Today's sessions=حصص اليوم|Schedule=الجدول|Calendar=التقويم|Show students not scheduled this day=عرض الطلاب غير المجدولين في هذا اليوم|Passed students=الطلاب الناجحون|Passed=ناجح|Repeated the level=أعاد المستوى|Left without completing=انسحب دون إكمال|Student names=أسماء الطلاب|Group=المجموعة|Class time=موعد الحصة|Class days=أيام الحصص|Registration date=تاريخ التسجيل|Cancel=إلغاء|Save student=حفظ الطالب|Notes=الملاحظات|Personal information & personality=المعلومات الشخصية وسمات الشخصية|Initial assessment=التقييم الأولي|Final assessment=التقييم النهائي|Save notes=حفظ الملاحظات|Done=تم|Language feedback=التغذية الراجعة اللغوية|⛶ Maximize=⛶ تكبير|Save and close=حفظ وإغلاق|Left=يسار|Center=توسيط|Right=يمين|Clear format=مسح التنسيق|Size=الحجم|Small=صغير|Normal=عادي|Medium=متوسط|Large=كبير|Extra large=كبير جدًا|Color=اللون|Highlight=تظليل|Cloud sync status=حالة المزامنة|Date=التاريخ|Filter by group=تصفية حسب المجموعة|Search by name=البحث بالاسم|Filter by level=تصفية حسب المستوى|Switch to dark mode=التبديل إلى الوضع الداكن|Switch to light mode=التبديل إلى الوضع الفاتح|Toggle light/dark mode=تبديل الوضع الفاتح أو الداكن|One name per line=اسم واحد في كل سطر|For example: Evening A1.1 group=مثال: مجموعة A1.1 المسائية|Generate comment=إنشاء تعليق|Generate personality comment=إنشاء تعليق عن الشخصية|Generate initial comment=إنشاء تعليق التقييم الأولي|Generate final comment=إنشاء تعليق التقييم النهائي|Student personality traits=سمات شخصية الطالب|Write personal notes, interests, background…=اكتب الملاحظات الشخصية والاهتمامات والخلفية…|Initial assessment options=خيارات التقييم الأولي|Write initial assessment notes…=اكتب ملاحظات التقييم الأولي…|Final assessment options=خيارات التقييم النهائي|Write final assessment notes…=اكتب ملاحظات التقييم النهائي…|Writing tools=أدوات الكتابة|Bold=غامق|Italic=مائل|Underline=تسطير|Strikethrough=يتوسطه خط|Numbered list=قائمة مرقمة|Bullet list=قائمة نقطية|Decrease indent=تقليل المسافة البادئة|Increase indent=زيادة المسافة البادئة|Align left=محاذاة إلى اليسار|Align center=توسيط|Align right=محاذاة إلى اليمين|Undo=تراجع|Redo=إعادة|Clear formatting=مسح التنسيق|Text size=حجم الخط
+Social style=الأسلوب الاجتماعي|Confident=واثق|Shy=خجول|Talkative=كثير المشاركة|Quiet=هادئ|Friendly=ودود|Distant=متحفظ|Cooperative=متعاون|Uncooperative=غير متعاون|Good listener=حسن الاستماع|Often interrupts=يقاطع كثيرًا|Learning attitude=الموقف من التعلم|Motivated=متحمس|Unmotivated=ضعيف الدافعية|Focused=مركّز|Distracted=مشتت الانتباه|Curious=محب للاستطلاع|Indifferent=غير مهتم|Hardworking=مجتهد|Passive=سلبي|Organized=منظم|Disorganized=غير منظم|Punctual=ملتزم بالمواعيد|Often late=كثير التأخر|Independent=مستقل|Needs guidance=يحتاج إلى توجيه|Accepts feedback=يتقبل الملاحظات|Sensitive to feedback=يتأثر بالملاحظات|Calm=متزن|Anxious=قلق
+Skills=المهارات|Strong listening=استماع قوي|Weak listening=استماع ضعيف|Confident speaker=يتحدث بثقة|Hesitant speaker=يتردد في التحدث|Good speaking=محادثة جيدة|Needs speaking practice=يحتاج إلى التدرب على المحادثة|Good vocabulary=حصيلة مفردات جيدة|Limited vocabulary=مفردات محدودة|Accurate grammar=قواعد سليمة|Frequent grammar errors=أخطاء نحوية متكررة|Good pronunciation=نطق جيد|Weak pronunciation=نطق ضعيف|Reads well=يقرأ جيدًا|Struggles with reading=يجد صعوبة في القراءة|Fast learner=سريع التعلم|Slow learner=يحتاج إلى وقت أطول للتعلم|Progress=التقدم|Ready for next level=جاهز للمستوى التالي|Recommend repeating=يوصى بإعادة المستوى|Strong improvement=تحسن ملحوظ|Little improvement=تحسن محدود|More fluent=أكثر طلاقة|Still hesitant=لا يزال مترددًا|Improved vocabulary=تحسنت مفرداته|Vocabulary needs work=المفردات تحتاج إلى تطوير|Better grammar accuracy=دقة أفضل في القواعد|Grammar needs work=القواعد تحتاج إلى تطوير|Improved listening=تحسن الاستماع|Listening needs work=الاستماع يحتاج إلى تطوير|Improved pronunciation=تحسن النطق|Pronunciation needs work=النطق يحتاج إلى تطوير|Lacks confidence=تنقصه الثقة|Well practised=متدرب جيدًا|Needs more practice=يحتاج إلى مزيد من التدريب|Consistent attendance=حضور منتظم|Irregular attendance=حضور غير منتظم
+Grammar=القواعد|Present simple=المضارع البسيط|Present continuous=المضارع المستمر|Present perfect=المضارع التام|Past simple=الماضي البسيط|Future forms=صيغ المستقبل|Questions and negatives=الاستفهام والنفي|Subject–verb agreement=تطابق الفعل والفاعل|Articles=أدوات التعريف والتنكير|Prepositions=حروف الجر|Countable and uncountable=المعدود وغير المعدود|Gerunds and infinitives=المصدر وصيغة اسم الفعل|Word order=ترتيب الكلمات|Good=جيد|Weak=ضعيف|Pace and flow=السرعة والانسيابية|Pronunciation=النطق|Use of Vocabulary=استخدام المفردات|Grammatical accuracy=الدقة النحوية|Coherence=الترابط|Confidence=الثقة|Participation=المشاركة
+Sat=السبت|Sun=الأحد|Mon=الاثنين|Tue=الثلاثاء|Wed=الأربعاء|Thu=الخميس|Fri=الجمعة|Synced=تمت المزامنة|Saving…=جارٍ الحفظ…|Offline=غير متصل|Sync error=خطأ في المزامنة|Saved locally=محفوظ على هذا الجهاز|(over paid sessions)=(تجاوز الحصص المدفوعة)|Exception given, no session used=استثناء ممنوح، لم تُحتسب حصة|Session not marked=لم تُسجل الحصة|Exception given today=مُنح استثناء اليوم|No sessions left=لا توجد حصص متبقية|Attended=حضر|Absent=غائب|Present=حاضر|Exception=استثناء|Unmarked=غير مسجل|Session date=تاريخ الحصة|Clear=مسح|None / Auto=بلا / تلقائي|Choose the session number if needed, then tap the attendance. It saves right away.=اختر رقم الحصة عند الحاجة، ثم سجّل الحضور. يُحفظ التسجيل فورًا.|Session number=رقم الحصة|Attendance=الحضور|All present=الكل حاضر|All absent=الكل غائب|All exception=استثناء للكل|Clear all=مسح الكل
+Use a web address that starts with http or https.=استخدم عنوانًا يبدأ بـ http أو https.|Saved=تم الحفظ|This browser could not save the link.=تعذر على المتصفح حفظ الرابط.|Good things the student said=عبارات أحسن الطالب في قولها|What went well…=ما أجاده الطالب…|Sentence and structure mistakes=أخطاء الجمل والتراكيب|What was said, then the correction…=ما قيل، ثم التصويب…|Words and sounds to practise…=كلمات وأصوات للتدرب عليها…|Language upgrade=الارتقاء باللغة|Stronger words and expressions…=كلمات وتعبيرات أقوى…|Tasks (if any)=المهام (إن وجدت)|Homework or practice…=واجب أو تدريب…|✓ written=✓ مكتوب|All levels=كل المستويات|All groups=كل المجموعات|Total number of students=إجمالي عدد الطلاب|Celebrating every learner you teach across every class=نحتفي بكل متعلم في جميع فصولك|Active students=الطلاب الحاليون|Records are saved locally in your browser on this device.=تُحفظ السجلات في متصفح هذا الجهاز.|Edit=تعديل|Remove=حذف|No students match your search.=لا يوجد طلاب مطابقون لبحثك.|No students have class days set.=لم تُحدد أيام حصص لأي طالب.|Select passed student=اختر طالبًا ناجحًا|Select repeating student=اختر طالبًا معيدًا|Select student who left=اختر طالبًا منسحبًا|Active=نشط|Scheduled day=يوم مجدول|No day set=لم يُحدد يوم|No days set=لم تُحدد أيام|No active students scheduled yet.=لا يوجد طلاب مجدولون بعد.|No class times are set for active students.=لم تُحدد مواعيد حصص للطلاب الحاليين.|Time=الوقت|End=النهاية|Choose a student to open their calendar:=اختر طالبًا لفتح تقويمه:|View=عرض|Previous=السابق|Next=التالي|Move back to active students=إعادة إلى الطلاب الحاليين|No students have passed yet.=لا يوجد طلاب ناجحون بعد.|No students have repeated a level.=لم يُعد أي طالب المستوى.|No students have left without completing.=لم ينسحب أي طالب.|Edit student=تعديل بيانات الطالب|Select some traits or ratings first=اختر بعض السمات أو التقييمات أولًا|Select some traits or ratings first, then press ✨=اختر بعض السمات أو التقييمات أولًا، ثم اضغط ✨|Enter the student's name.=أدخل اسم الطالب.|Select at least one class day.=اختر يوم حصة واحدًا على الأقل.|Weather unavailable=الطقس غير متاح|No weather data=لا توجد بيانات للطقس|Loading Cairo weather…=جارٍ تحميل طقس القاهرة…|Cairo (Egypt)=القاهرة (مصر)|Cairo=القاهرة|Second clock: type a US state, European, Middle Eastern, or African country=الساعة الثانية: اكتب ولاية أمريكية أو دولة أوروبية أو شرق أوسطية أو أفريقية|Notes=الملاحظات|Done=تم|Repeat=إعادة
+Sunday=الأحد|Monday=الاثنين|Tuesday=الثلاثاء|Wednesday=الأربعاء|Thursday=الخميس|Friday=الجمعة|Saturday=السبت|January=يناير|February=فبراير|March=مارس|April=أبريل|May=مايو|June=يونيو|July=يوليو|August=أغسطس|September=سبتمبر|October=أكتوبر|November=نوفمبر|December=ديسمبر|Jan=يناير|Feb=فبراير|Mar=مارس|Apr=أبريل|Jun=يونيو|Jul=يوليو|Aug=أغسطس|Sep=سبتمبر|Sept=سبتمبر|Oct=أكتوبر|Nov=نوفمبر|Dec=ديسمبر`.split(/[|\n]/).forEach(function(p){ var i = p.indexOf("="); D[p.slice(0, i)] = p.slice(i + 1); });
+  var DATE = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Sat|Sun|Mon|Tue|Wed|Thu|Fri)";
+  var RULES = [
+    [/(\d+) sessions? left/g, "الحصص المتبقية: $1"], [/^(\d+) students?$/, "عدد الطلاب: $1"],
+    [/Attended (\d+), absent (\d+) of (\d+) paid/g, "الحضور: $1، الغياب: $2، من $3 حصص مدفوعة"],
+    [/^Registered /, "تاريخ التسجيل: "], [/^(Active|Passed|Repeated the level|Left without completing) · /, function(m, k){ return D[k] + " · "; }], [/ · Registered /, " · تاريخ التسجيل: "], [/^Notes: /, "ملاحظات: "], [/^Language feedback: /, "التغذية الراجعة اللغوية: "],
+    [/^Session (\d+)/, "الحصة $1"], [/^Open (\S+) link$/, "فتح رابط المستوى $1"], [/^Add a link for (\S+)$/, "إضافة رابط للمستوى $1"],
+    [/^Paste the (\S+) link$/, "الصق رابط المستوى $1"], [/^Link for (\S+)$/, "رابط المستوى $1"],
+    [/^Notes for (.*?)( \(has notes\))?$/, "ملاحظات $1"], [/^Language feedback for (.*?)( \(has feedback\))?$/, "التغذية الراجعة اللغوية لـ $1"],
+    [/^عدد الطلاب: (\d+) في/, "عدد الطلاب: $1 في"], [/(\d+) student\(s\) in (.+?)\. Click the .+ stat icon to show or hide\./, function(m, n, t){ return "عدد الطلاب في قسم «" + (D[t] || t) + "»: " + n + ". انقر على أيقونة القسم لإظهاره أو إخفائه."; }],
+    [/^No classes scheduled on /, "لا توجد حصص مجدولة في "],
+    [new RegExp("\\b" + DATE + "\\b", "g"), function(m){ return D[m]; }],
+    [/(\d:\d\d(?::\d\d)?)\s*[Aa][Mm]\b/g, "$1 ص"], [/(\d:\d\d(?::\d\d)?)\s*[Pp][Mm]\b/g, "$1 م"], [/ at (?=\d)/g, " الساعة "], [/ (\d{4}) to /g, " $1 إلى "]
+  ];
+  var places = {}, US = "الولايات المتحدة";
+  try{
+    var en = new Intl.DisplayNames(["en"], {type: "region"}), ar = new Intl.DisplayNames(["ar"], {type: "region"});
+    for(var a = 65; a < 91; a++) for(var b = 65; b < 91; b++){ var c = String.fromCharCode(a, b); if(en.of(c) !== c) places[en.of(c)] = ar.of(c); }
+  }catch(e){}
+
+  function tr(s, el){
+    var k = s.replace(/\s+/g, " ").trim();
+    if(!k) return s;
+    var out = D.hasOwnProperty(k) ? D[k] : null;
+    /* country names only in the clock area, so a student called Jordan or Chad is left alone */
+    if(out === null && el.closest(".clocks")) out = places[k] || (k.indexOf("USA — ") === 0 ? US + " — " + k.slice(6) : null);
+    if(out === null) out = RULES.reduce(function(t, r){ return t.replace(r[0], r[1]); }, k);
+    return out === k ? s : s.replace(s.trim(), function(){ return out; });
+  }
+
+  var on = false, seen = new Map(), ATTRS = ["placeholder", "title", "aria-label"];
+  var SKIP = "script,style,textarea,[contenteditable=true],[data-noi18n]";
+  function put(node, key, val, el){
+    var rec = seen.get(node) || {};
+    if(rec[key] && rec[key].ar === val) return;
+    var t = tr(val, el);
+    if(t === val) return;
+    rec[key] = {en: val, ar: t}; seen.set(node, rec);
+    if(key === "#") node.nodeValue = t; else node.setAttribute(key, t);
+  }
+  function walk(n){
+    if(n.nodeType === 3){
+      var p = n.parentElement;
+      if(!p || p.closest(SKIP)) return;
+      if(p.tagName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.value);
+      put(n, "#", n.nodeValue, p);
+    } else if(n.nodeType === 1){
+      ATTRS.forEach(function(a){ if(n.hasAttribute(a) && !n.closest("[data-noi18n]")) put(n, a, n.getAttribute(a), n); });
+      if(!n.matches(SKIP)) [].forEach.call(n.childNodes, walk);
+    }
+  }
+  var mo = new MutationObserver(function(list){
+    list.forEach(function(m){ if(m.type === "childList") [].forEach.call(m.addedNodes, walk); else walk(m.target); });
+  });
+  function setLang(ar){
+    on = ar;
+    var root = document.documentElement, btn = document.getElementById("langBtn");
+    root.lang = ar ? "ar" : "en"; root.dir = ar ? "rtl" : "ltr";
+    btn.textContent = ar ? "English" : "العربية"; btn.lang = ar ? "en" : "ar";
+    if(ar){
+      walk(document.body);
+      mo.observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS});
+    } else {
+      mo.disconnect();
+      seen.forEach(function(rec, node){
+        for(var k in rec){
+          if(k === "#"){ if(node.nodeValue === rec[k].ar) node.nodeValue = rec[k].en; }
+          else if(node.getAttribute(k) === rec[k].ar) node.setAttribute(k, rec[k].en);
+        }
+      });
+      seen.clear();
+    }
+    try{ localStorage.setItem("acad_lang", ar ? "ar" : "en"); }catch(e){}
+  }
+  document.getElementById("langBtn").onclick = function(){ setLang(!on); };
+  try{ if(localStorage.getItem("acad_lang") === "ar") setLang(true); }catch(e){}
 })();
 </script>
 </body>

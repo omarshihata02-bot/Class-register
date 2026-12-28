@@ -682,9 +682,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .fb-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 #dlg4.max { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
 #dlg4.max:has(details[open]) details:not([open]) { display: none; }
-@media (min-width: 800px) {
-  #dlg4.max .fb-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
-}
+.fb-body > div, .fb-ed { width: 100%; box-sizing: border-box; }
 #dlg3 > .acts { position: sticky; bottom: -22px; background: var(--surface); padding: 10px 0; }
 .lv-item { position: relative; border-bottom: 1px solid var(--line); }
 .lv-item summary { padding: 12px 48px 12px 4px; cursor: pointer; font: 700 15px var(--hd); }
@@ -828,6 +826,9 @@ a.ic { text-decoration: none; }
   <div class="days" id="fd"></div>
   <div>
     <label for="fr">Registration date</label><input type="date" id="fr">
+  </div>
+  <div>
+    <label for="fz">Zoom meeting link (optional)</label><input type="url" id="fz" placeholder="Paste the Zoom link" style="width:100%;box-sizing:border-box">
   </div>
   <p id="err" style="color:var(--bad);margin:10px 0 0;min-height:1.2em"></p>
   <div class="acts" style="margin-top:8px">
@@ -1515,8 +1516,22 @@ a.ic { text-decoration: none; }
       '<path d="M14 3v6h6"/>' +
       '<line x1="8" y1="13" x2="16" y2="13"/>' +
       '<line x1="8" y1="17" x2="13" y2="17"/>' +
-      "</svg></button>" + fbBtn(s) + linkBtn(s.level, CHAIN) + "</span>";
+      "</svg></button>" + fbBtn(s) + linkBtn(s.level, CHAIN) + zoomBtn(s) + "</span>";
   }
+
+  function zoomBtn(s){
+    var url = cleanLink(s.zoom), who = esc(s.name);
+    var svg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>';
+    return url
+      ? '<a class="ic" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="Join Zoom meeting" aria-label="Join Zoom meeting for ' + who + '">' + svg + "</a>"
+      : '<button type="button" class="ic no-link" data-zm="' + esc(s.id) + '" title="Add a Zoom link" aria-label="Add a Zoom link for ' + who + '">' + svg + "</button>";
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-zm]");
+    if(!b) return;
+    var s = students.find(function(x){ return x.id === b.getAttribute("data-zm"); });
+    if(s){ openForm(s); $("fz").focus(); }
+  });
 
   function fbBtn(s){
     var h = Object.keys(s.feedback || {}).some(function(k){ return Object.keys(s.feedback[k]).some(function(f){ return s.feedback[k][f]; }); });
@@ -2445,6 +2460,7 @@ a.ic { text-decoration: none; }
 
   function openForm(s){
     editing = s || null;
+    $("fz").value = (s && s.zoom) || "";
     $("dt").textContent = s ? "Edit student" : "Add students";
     $("err").textContent = "";
     $("fn").value = s ? s.name : "";
@@ -2775,6 +2791,8 @@ a.ic { text-decoration: none; }
     var days = [].filter.call(document.querySelectorAll("#fd input"), function(i){ return i.checked; }).map(function(i){ return i.value; });
     if(!names.length){ $("err").textContent = "Enter the student's name."; return; }
     if(!days.length){ $("err").textContent = "Select at least one class day."; return; }
+    var zoom = cleanLink($("fz").value);
+    if(zoom === null){ $("err").textContent = "Enter a Zoom link that starts with http or https."; return; }
     var baseObj = editing ? cloneData(editing) : {id: "", att: {}, sessions: {}, sessDates: {}, notes: {info: "", personality: [], initial: "", initialTags: [], initialScores: {}, final: "", finalTags: [], finalScores: {}}};
     baseObj.level = $("fl2").value;
     baseObj.time = $("ft").value || "17:00";
@@ -2782,6 +2800,7 @@ a.ic { text-decoration: none; }
     baseObj.total = editing ? (editing.total || 8) : 8;
     baseObj.reg = $("fr").value || iso(new Date());
     baseObj.group = $("fg").value.trim();
+    baseObj.zoom = zoom;
     if(editing){
       baseObj.name = names[0];
       save(baseObj);

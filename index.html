@@ -486,6 +486,24 @@ button.stat.stat-active:focus-visible { outline: 3px solid var(--focus); outline
 .cal-roster-card.is-solo { border-left: 4px solid var(--teal); }
 .cal-group-name { font: 700 12.5px/1.2 var(--hd); color: var(--head); margin-bottom: 2px; }
 
+.cal-day-columns {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px; margin-top: 14px; align-items: start;
+}
+.cal-day-banner {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 10px 8px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px;
+}
+.cal-day-banner strong { font: 700 14px/1.2 var(--hd); color: var(--head); text-align: center; }
+.cal-day-name {
+  font: 600 13px var(--bd); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 44px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; overflow-wrap: anywhere;
+}
+.cal-day-name span { font-weight: 400; color: var(--mute); }
+.cal-day-name.active { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+
 /* Schedule */
 .sched-wrap {
   background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
@@ -625,6 +643,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
   :root:not([data-theme="dark"]) .theme-fab .icon-sun { display: none; }
   :root:not([data-theme="dark"]) .theme-fab .icon-moon { display: block; }
 }
+.btn[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -1155,8 +1174,8 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         '<button type="button" class="mk a" data-sess-set="A" aria-pressed="' + (curMark === "A") + '">Absent</button>' +
         '<button type="button" class="mk" data-sess-set="">Clear</button>' +
       '</div>',
-      "Done",
-      function(){ return true; }
+      "",
+      null
     );
 
     $("d2in").onclick = function(e){
@@ -1218,7 +1237,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 
     ask(
       st.name + " — " + fmtD(ds),
-      "Select a session number and attendance status for this date:",
+      "Choose the session number if needed, then tap the attendance. It saves right away.",
       '<label for="d2calSlot" style="margin-top:0">Session number</label>' +
       '<select id="d2calSlot" style="margin-bottom:12px">' + slotOptions + '</select>' +
       '<label style="margin-top:0">Attendance</label>' +
@@ -1228,18 +1247,8 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         '<button type="button" class="mk e" data-cal-mark="E" aria-pressed="' + (curMark === "E") + '">Exception</button>' +
         '<button type="button" class="mk" data-cal-mark="">Clear</button>' +
       '</div>',
-      "Save",
-      function(){
-        var latest = students.find(function(x){ return x.id === sid; });
-        if(!latest) return true;
-        var chosenSlot = ($("d2calSlot") && $("d2calSlot").value) || "";
-        var cp = cloneData(latest);
-        var activeBtn = $("d2in").querySelector("button[data-cal-mark][aria-pressed='true']");
-        var markToUse = activeBtn ? activeBtn.getAttribute("data-cal-mark") : curMark;
-        applyMarkToDateAndSync(cp, ds, markToUse, chosenSlot);
-        save(cp);
-        return true;
-      }
+      "",
+      null
     );
 
     $("d2in").onclick = function(ev){
@@ -1698,43 +1707,25 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
       '</div>';
 
     var actList = active();
-    var soloAct = soloStudents(actList);
-    var groupAct = groups(actList);
-
-    var soloGridHtml = soloAct.length
-      ? '<div class="cal-roster-section">' +
-          '<h3 class="cal-roster-title">Solo students</h3>' +
-          '<div class="cal-solo-grid">' +
-            soloAct.map(function(st){
-              return '<div class="cal-roster-card is-solo">' +
-                '<button type="button" class="cal-stu-btn' + (st.id === calId ? ' active' : '') + '" data-cal-pick="' + esc(st.id) + '">' +
-                  '<span>' + esc(st.name) + '</span>' +
-                  '<span class="sub" style="margin:0;font-size:11.5px">' + esc(st.level) + '</span>' +
-                '</button>' +
-              '</div>';
-            }).join("") +
-          '</div>' +
-        '</div>'
-      : '';
-
-    var groupGridHtml = groupAct.length
-      ? '<div class="cal-roster-section">' +
-          '<h3 class="cal-roster-title">Groups</h3>' +
-          '<div class="cal-group-grid">' +
-            groupAct.map(function(g){
-              return '<div class="cal-roster-card is-group">' +
-                '<div class="cal-group-name">' + esc(g.name) + '</div>' +
-                g.list.map(function(st){
-                  return '<button type="button" class="cal-stu-btn' + (st.id === calId ? ' active' : '') + '" data-cal-pick="' + esc(st.id) + '">' +
-                    '<span>' + esc(st.name) + '</span>' +
-                    '<span class="sub" style="margin:0;font-size:11.5px">' + esc(st.level) + '</span>' +
-                  '</button>';
-                }).join("") +
-              '</div>';
-            }).join("") +
-          '</div>' +
-        '</div>'
-      : '';
+    // One section per weekday: a single list of students, ordered by session time
+    var dayRosterHtml = DAYS.concat([""]).map(function(dy){
+      function mins(st){ var m = parseTimeMinutes(st.time); return m === null ? 9999 : m; }
+      var list = actList.filter(function(st){
+        var days = st.days || [];
+        return dy ? days.indexOf(dy) > -1 : !days.length;
+      }).sort(function(a, b){
+        return mins(a) - mins(b) || a.name.localeCompare(b.name);
+      });
+      if(!list.length) return '';
+      return '<div class="cal-day-banner">' +
+        '<strong>' + esc(dy ? dy + "." : "No day set") + '</strong>' +
+        list.map(function(st){
+          var time = mins(st) === 9999 ? "no time" : formatMinutes12(mins(st)).replace(":00", "");
+          return '<button type="button" class="cal-day-name' + (st.id === calId ? ' active' : '') + '" data-cal-pick="' + esc(st.id) + '">' +
+            esc(st.name) + ' <span>' + esc(time) + '</span></button>';
+        }).join("") +
+      '</div>';
+    }).join("");
 
     $("calBody").innerHTML =
       '<div class="cal">' +
@@ -1753,8 +1744,7 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         buildStudentInlineCalendar(s) +
         legendHtml +
       '</div>' +
-      soloGridHtml +
-      groupGridHtml;
+      '<div class="cal-day-columns">' + dayRosterHtml + '</div>';
 
     var calBodyEl = $("calBody");
     if(!calBodyEl._calBound){
@@ -1861,9 +1851,10 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
         var endMins = b.startMins + b.durationMins;
         var snappedEnd = Math.ceil(endMins / 30) * 30;
         b.startSlot = snappedStart;
-        b.spanSlots = Math.max(1, Math.round((snappedEnd - snappedStart) / 30));
+        // +1 so the block also covers the row of its end time (60 min = 3 rows, 90 min = 4 rows)
+        b.spanSlots = Math.max(1, Math.round((snappedEnd - snappedStart) / 30)) + 1;
         if(snappedStart < minStart) minStart = snappedStart;
-        if(snappedEnd > maxEnd) maxEnd = snappedEnd;
+        if(snappedEnd + 30 > maxEnd) maxEnd = snappedEnd + 30;
         blocks.push(b);
       });
     });
@@ -1877,6 +1868,15 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
     for(var m = minStart; m < maxEnd; m += 30){
       slotStarts.push(m);
     }
+
+    // Back-to-back classes: stop a block before the next one on that day starts
+    blocks.forEach(function(b){
+      blocks.forEach(function(next){
+        if(next.day === b.day && next.startSlot > b.startSlot){
+          b.spanSlots = Math.min(b.spanSlots, (next.startSlot - b.startSlot) / 30);
+        }
+      });
+    });
 
     var occupied = {};
     var startsMap = {};

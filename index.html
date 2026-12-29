@@ -681,8 +681,8 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .fb-ed ul, .fb-ed ol { margin: 4px 0; padding-inline-start: 24px; }
 .fb-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 #dlg4.max { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
-#dlg4.max:has(details[open]) details:not([open]) { display: none; }
-.fb-body > div, .fb-ed { width: 100%; box-sizing: border-box; }
+#dlg4.max:has(#fbList > details[open]) #fbList > details:not([open]) { display: none; }
+.fb-body > div, .fb-field, .fb-ed { width: 100%; box-sizing: border-box; }
 #dlg3 > .acts { position: sticky; bottom: -22px; background: var(--surface); padding: 10px 0; }
 .lv-item { position: relative; border-bottom: 1px solid var(--line); }
 .lv-item summary { padding: 12px 48px 12px 4px; cursor: pointer; font: 700 15px var(--hd); }
@@ -691,6 +691,30 @@ dialog .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 
 .lv-item p { font-size: 12px; margin: 0 0 8px; min-height: 1em; color: var(--mute); }
 a.ic { text-decoration: none; }
 .ic.no-link { opacity: .45; }
+
+/* Level link cards, matching the session cards */
+.lv-item { --band: #008a2e; border: 1px solid var(--line); border-left: 6px solid var(--band); border-radius: 10px; margin-top: 8px; background: var(--surface); }
+.lv-item.band-b { --band: #0057ff; }
+.lv-item.band-c { --band: #e60023; }
+.lv-item summary { padding: 9px 56px 9px 12px; font: 700 16px var(--hd); min-height: 30px; }
+.lv-item summary small { font: 500 12px var(--bd); color: var(--mute); margin-inline-start: 8px; }
+.lv-badge { display: inline-block; min-width: 46px; text-align: center; padding: 3px 8px; border-radius: 8px; background: var(--band); color: #fff; }
+.lv-item details[open] { background: color-mix(in srgb, var(--band) 8%, transparent); }
+.lv-item details > input, .lv-item details > p { width: calc(100% - 24px) !important; margin-inline: 12px; }
+.lv-item > .ic { top: 8px; right: 10px; }
+.sched-grid tbody tr:not(.sched-footer-row) { height: 26px; }
+
+/* Color swatch grids */
+.sw-set { display: flex; align-items: center; gap: 6px; margin-inline-end: 8px; font: 600 12px var(--bd); }
+.sw-grid { display: grid; grid-template-columns: repeat(4, 24px) 24px; grid-auto-rows: 22px; gap: 3px; direction: ltr; }
+.fb-bar .swc { width: 24px !important; min-width: 0; height: 22px; padding: 0 !important; border-radius: 4px !important; }
+.fb-bar .swc.none { grid-column: 5; grid-row: 1 / span 3; height: auto; }
+.fb-ed [style*="background-color"]:not([style*="transparent"]) { color: #0b1f4d; }
+
+/* Chosen traits: bright green for positive, bright red for negative */
+#dlg3 .chip.pos[aria-pressed="true"] { background: #00e04b; border-color: #00a838; color: #03240e; font-weight: 700; }
+#dlg3 .chip.neg[aria-pressed="true"] { background: #e8001c; border-color: #b00015; color: #fff; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -838,7 +862,7 @@ a.ic { text-decoration: none; }
 </dialog>
 
 <dialog id="dlg3" style="width:min(940px,96vw)">
-  <h2 id="n3t">Notes</h2>
+  <h2 id="n3t">Assessments</h2>
   <div class="nw">
     <div class="np">
       <div class="np-head"><label for="n3i">Personal information &amp; personality</label><button type="button" class="gen" data-gen="personality" title="Generate comment" aria-label="Generate personality comment">✨</button></div>
@@ -860,7 +884,7 @@ a.ic { text-decoration: none; }
   </div>
   <div class="acts" style="margin-top:12px">
     <button class="btn ghost" id="n3c">Cancel</button>
-    <button class="btn" id="n3s">Save notes</button>
+    <button class="btn" id="n3s">Save assessments</button>
   </div>
 </dialog>
 
@@ -875,8 +899,8 @@ a.ic { text-decoration: none; }
     <div class="fb-head"><h2 id="fbT">Language feedback</h2><div class="fb-btns"><button type="button" class="btn sm ghost" id="fbMax" aria-pressed="false">⛶ Maximize</button><button type="button" class="btn sm" id="fbX">Save and close</button></div></div>
     <div class="fb-bar" id="fbBar" role="toolbar" aria-label="Writing tools"><button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><button type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1.</button><button type="button" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">•</button><button type="button" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent">⇤</button><button type="button" data-cmd="indent" title="Increase indent" aria-label="Increase indent">⇥</button><button type="button" data-cmd="justifyLeft" title="Align left" aria-label="Align left">Left</button><button type="button" data-cmd="justifyCenter" title="Align center" aria-label="Align center">Center</button><button type="button" data-cmd="justifyRight" title="Align right" aria-label="Align right">Right</button><button type="button" data-cmd="undo" title="Undo" aria-label="Undo">↶</button><button type="button" data-cmd="redo" title="Redo" aria-label="Redo">↷</button><button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">Clear format</button>
       <select id="fbSize" aria-label="Text size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Medium</option><option value="5">Large</option><option value="6">Extra large</option></select>
-      <label>Color <input type="color" id="fbColor" value="#d32f2f"></label>
-      <label>Highlight <input type="color" id="fbMark" value="#ffe066"></label>
+      <div class="sw-set"><span>Text color</span><div class="sw-grid" id="fbColor"></div></div>
+      <div class="sw-set"><span>Highlight</span><div class="sw-grid" id="fbMark"></div></div>
     </div>
   </div>
   <div id="fbList"></div>
@@ -1382,11 +1406,36 @@ a.ic { text-decoration: none; }
     if(cloudHooks && typeof cloudHooks.upsertStudent === "function") cloudHooks.upsertStudent(norm);
   }
 
+  function joinNames(list){
+    return list.map(function(s){ return s.name; }).sort(function(a, b){ return a.localeCompare(b); }).join(", ");
+  }
+
+  function syncGroupName(key){
+    if(!key) return;
+    var name = joinNames(active().filter(function(s){ return s.group === key; }));
+    if(!name || name === key) return;
+    // keep the group open after its name changes
+    [expandedRegGroups, expandedGroups].forEach(function(open){
+      Object.keys(open).forEach(function(k){
+        var cut = k.indexOf("|") + 1;
+        if(cut && k.slice(cut) === key) open[k.slice(0, cut) + name] = open[k];
+      });
+    });
+    students.filter(function(s){ return s.group === key; }).forEach(function(s){
+      var c = cloneData(s);
+      c.group = name;
+      save(c, true);
+    });
+    render();
+  }
+
   function removeStudent(id){
+    var gone = students.filter(function(x){ return x.id === id; })[0];
     students = students.filter(function(x){ return x.id !== id; });
     lsSet();
     render();
     if(cloudHooks && typeof cloudHooks.deleteStudent === "function") cloudHooks.deleteStudent(id);
+    if(gone) syncGroupName(gone.group);
   }
 
   function active(){ return students.filter(function(s){ return !s.status; }); }
@@ -1421,10 +1470,21 @@ a.ic { text-decoration: none; }
     return clean ? '<span class="lvl-badge">' + esc(clean) + "</span>" : "";
   }
 
-  function gHead(g, reg, key, col, isStuGroup){
+  function groupInfo(g, lvl){
+    var times = [];
+    g.list.slice().sort(function(a, b){ return (a.time || "").localeCompare(b.time || ""); }).forEach(function(s){
+      var t = s.time ? formatSessionRange(s.time, getSessionDurationMinutes(s)) : "";
+      if(t && times.indexOf(t) < 0) times.push(t);
+    });
+    var z = g.list.filter(function(s){ return cleanLink(s.zoom); })[0] || g.list[0];
+    return times.map(function(t){ return '<span class="sess-time" title="Session time">' + esc(t) + "</span>"; }).join("") +
+      '<span class="nbtns">' + (lvl ? linkBtn(lvl) : "") + zoomBtn(z) + "</span>";
+  }
+
+  function gHead(g, reg, key, col, isStuGroup, rich){
     var n = g.list.length;
     var grpLvl = getGroupLevel(g);
-    var labelText = esc(g.name) + levelBadge(grpLvl);
+    var labelText = "<span data-noi18n dir=\"auto\">" + esc(joinNames(g.list)) + "</span>" + levelBadge(grpLvl);
     var titleHtml = key
       ? '<button type="button" class="gt" data-gk="' + esc(key) + '" aria-expanded="' + (!col) + '"><span class="stu-chev" aria-hidden="true">' + (col ? "▸" : "▾") + "</span> " + labelText + "</button>"
       : labelText;
@@ -1432,7 +1492,8 @@ a.ic { text-decoration: none; }
       ? '<div class="acts"><button type="button" class="btn sm ghost bulk-p" data-gm="P" data-g="' + esc(g.name) + '">All present</button><button type="button" class="btn sm ghost bulk-a" data-gm="A" data-g="' + esc(g.name) + '">All absent</button><button type="button" class="btn sm ghost bulk-e" data-gm="E" data-g="' + esc(g.name) + '">All exception</button><button type="button" class="btn sm ghost" data-gm="" data-g="' + esc(g.name) + '">Clear all</button></div>'
       : "";
     var cardCls = reg ? "gh reg-group-card" : (isStuGroup ? "gh stu-group-card" : "gh");
-    return '<div class="' + cardCls + '"><h3>' + titleHtml + '<span class="sub">' + n + (n === 1 ? " student" : " students") + "</span></h3>" + bulkHtml + "</div>";
+    return '<div class="' + cardCls + '"><h3>' + titleHtml + '<span class="sub">' + n + (n === 1 ? " student" : " students") + "</span>" + (rich ? groupInfo(g, grpLvl) : "") + "</h3>" +
+      (rich ? '<button type="button" class="btn sm ghost" data-ge="' + esc(g.name) + '">Edit group</button>' : "") + bulkHtml + "</div>";
   }
 
   function hasAnyScore(scoreObj){
@@ -1464,21 +1525,21 @@ a.ic { text-decoration: none; }
     try{ var u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : null; }catch(e){ return null; }
   }
 
-  function linkBtn(lvl, icon){
+  function linkBtn(lvl){
     var url = cleanLink(levelLinks[lvl]);
-    var svg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + "</svg>";
+    var svg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BOOK + "</svg>";
+    var cls = "ic lvl-link band-" + esc(String(lvl || "").charAt(0).toLowerCase());
     return url
-      ? '<a class="ic" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="Open ' + esc(lvl) + ' link" aria-label="Open ' + esc(lvl) + ' link">' + svg + "</a>"
-      : '<button type="button" class="ic no-link" data-lv="' + esc(lvl) + '" title="Add a link for ' + esc(lvl) + '" aria-label="Add a link for ' + esc(lvl) + '">' + svg + "</button>";
+      ? '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="Open ' + esc(lvl) + ' link" aria-label="Open ' + esc(lvl) + ' link">' + svg + "</a>"
+      : '<button type="button" class="' + cls + ' no-link" data-lv="' + esc(lvl) + '" title="Add a link for ' + esc(lvl) + '" aria-label="Add a link for ' + esc(lvl) + '">' + svg + "</button>";
   }
-  var CHAIN = '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>';
-  var ARROW = '<path d="M7 17 17 7M8 7h9v9"/>';
+  var BOOK = '<path d="M12 7v13"/><path d="M3 5c3-1 6-1 9 2 3-3 6-3 9-2v13c-3-1-6-1-9 2-3-3-6-3-9-2z"/>';
 
   function openLevels(focusLvl){
     $("lvList").innerHTML = LEVELS.map(function(l){
-      return '<div class="lv-item"><details data-level="' + l + '"' + (l === focusLvl ? " open" : "") + "><summary>" + l + "</summary>" +
+      return '<div class="lv-item band-' + l.charAt(0).toLowerCase() + '"><details data-level="' + l + '"' + (l === focusLvl ? " open" : "") + '><summary><span class="lv-badge" data-noi18n>' + l + "</span><small>" + (levelLinks[l] ? "✓ link added" : "") + "</small></summary>" +
         '<input type="url" aria-label="Link for ' + l + '" placeholder="Paste the ' + l + ' link" value="' + esc(levelLinks[l] || "") + '"><p role="status"></p></details>' +
-        linkBtn(l, ARROW) + "</div>";
+        linkBtn(l) + "</div>";
     }).join("");
     $("dlgLv").showModal();
     var el = focusLvl && $("lvList").querySelector('[data-level="' + focusLvl + '"]');
@@ -1493,7 +1554,8 @@ a.ic { text-decoration: none; }
     if(url === null){ msg.textContent = "Use a web address that starts with http or https."; delete levelLinks[lvl]; }
     else { if(url) levelLinks[lvl] = url; else delete levelLinks[lvl]; msg.textContent = url ? "Saved" : ""; }
     try{ localStorage.setItem(LINK_KEY, JSON.stringify(levelLinks)); }catch(err){ msg.textContent = "This browser could not save the link."; }
-    box.nextElementSibling.outerHTML = linkBtn(lvl, ARROW);
+    box.nextElementSibling.outerHTML = linkBtn(lvl);
+    box.querySelector("summary small").textContent = levelLinks[lvl] ? "✓ link added" : "";
     render();
   });
   document.addEventListener("click", function(e){
@@ -1510,13 +1572,13 @@ a.ic { text-decoration: none; }
     var h = hasNotes(s);
     var fill = h ? "#0B1F4D" : "none";
     return '<span class="nbtns"><button type="button" class="ic' + (h ? " has-notes" : "") + '" data-n="' + esc(s.id) +
-      '" title="Notes" aria-label="Notes for ' + esc(s.name) + (h ? " (has notes)" : "") + '">' +
+      '" title="Assessments" aria-label="Assessments for ' + esc(s.name) + (h ? " (has assessments)" : "") + '">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + fill + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>' +
       '<path d="M14 3v6h6"/>' +
       '<line x1="8" y1="13" x2="16" y2="13"/>' +
       '<line x1="8" y1="17" x2="13" y2="17"/>' +
-      "</svg></button>" + fbBtn(s) + linkBtn(s.level, CHAIN) + zoomBtn(s) + "</span>";
+      "</svg></button>" + fbBtn(s) + linkBtn(s.level) + zoomBtn(s) + "</span>";
   }
 
   function zoomBtn(s){
@@ -1559,9 +1621,10 @@ a.ic { text-decoration: none; }
       var d = (s.feedback || {})[n] || {}, date = (s.sessDates || {})[n];
       html += '<details data-sn="' + n + '"><summary>Session ' + n + '<small>' + (date ? esc(fmtD(date)) : "") +
         (FB_FIELDS.some(function(f){ return d[f[0]]; }) ? " ✓ written" : "") + '</small></summary><div class="fb-body">' +
+        '<div class="fb-all"><button type="button" class="btn sm ghost" data-fold="open">Expand all</button><button type="button" class="btn sm ghost" data-fold="close">Collapse all</button></div>' +
         FB_FIELDS.map(function(f){
-          return '<div><h3>' + f[1] + '</h3><div class="fb-ed" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="Session ' + n + ": " + f[1] +
-            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + (d[f[0]] || "") + "</div></div>";
+          return '<details class="fb-field"><summary><h3>' + f[1] + '</h3></summary><div class="fb-ed" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="Session ' + n + ": " + f[1] +
+            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + (d[f[0]] || "") + "</div></details>";
         }).join("") + "</div></details>";
     }
     $("fbList").innerHTML = html;
@@ -1577,7 +1640,7 @@ a.ic { text-decoration: none; }
     if(!s) return;
     var c = cloneData(s);
     c.feedback = {};
-    [].forEach.call(document.querySelectorAll("#fbList details"), function(det){
+    [].forEach.call(document.querySelectorAll("#fbList > details"), function(det){
       var o = {};
       [].forEach.call(det.querySelectorAll(".fb-ed"), function(ed){
         o[ed.getAttribute("data-f")] = ed.textContent.trim() || ed.querySelector("li") ? ed.innerHTML : "";
@@ -1604,6 +1667,9 @@ a.ic { text-decoration: none; }
     sel.removeAllRanges(); sel.addRange(fbRange);
     document.execCommand("styleWithCSS", false, cmd === "foreColor" || cmd === "hiliteColor");
     document.execCommand(cmd, false, val);
+    // "No text color": drop the marker color so the text follows the light or dark theme again
+    [].forEach.call(ed.querySelectorAll("[style]"), function(el){ if(el.style.color === "rgb(1, 2, 3)") el.style.color = ""; });
+    if(sel.rangeCount) fbRange = sel.getRangeAt(0).cloneRange();
     fbChanged();
   }
 
@@ -1614,15 +1680,27 @@ a.ic { text-decoration: none; }
     var el = node && (node.nodeType === 1 ? node : node.parentNode);
     if(el && el.closest(".fb-ed")) fbRange = sel.getRangeAt(0).cloneRange();
   });
-  $("fbBar").addEventListener("mousedown", function(e){ if(e.target.closest("button")) e.preventDefault(); });
+  $("fbBar").addEventListener("mousedown", function(e){ if(e.target.closest("button, .sw-set")) e.preventDefault(); });
   $("fbBar").addEventListener("click", function(e){
     var b = e.target.closest("button[data-cmd]");
-    if(b) fbExec(b.getAttribute("data-cmd"), null);
+    if(b) fbExec(b.getAttribute("data-cmd"), b.getAttribute("data-val"));
   });
   $("fbSize").onchange = function(){ if(this.value) fbExec("fontSize", this.value); this.value = ""; };
-  $("fbColor").onchange = function(){ fbExec("foreColor", this.value); };
-  $("fbMark").onchange = function(){ fbExec("hiliteColor", this.value); };
+  // Columns: red, yellow, blue, green. Rows: shades. The last button removes the color.
+  [["fbColor", "foreColor", ["#e60023", "#d4a000", "#0057ff", "#008a2e", "#ff4d5e", "#f2bd00", "#3d8bff", "#00b843", "#a80019", "#9a7300", "#0036a8", "#00661f"]],
+   ["fbMark", "hiliteColor", ["#ff9aa2", "#ffe600", "#99c2ff", "#8ff0a8", "#ffc2c7", "#fff27a", "#c2dbff", "#bdf7cc", "#ffe0e3", "#fff9bd", "#e0edff", "#defbe5"]]].forEach(function(cfg){
+    var names = ["red", "yellow", "blue", "green"];
+    $(cfg[0]).innerHTML = cfg[2].map(function(c, i){
+      var label = (cfg[1] === "foreColor" ? "Text " : "Highlight ") + names[i % 4] + " " + (Math.floor(i / 4) + 1);
+      return '<button type="button" class="swc" data-cmd="' + cfg[1] + '" data-val="' + c + '" style="background:' + c + ' !important" title="' + label + '" aria-label="' + label + '"></button>';
+    }).join("") + '<button type="button" class="swc none" data-cmd="' + cfg[1] + '" data-val="' + (cfg[1] === "foreColor" ? "#010203" : "transparent") + '" title="No color" aria-label="No color">✕</button>';
+  });
   $("fbList").addEventListener("input", fbChanged);
+  $("fbList").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-fold]");
+    if(!b) return;
+    [].forEach.call(b.closest(".fb-body").querySelectorAll(".fb-field"), function(f){ f.open = b.getAttribute("data-fold") === "open"; });
+  });
   $("fbList").addEventListener("paste", function(e){
     e.preventDefault();
     document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
@@ -1790,7 +1868,7 @@ a.ic { text-decoration: none; }
                 pill(s) + tagDay(s, date) +
                 "<span>Registered " + fmtD(s.reg) + "</span>" +
               "</div>" + statBtns(s) + sessionStrip(s)
-            : "") +
+            : (isUngrouped ? "" : sessionStrip(s))) +
         "</div>" +
         '<div class="acts">' +
           '<button type="button" class="mk e" data-m="E" data-id="' + esc(s.id) + '" aria-pressed="' + (v === "E") + '" title="Absent, to be made up later">Exception</button>' +
@@ -1818,7 +1896,7 @@ a.ic { text-decoration: none; }
       regItems.push({
         time: minTime,
         label: g.name,
-        html: gHead(g, true, regKey, col) + groupHtml
+        html: gHead(g, true, regKey, col, false, true) + groupHtml
       });
     });
 
@@ -1879,7 +1957,7 @@ a.ic { text-decoration: none; }
               '<div class="nm"><button type="button" class="gt" style="padding:0;min-height:0;font:600 17px var(--bd)" data-stu-cal-toggle="' + esc(detailKey) + '" aria-expanded="' + isOpen + '"><span aria-hidden="true" style="color:var(--teal);margin-right:4px">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + "</button>" + sessionTimeBadge(s) + noteBtn(s) + "</div>" +
               (isOpen
                 ? '<div class="meta"><span>' + esc(s.level) + "</span><span>" + esc((s.days || []).join(", ")) + " at " + t12(s.time) + "</span><span>" + left(s) + " sessions left</span>" + tagWeek(s, dy) + "</div>" + statBtns(s) + sessionStrip(s)
-                : "") +
+                : sessionStrip(s)) +
             "</div>" +
             '<div class="acts"><button type="button" class="btn sm ghost" data-a="edit" data-id="' + esc(s.id) + '">Edit</button><button type="button" class="btn sm ghost" data-a="del" data-id="' + esc(s.id) + '">Remove</button></div>' +
             (isOpen ? buildStudentInlineCalendar(s) : "") +
@@ -1889,7 +1967,7 @@ a.ic { text-decoration: none; }
         var groupHtml = col ? "" :
           '<div class="group-body" role="group" aria-label="Students in group ' + esc(g.name) + '">' + groupRowsHtml + "</div>";
 
-        dayItems.push({time: minTime, label: g.name, html: gHead(g, false, key, col, true) + groupHtml});
+        dayItems.push({time: minTime, label: g.name, html: gHead(g, false, key, col, true, true) + groupHtml});
       });
 
       soloStudents(dl).forEach(function(s){
@@ -2107,14 +2185,12 @@ a.ic { text-decoration: none; }
       Object.keys(buckets).forEach(function(key){
         var b = buckets[key];
         b.students.sort(function(a, bSt){ return a.name.localeCompare(bSt.name); });
-        var snappedStart = Math.floor(b.startMins / 30) * 30;
-        var endMins = b.startMins + b.durationMins;
-        var snappedEnd = Math.ceil(endMins / 30) * 30;
-        b.startSlot = snappedStart;
-        // +1 so the block also covers the row of its end time (60 min = 3 rows, 90 min = 4 rows)
-        b.spanSlots = Math.max(1, Math.round((snappedEnd - snappedStart) / 30)) + 1;
-        if(snappedStart < minStart) minStart = snappedStart;
-        if(snappedEnd + 30 > maxEnd) maxEnd = snappedEnd + 30;
+        b.from = Math.floor(b.startMins / 15) * 15;
+        b.to = Math.ceil((b.startMins + b.durationMins) / 15) * 15;
+        // marker that owns the first bar and the last bar of this class
+        var first = Math.floor((b.from + 15) / 30) * 30, last = Math.floor(b.to / 30) * 30;
+        if(first < minStart) minStart = first;
+        if(last > maxEnd) maxEnd = last;
         blocks.push(b);
       });
     });
@@ -2125,50 +2201,55 @@ a.ic { text-decoration: none; }
     }
 
     var slotStarts = [];
-    for(var m = minStart; m < maxEnd; m += 30){
+    for(var m = minStart; m <= maxEnd; m += 30){
       slotStarts.push(m);
     }
 
-    // Back-to-back classes: stop a block before the next one on that day starts
-    blocks.forEach(function(b){
-      blocks.forEach(function(next){
-        if(next.day === b.day && next.startSlot > b.startSlot){
-          b.spanSlots = Math.min(b.spanSlots, (next.startSlot - b.startSlot) / 30);
-        }
+    // Classes that overlap on the same day sit side by side in their own lanes
+    var lanes = {};
+    DAYS.forEach(function(dy){
+      var ends = [];
+      var day = blocks.filter(function(b){ return b.day === dy; }).sort(function(a, b){ return a.from - b.from; });
+      day.forEach(function(b){
+        var i = 0;
+        while(i < ends.length && ends[i] > b.from) i++;
+        b.lane = i; ends[i] = b.to;
       });
-    });
-
-    var occupied = {};
-    var startsMap = {};
-    blocks.forEach(function(b){
-      startsMap[b.day + "|" + b.startSlot] = b;
-      for(var i = 1; i < b.spanSlots; i++){
-        occupied[b.day + "|" + (b.startSlot + i * 30)] = true;
-      }
+      lanes[dy] = Math.max(1, ends.length);
+      day.forEach(function(b){
+        b.alone = !day.some(function(o){ return o !== b && o.from < b.to && b.from < o.to; });
+        if(b.alone) b.lane = 0;
+      });
     });
 
     var darkMode = isDarkThemeActive();
     var thead = '<thead><tr><th class="sched-time-col">Time</th>' +
-      DAYS.map(function(dy){ return "<th>" + esc(dy) + "</th>"; }).join("") +
+      DAYS.map(function(dy){ return '<th colspan="' + lanes[dy] + '">' + esc(dy) + "</th>"; }).join("") +
       "</tr></thead>";
 
     var tbodyRows = slotStarts.map(function(slotMins){
       var rowMarked = !!markedScheduleSlots[slotMins];
-      var cells = '<td class="sched-slot-lbl"><button type="button" class="sched-time-btn" data-sched-slot="' + slotMins + '" aria-pressed="' + rowMarked + '" title="Toggle row highlight">' +
+      var cells = '<td class="sched-slot-lbl" rowspan="2"><button type="button" class="sched-time-btn" data-sched-slot="' + slotMins + '" aria-pressed="' + rowMarked + '" title="Toggle row highlight">' +
         esc(formatMinutes12(slotMins)) + "</button></td>";
 
-      DAYS.forEach(function(dy){
-        var key = dy + "|" + slotMins;
-        if(occupied[key]) return;
-        var block = startsMap[key];
-        if(block){
+      function bar(q){
+        var out = "";
+        DAYS.forEach(function(dy){
+          var day = blocks.filter(function(b){ return b.day === dy; });
+          var live = day.filter(function(b){ return b.from <= q && q < b.to; });
+          if(!live.length){ out += '<td class="sched-empty" colspan="' + lanes[dy] + '"></td>'; return; }
+          for(var lane = 0; lane < lanes[dy]; lane++){
+            var block = live.filter(function(b){ return b.lane === lane; })[0];
+            if(!block){
+              if(!live.some(function(b){ return b.alone; })) out += '<td class="sched-empty"></td>';
+              continue;
+            }
+            if(block.from !== q) continue;
           var seed = block.group ? ("grp:" + block.group.toLowerCase()) : ("stu:" + block.students[0].id);
           var pal = pickScheduleBlockPalette(seed, darkMode);
           var ids = block.students.map(function(st){ return st.id; }).join(",");
-          var titleText = block.group
-            ? (block.group + " (" + block.students.map(function(st){ return st.name; }).join(", ") + ")")
-            : block.students[0].name;
-          cells += '<td class="sched-cell" rowspan="' + block.spanSlots + '" style="background:' + pal.bg + ';border-color:' + pal.border + ';color:' + pal.text + '">' +
+          var titleText = joinNames(block.students);
+          out += '<td class="sched-cell" rowspan="' + ((block.to - block.from) / 15) + '" colspan="' + (block.alone ? lanes[dy] : 1) + '" style="background:' + pal.bg + ';border-color:' + pal.border + ';color:' + pal.text + '">' +
             '<div class="sched-block" data-sched-ids="' + esc(ids) + '" data-sched-group="' + esc(block.group) + '" title="Click to open calendar">' +
               '<div class="sched-block-nm">' + esc(titleText) + "</div>" +
               '<div class="sched-block-time">' + esc(formatSessionRange(
@@ -2177,16 +2258,17 @@ a.ic { text-decoration: none; }
               )) + "</div>" +
               (block.level ? '<div class="sched-block-lvl">' + esc(block.level) + "</div>" : "") +
             "</div></td>";
-        } else {
-          cells += '<td class="sched-empty"></td>';
-        }
-      });
+          }
+        });
+        return out;
+      }
 
-      return '<tr class="' + (rowMarked ? "sched-row-marked" : "") + '">' + cells + "</tr>";
+      var open = '<tr class="' + (rowMarked ? "sched-row-marked" : "") + '">';
+      return open + cells + bar(slotMins - 15) + "</tr>" + open + bar(slotMins) + "</tr>";
     }).join("");
 
     var footerRow = '<tr class="sched-footer-row"><td class="sched-slot-lbl">End</td>' +
-      DAYS.map(function(){ return '<td class="sched-empty"></td>'; }).join("") +
+      DAYS.map(function(dy){ return '<td class="sched-empty" colspan="' + lanes[dy] + '"></td>'; }).join("") +
       "</tr>";
 
     bodyEl.innerHTML =
@@ -2362,19 +2444,19 @@ a.ic { text-decoration: none; }
   function renderChipGroup(containerId, groups, selectedArr, tagKey){
     var el = $(containerId);
     if(!el) return;
-    function chip(val, label){
-      return '<button type="button" class="chip" data-tag-key="' + esc(tagKey) + '" data-tag-val="' + esc(val) +
+    function chip(val, label, tone){
+      return '<button type="button" class="chip ' + tone + '" data-tag-key="' + esc(tagKey) + '" data-tag-val="' + esc(val) +
         '" aria-label="' + esc(val) + '" aria-pressed="' + (selectedArr.indexOf(val) > -1) + '">' + esc(label) + '</button>';
     }
     var html = groups.map(function(g){
       return '<h3>' + g[0] + '</h3>' + g[1].map(function(p){
-        return '<div class="pair">' + chip(p[0], p[0]) + chip(p[1], p[1]) + '</div>';
+        return '<div class="pair">' + chip(p[0], p[0], "pos") + chip(p[1], p[1], "neg") + '</div>';
       }).join("");
     }).join("");
     if(tagKey !== "personality"){
       html += '<h3>Grammar</h3>' + GRAMMAR_TOPICS.map(function(t){
         var low = t.toLowerCase();
-        return '<div class="pair gram"><span>' + t + '</span>' + chip("Good in " + low, "Good") + chip("Weak in " + low, "Weak") + '</div>';
+        return '<div class="pair gram"><span>' + t + '</span>' + chip("Good in " + low, "Good", "pos") + chip("Weak in " + low, "Weak", "neg") + '</div>';
       }).join("");
     }
     el.innerHTML = html;
@@ -2412,7 +2494,7 @@ a.ic { text-decoration: none; }
       initial: (n.initialScores && typeof n.initialScores === "object") ? cloneData(n.initialScores) : {},
       final: (n.finalScores && typeof n.finalScores === "object") ? cloneData(n.finalScores) : {}
     };
-    $("n3t").textContent = "Notes: " + s.name;
+    $("n3t").textContent = "Assessments: " + s.name;
     $("n3i").value = n.info || "";
     $("n3g").value = n.initial || "";
     $("n3b").value = n.final || "";
@@ -2471,7 +2553,120 @@ a.ic { text-decoration: none; }
     [].forEach.call(document.querySelectorAll("#fd input"), function(inp){
       inp.checked = !!(s && (s.days || []).indexOf(inp.value) > -1);
     });
+    groupEdit = null;
+    pickedGroup = (s && s.group) || "";
+    showGroupFields(false);
+    $("fg").readOnly = false;
+    $("fnl").textContent = "Student names";
+    $("sv").textContent = "Save student";
+    previewGroup();
     $("dlg").showModal();
+  }
+
+  var pickedGroup = "", groupEdit = null;
+
+  function formValues(){
+    return {
+      level: $("fl2").value,
+      time: $("ft").value || "17:00",
+      days: [].filter.call(document.querySelectorAll("#fd input"), function(i){ return i.checked; }).map(function(i){ return i.value; }),
+      zoom: $("fz").value.trim()
+    };
+  }
+  function typedNames(){
+    return $("fn").value.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function groupMates(key){
+    var k = key.trim().toLowerCase();
+    return k ? active().filter(function(s){ return String(s.group || "").toLowerCase() === k; }) : [];
+  }
+  // Show the students' names in the Group field, including the one being added or edited
+  function previewGroup(){
+    if(pickedGroup === null) return;   // the user cleared the field: no group
+    var typed = typedNames();
+    var mates = groupMates(pickedGroup).filter(function(s){ return !editing || s.id !== editing.id; });
+    if(!pickedGroup && (editing || typed.length < 2)){ $("fg").value = ""; return; }
+    if(pickedGroup && !mates.length && !(editing && editing.group === pickedGroup)) return;
+    $("fg").value = joinNames(mates.concat(typed.map(function(n){ return {name: n}; })));
+  }
+  function previewEditedGroup(){
+    $("fg").value = joinNames(typedNames().map(function(n){ return {name: n}; }));
+  }
+  $("fn").addEventListener("input", function(){ if(groupEdit) previewEditedGroup(); else previewGroup(); });
+  $("fg").addEventListener("input", function(){
+    var value = this.value.trim();
+    var mates = groupMates(value);
+    pickedGroup = value ? (mates.length ? mates[0].group : value) : null;
+    if(!mates.length) return;
+    if(!editing){
+      var m = mates[0], z = mates.filter(function(s){ return s.zoom; })[0];
+      $("fl2").value = m.level;
+      $("ft").value = m.time;
+      $("fz").value = z ? z.zoom : "";
+      [].forEach.call(document.querySelectorAll("#fd input"), function(inp){
+        inp.checked = (m.days || []).indexOf(inp.value) > -1;
+      });
+    }
+    previewGroup();
+  });
+
+  function showGroupFields(isGroup){
+    [$("fg"), document.querySelector('label[for="fg"]'), $("fr").parentNode].forEach(function(el){ el.hidden = isGroup; });
+  }
+  function openGroupForm(key){
+    var members = active().filter(function(s){ return s.group === key; })
+      .sort(function(a, b){ return a.name.localeCompare(b.name); });
+    if(!members.length) return;
+    openForm(members[0]);
+    editing = null;
+    showGroupFields(true);
+    $("dt").textContent = "Edit group";
+    $("sv").textContent = "Save group";
+    $("fn").value = members.map(function(s){ return s.name; }).join("\n");
+    var z = members.filter(function(s){ return s.zoom; })[0];
+    $("fz").value = z ? z.zoom : "";
+    groupEdit = {key: key, ids: members.map(function(s){ return s.id; }), start: formValues()};
+    $("fg").hidden = document.querySelector('label[for="fg"]').hidden = false;
+    $("fg").readOnly = true;
+    $("fnl").textContent = "Student names (one per line, add a line for a new student)";
+    previewEditedGroup();
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-ge]");
+    if(b) openGroupForm(b.getAttribute("data-ge"));
+  });
+
+  // Only the details that were changed are copied to every student in the group
+  function saveGroup(names, now, zoom){
+    var members = groupEdit.ids.map(function(id){
+      return students.find(function(x){ return x.id === id; });
+    }).filter(Boolean);
+    if(names.length < members.length){ $("err").textContent = "To remove a student, use the Remove button next to their name."; return; }
+    // Match unchanged names first, so a new name can go on any line
+    var left = names.slice(), newName = {};
+    members.forEach(function(s){
+      var i = left.indexOf(s.name);
+      if(i > -1){ newName[s.id] = s.name; left.splice(i, 1); }
+    });
+    var renamed = members.filter(function(s){ return !(s.id in newName); });
+    // Renaming and adding together is ambiguous and could move records to the wrong student
+    if(renamed.length && names.length > members.length){ $("err").textContent = "Save the name change first, then add the new student."; return; }
+    renamed.forEach(function(s){ newName[s.id] = left.shift(); });
+    members.forEach(function(s){
+      var c = cloneData(s);
+      c.name = newName[s.id];
+      ["level", "time", "days", "zoom"].forEach(function(f){
+        if(JSON.stringify(now[f]) !== JSON.stringify(groupEdit.start[f])) c[f] = f === "zoom" ? zoom : now[f];
+      });
+      save(c, true);
+    });
+    left.forEach(function(name, k){
+      save({id: "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e4) + "_" + k, name: name, group: groupEdit.key,
+        level: now.level, time: now.time, days: now.days, zoom: zoom, total: 8, reg: iso(new Date())}, true);
+    });
+    syncGroupName(groupEdit.key);
+    render();
+    $("dlg").close();
   }
 
   function setTab(n){
@@ -2793,13 +2988,17 @@ a.ic { text-decoration: none; }
     if(!days.length){ $("err").textContent = "Select at least one class day."; return; }
     var zoom = cleanLink($("fz").value);
     if(zoom === null){ $("err").textContent = "Enter a Zoom link that starts with http or https."; return; }
+    if(groupEdit){ saveGroup(names, formValues(), zoom); return; }
     var baseObj = editing ? cloneData(editing) : {id: "", att: {}, sessions: {}, sessDates: {}, notes: {info: "", personality: [], initial: "", initialTags: [], initialScores: {}, final: "", finalTags: [], finalScores: {}}};
     baseObj.level = $("fl2").value;
     baseObj.time = $("ft").value || "17:00";
     baseObj.days = days;
     baseObj.total = editing ? (editing.total || 8) : 8;
     baseObj.reg = $("fr").value || iso(new Date());
-    baseObj.group = $("fg").value.trim();
+    var typedGroup = $("fg").value.trim();
+    var groupKey = !typedGroup ? "" : (pickedGroup || typedGroup);
+    var oldGroup = editing ? editing.group : "";
+    baseObj.group = groupKey;
     baseObj.zoom = zoom;
     if(editing){
       baseObj.name = names[0];
@@ -2812,6 +3011,8 @@ a.ic { text-decoration: none; }
         save(c, k < names.length - 1);
       });
     }
+    syncGroupName(groupKey);
+    if(oldGroup !== groupKey) syncGroupName(oldGroup);
     $("dlg").close();
   };
 
@@ -3332,7 +3533,7 @@ a.ic { text-decoration: none; }
 <script>
 (function(){
   var D = {};
-  `TRUSTED ENGLISH TRAINERS=مدربو لغة إنجليزية موثوقون|Class register=سجل الحصص|Connecting…=جارٍ الاتصال…|Level=المستوى|Levels=المستويات|Add students=إضافة طلاب|Today's sessions=حصص اليوم|Schedule=الجدول|Calendar=التقويم|Show students not scheduled this day=عرض الطلاب غير المجدولين في هذا اليوم|Passed students=الطلاب الناجحون|Passed=ناجح|Repeated the level=أعاد المستوى|Left without completing=انسحب دون إكمال|Student names=أسماء الطلاب|Group=المجموعة|Class time=موعد الحصة|Class days=أيام الحصص|Registration date=تاريخ التسجيل|Cancel=إلغاء|Save student=حفظ الطالب|Notes=الملاحظات|Personal information & personality=المعلومات الشخصية وسمات الشخصية|Initial assessment=التقييم الأولي|Final assessment=التقييم النهائي|Save notes=حفظ الملاحظات|Done=تم|Language feedback=التغذية الراجعة اللغوية|⛶ Maximize=⛶ تكبير|Save and close=حفظ وإغلاق|Left=يسار|Center=توسيط|Right=يمين|Clear format=مسح التنسيق|Size=الحجم|Small=صغير|Normal=عادي|Medium=متوسط|Large=كبير|Extra large=كبير جدًا|Color=اللون|Highlight=تظليل|Cloud sync status=حالة المزامنة|Date=التاريخ|Filter by group=تصفية حسب المجموعة|Search by name=البحث بالاسم|Filter by level=تصفية حسب المستوى|Switch to dark mode=التبديل إلى الوضع الداكن|Switch to light mode=التبديل إلى الوضع الفاتح|Toggle light/dark mode=تبديل الوضع الفاتح أو الداكن|One name per line=اسم واحد في كل سطر|For example: Evening A1.1 group=مثال: مجموعة A1.1 المسائية|Generate comment=إنشاء تعليق|Generate personality comment=إنشاء تعليق عن الشخصية|Generate initial comment=إنشاء تعليق التقييم الأولي|Generate final comment=إنشاء تعليق التقييم النهائي|Student personality traits=سمات شخصية الطالب|Write personal notes, interests, background…=اكتب الملاحظات الشخصية والاهتمامات والخلفية…|Initial assessment options=خيارات التقييم الأولي|Write initial assessment notes…=اكتب ملاحظات التقييم الأولي…|Final assessment options=خيارات التقييم النهائي|Write final assessment notes…=اكتب ملاحظات التقييم النهائي…|Writing tools=أدوات الكتابة|Bold=غامق|Italic=مائل|Underline=تسطير|Strikethrough=يتوسطه خط|Numbered list=قائمة مرقمة|Bullet list=قائمة نقطية|Decrease indent=تقليل المسافة البادئة|Increase indent=زيادة المسافة البادئة|Align left=محاذاة إلى اليسار|Align center=توسيط|Align right=محاذاة إلى اليمين|Undo=تراجع|Redo=إعادة|Clear formatting=مسح التنسيق|Text size=حجم الخط
+  `Student names (one per line, add a line for a new student)=أسماء الطلاب (اسم في كل سطر، أضف سطرًا لطالب جديد)|To remove a student, use the Remove button next to their name.=لحذف طالب، استخدم زر الحذف بجوار اسمه.|Save the name change first, then add the new student.=احفظ تغيير الاسم أولًا، ثم أضف الطالب الجديد.|Edit group=تعديل المجموعة|Save group=حفظ المجموعة|Expand all=توسيع الكل|Collapse all=طي الكل|Assessments=التقييمات|Save assessments=حفظ التقييمات|Text color=لون النص|No color=بدون لون|✓ link added=✓ تمت إضافة الرابط|TRUSTED ENGLISH TRAINERS=مدربو لغة إنجليزية موثوقون|Class register=سجل الحصص|Connecting…=جارٍ الاتصال…|Level=المستوى|Levels=المستويات|Add students=إضافة طلاب|Today's sessions=حصص اليوم|Schedule=الجدول|Calendar=التقويم|Show students not scheduled this day=عرض الطلاب غير المجدولين في هذا اليوم|Passed students=الطلاب الناجحون|Passed=ناجح|Repeated the level=أعاد المستوى|Left without completing=انسحب دون إكمال|Student names=أسماء الطلاب|Group=المجموعة|Class time=موعد الحصة|Class days=أيام الحصص|Registration date=تاريخ التسجيل|Cancel=إلغاء|Save student=حفظ الطالب|Notes=الملاحظات|Personal information & personality=المعلومات الشخصية وسمات الشخصية|Initial assessment=التقييم الأولي|Final assessment=التقييم النهائي|Save notes=حفظ الملاحظات|Done=تم|Language feedback=التغذية الراجعة اللغوية|⛶ Maximize=⛶ تكبير|Save and close=حفظ وإغلاق|Left=يسار|Center=توسيط|Right=يمين|Clear format=مسح التنسيق|Size=الحجم|Small=صغير|Normal=عادي|Medium=متوسط|Large=كبير|Extra large=كبير جدًا|Color=اللون|Highlight=تظليل|Cloud sync status=حالة المزامنة|Date=التاريخ|Filter by group=تصفية حسب المجموعة|Search by name=البحث بالاسم|Filter by level=تصفية حسب المستوى|Switch to dark mode=التبديل إلى الوضع الداكن|Switch to light mode=التبديل إلى الوضع الفاتح|Toggle light/dark mode=تبديل الوضع الفاتح أو الداكن|One name per line=اسم واحد في كل سطر|For example: Evening A1.1 group=مثال: مجموعة A1.1 المسائية|Generate comment=إنشاء تعليق|Generate personality comment=إنشاء تعليق عن الشخصية|Generate initial comment=إنشاء تعليق التقييم الأولي|Generate final comment=إنشاء تعليق التقييم النهائي|Student personality traits=سمات شخصية الطالب|Write personal notes, interests, background…=اكتب الملاحظات الشخصية والاهتمامات والخلفية…|Initial assessment options=خيارات التقييم الأولي|Write initial assessment notes…=اكتب ملاحظات التقييم الأولي…|Final assessment options=خيارات التقييم النهائي|Write final assessment notes…=اكتب ملاحظات التقييم النهائي…|Writing tools=أدوات الكتابة|Bold=غامق|Italic=مائل|Underline=تسطير|Strikethrough=يتوسطه خط|Numbered list=قائمة مرقمة|Bullet list=قائمة نقطية|Decrease indent=تقليل المسافة البادئة|Increase indent=زيادة المسافة البادئة|Align left=محاذاة إلى اليسار|Align center=توسيط|Align right=محاذاة إلى اليمين|Undo=تراجع|Redo=إعادة|Clear formatting=مسح التنسيق|Text size=حجم الخط
 Social style=الأسلوب الاجتماعي|Confident=واثق|Shy=خجول|Talkative=كثير المشاركة|Quiet=هادئ|Friendly=ودود|Distant=متحفظ|Cooperative=متعاون|Uncooperative=غير متعاون|Good listener=حسن الاستماع|Often interrupts=يقاطع كثيرًا|Learning attitude=الموقف من التعلم|Motivated=متحمس|Unmotivated=ضعيف الدافعية|Focused=مركّز|Distracted=مشتت الانتباه|Curious=محب للاستطلاع|Indifferent=غير مهتم|Hardworking=مجتهد|Passive=سلبي|Organized=منظم|Disorganized=غير منظم|Punctual=ملتزم بالمواعيد|Often late=كثير التأخر|Independent=مستقل|Needs guidance=يحتاج إلى توجيه|Accepts feedback=يتقبل الملاحظات|Sensitive to feedback=يتأثر بالملاحظات|Calm=متزن|Anxious=قلق
 Skills=المهارات|Strong listening=استماع قوي|Weak listening=استماع ضعيف|Confident speaker=يتحدث بثقة|Hesitant speaker=يتردد في التحدث|Good speaking=محادثة جيدة|Needs speaking practice=يحتاج إلى التدرب على المحادثة|Good vocabulary=حصيلة مفردات جيدة|Limited vocabulary=مفردات محدودة|Accurate grammar=قواعد سليمة|Frequent grammar errors=أخطاء نحوية متكررة|Good pronunciation=نطق جيد|Weak pronunciation=نطق ضعيف|Reads well=يقرأ جيدًا|Struggles with reading=يجد صعوبة في القراءة|Fast learner=سريع التعلم|Slow learner=يحتاج إلى وقت أطول للتعلم|Progress=التقدم|Ready for next level=جاهز للمستوى التالي|Recommend repeating=يوصى بإعادة المستوى|Strong improvement=تحسن ملحوظ|Little improvement=تحسن محدود|More fluent=أكثر طلاقة|Still hesitant=لا يزال مترددًا|Improved vocabulary=تحسنت مفرداته|Vocabulary needs work=المفردات تحتاج إلى تطوير|Better grammar accuracy=دقة أفضل في القواعد|Grammar needs work=القواعد تحتاج إلى تطوير|Improved listening=تحسن الاستماع|Listening needs work=الاستماع يحتاج إلى تطوير|Improved pronunciation=تحسن النطق|Pronunciation needs work=النطق يحتاج إلى تطوير|Lacks confidence=تنقصه الثقة|Well practised=متدرب جيدًا|Needs more practice=يحتاج إلى مزيد من التدريب|Consistent attendance=حضور منتظم|Irregular attendance=حضور غير منتظم
 Grammar=القواعد|Present simple=المضارع البسيط|Present continuous=المضارع المستمر|Present perfect=المضارع التام|Past simple=الماضي البسيط|Future forms=صيغ المستقبل|Questions and negatives=الاستفهام والنفي|Subject–verb agreement=تطابق الفعل والفاعل|Articles=أدوات التعريف والتنكير|Prepositions=حروف الجر|Countable and uncountable=المعدود وغير المعدود|Gerunds and infinitives=المصدر وصيغة اسم الفعل|Word order=ترتيب الكلمات|Good=جيد|Weak=ضعيف|Pace and flow=السرعة والانسيابية|Pronunciation=النطق|Use of Vocabulary=استخدام المفردات|Grammatical accuracy=الدقة النحوية|Coherence=الترابط|Confidence=الثقة|Participation=المشاركة
@@ -3343,10 +3544,10 @@ Sunday=الأحد|Monday=الاثنين|Tuesday=الثلاثاء|Wednesday=ال�
   var RULES = [
     [/(\d+) sessions? left/g, "الحصص المتبقية: $1"], [/^(\d+) students?$/, "عدد الطلاب: $1"],
     [/Attended (\d+), absent (\d+) of (\d+) paid/g, "الحضور: $1، الغياب: $2، من $3 حصص مدفوعة"],
-    [/^Registered /, "تاريخ التسجيل: "], [/^(Active|Passed|Repeated the level|Left without completing) · /, function(m, k){ return D[k] + " · "; }], [/ · Registered /, " · تاريخ التسجيل: "], [/^Notes: /, "ملاحظات: "], [/^Language feedback: /, "التغذية الراجعة اللغوية: "],
+    [/^Registered /, "تاريخ التسجيل: "], [/^(Active|Passed|Repeated the level|Left without completing) · /, function(m, k){ return D[k] + " · "; }], [/ · Registered /, " · تاريخ التسجيل: "], [/^Assessments: /, "التقييمات: "], [/^Language feedback: /, "التغذية الراجعة اللغوية: "],
     [/^Session (\d+)/, "الحصة $1"], [/^Open (\S+) link$/, "فتح رابط المستوى $1"], [/^Add a link for (\S+)$/, "إضافة رابط للمستوى $1"],
     [/^Paste the (\S+) link$/, "الصق رابط المستوى $1"], [/^Link for (\S+)$/, "رابط المستوى $1"],
-    [/^Notes for (.*?)( \(has notes\))?$/, "ملاحظات $1"], [/^Language feedback for (.*?)( \(has feedback\))?$/, "التغذية الراجعة اللغوية لـ $1"],
+    [/^Assessments for (.*?)( \(has assessments\))?$/, "تقييمات $1"], [/^Language feedback for (.*?)( \(has feedback\))?$/, "التغذية الراجعة اللغوية لـ $1"],
     [/^عدد الطلاب: (\d+) في/, "عدد الطلاب: $1 في"], [/(\d+) student\(s\) in (.+?)\. Click the .+ stat icon to show or hide\./, function(m, n, t){ return "عدد الطلاب في قسم «" + (D[t] || t) + "»: " + n + ". انقر على أيقونة القسم لإظهاره أو إخفائه."; }],
     [/^No classes scheduled on /, "لا توجد حصص مجدولة في "],
     [new RegExp("\\b" + DATE + "\\b", "g"), function(m){ return D[m]; }],

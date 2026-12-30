@@ -776,7 +776,7 @@ a.ic { text-decoration: none; }
 #pt_dlg #pt_f>.acts{position:sticky;bottom:-22px;background:var(--surface);padding:10px 0}
 </style>
 </head>
-<body>
+<body class="locked">
 <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
   <nav class="topnav" data-noi18n aria-label="Pages">
     <a href="#register" id="navHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="en">Class register</span><span class="ar" lang="ar">سجل الحصص</span></a>
@@ -1011,7 +1011,7 @@ a.ic { text-decoration: none; }
   </div>
 </dialog>
 
-<script>
+<script type="text/plain" data-app>
 (function(){
   "use strict";
 
@@ -3754,22 +3754,10 @@ a.ic { text-decoration: none; }
   setSyncState("synced", "Saved locally");
   render();
 
-  if(!students.length){
-    var demo = [
-      {id: "d1", name: "Sarah", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
-      {id: "d2", name: "Shahd", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
-      {id: "d3", name: "Karim", level: "B2.3", time: "17:00", days: ["Sat", "Mon", "Wed"], group: "Evening B2.3", reg: iso(new Date())},
-      {id: "d4", name: "Omar", level: "A2.1", time: "17:30", days: ["Sat", "Mon", "Wed"], group: "", reg: iso(new Date())},
-      {id: "d5", name: "Layla", level: "A2.1", time: "18:00", days: ["Sat", "Mon", "Wed"], group: "", reg: iso(new Date())}
-    ];
-    demo.forEach(function(d){ students.push(normalizeStudent(d)); });
-    lsSet();
-    render();
-  }
 })();
 </script>
 <style>[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}[dir=rtl] .lv-item summary{padding:12px 4px 12px 48px}[dir=rtl] .lv-item>.ic{right:auto;left:2px}[dir=rtl] input[type=url]{direction:ltr}</style>
-<script>
+<script type="text/plain" data-app>
 (function(){
   var D = {};
   `Student names (one per line, add a line for a new student)=أسماء الطلاب (اسم في كل سطر، أضف سطرًا لطالب جديد)|To remove a student, use the Remove button next to their name.=لحذف طالب، استخدم زر الحذف بجوار اسمه.|Save the name change first, then add the new student.=احفظ تغيير الاسم أولًا، ثم أضف الطالب الجديد.|Edit group=تعديل المجموعة|Save group=حفظ المجموعة|Expand all=توسيع الكل|Collapse all=طي الكل|Assessments=التقييمات|Save assessments=حفظ التقييمات|Text color=لون النص|No color=بدون لون|✓ link added=✓ تمت إضافة الرابط|TRUSTED ENGLISH TRAINERS=مدربو لغة إنجليزية موثوقون|Class register=سجل الحصص|Connecting…=جارٍ الاتصال…|Level=المستوى|Levels=المستويات|Add students=إضافة طلاب|Today's sessions=حصص اليوم|Schedule=الجدول|Calendar=التقويم|Show students not scheduled this day=عرض الطلاب غير المجدولين في هذا اليوم|Passed students=الطلاب الناجحون|Passed=ناجح|Repeated the level=أعاد المستوى|Left without completing=انسحب دون إكمال|Student names=أسماء الطلاب|Group=المجموعة|Class time=موعد الحصة|Class days=أيام الحصص|Registration date=تاريخ التسجيل|Cancel=إلغاء|Save student=حفظ الطالب|Notes=الملاحظات|Personal information & personality=المعلومات الشخصية وسمات الشخصية|Initial assessment=التقييم الأولي|Final assessment=التقييم النهائي|Save notes=حفظ الملاحظات|Done=تم|Language feedback=التغذية الراجعة اللغوية|⛶ Maximize=⛶ تكبير|Save and close=حفظ وإغلاق|Left=يسار|Center=توسيط|Right=يمين|Clear format=مسح التنسيق|Size=الحجم|Small=صغير|Normal=عادي|Medium=متوسط|Large=كبير|Extra large=كبير جدًا|Color=اللون|Highlight=تظليل|Cloud sync status=حالة المزامنة|Date=التاريخ|Filter by group=تصفية حسب المجموعة|Search by name=البحث بالاسم|Filter by level=تصفية حسب المستوى|Switch to dark mode=التبديل إلى الوضع الداكن|Switch to light mode=التبديل إلى الوضع الفاتح|Toggle light/dark mode=تبديل الوضع الفاتح أو الداكن|One name per line=اسم واحد في كل سطر|For example: Evening A1.1 group=مثال: مجموعة A1.1 المسائية|Generate comment=إنشاء تعليق|Generate personality comment=إنشاء تعليق عن الشخصية|Generate initial comment=إنشاء تعليق التقييم الأولي|Generate final comment=إنشاء تعليق التقييم النهائي|Student personality traits=سمات شخصية الطالب|Write personal notes, interests, background…=اكتب الملاحظات الشخصية والاهتمامات والخلفية…|Initial assessment options=خيارات التقييم الأولي|Write initial assessment notes…=اكتب ملاحظات التقييم الأولي…|Final assessment options=خيارات التقييم النهائي|Write final assessment notes…=اكتب ملاحظات التقييم النهائي…|Writing tools=أدوات الكتابة|Bold=غامق|Italic=مائل|Underline=تسطير|Strikethrough=يتوسطه خط|Numbered list=قائمة مرقمة|Bullet list=قائمة نقطية|Decrease indent=تقليل المسافة البادئة|Increase indent=زيادة المسافة البادئة|Align left=محاذاة إلى اليسار|Align center=توسيط|Align right=محاذاة إلى اليمين|Undo=تراجع|Redo=إعادة|Clear formatting=مسح التنسيق|Text size=حجم الخط
@@ -3856,7 +3844,7 @@ Sunday=الأحد|Monday=الاثنين|Tuesday=الثلاثاء|Wednesday=ال�
   try{ if(localStorage.getItem("acad_lang") === "ar") setLang(true); }catch(e){}
 })();
 </script>
-<script>
+<script type="text/plain" data-app>
 (function(){
 "use strict";
 var $=function(i){return document.getElementById("pt_"+i)},KEY="acad_placements",LEN=15;
@@ -4124,7 +4112,7 @@ bell();check();setInterval(check,5000);
 render();
 })();
 </script>
-<script>
+<script type="text/plain" data-app>
 (function(){
   var home=document.querySelector("main:not(#ptMain)"),pt=document.getElementById("ptMain");
   var title=document.title;
@@ -4139,6 +4127,177 @@ render();
   }
   window.addEventListener("hashchange",show);
   show();
+})();
+</script>
+<style>
+body.locked > :not(#authGate):not(script){display:none!important}
+#authGate{display:none;max-width:380px;margin:8vh auto;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-bottom:5px solid var(--gold)}
+body.locked #authGate{display:block}
+#authGate input,#authGate button,#authGate pre{display:block;width:100%;margin-top:10px;padding:11px;border-radius:8px;border:1px solid var(--line);font:inherit;background:var(--bg);color:var(--ink)}
+#authGate button{background:var(--teal);color:var(--teal-ink);cursor:pointer}
+#authGate pre{font-size:11px;overflow:auto;user-select:all}
+#authGate [hidden]{display:none}
+#acct{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px;font-size:13px;color:var(--mute);position:relative;z-index:1}
+</style>
+<div id="authGate" data-noi18n>
+  <h2>Trusted English Trainers</h2>
+  <p id="authMsg" role="status">Loading…</p>
+  <div id="authForm" hidden>
+    <button type="button" id="gBtn">Sign in with Google</button>
+    <input id="aEmail" type="email" placeholder="Email" autocomplete="username">
+    <input id="aPass" type="password" placeholder="Password" autocomplete="current-password">
+    <button type="button" id="eBtn">Sign in with email</button>
+  </div>
+  <div id="authExtra"></div>
+</div>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.5.1/";
+const $=id=>document.getElementById(id);
+const msg=t=>{$("authMsg").textContent=t};
+function btn(text,fn){const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=fn;$("authExtra").appendChild(b);return b}
+(async()=>{
+let A,F,app;
+try{
+  const [core,a,f]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+  A=a;F=f;
+  app=core.initializeApp({apiKey:"AIzaSyANZT2kuncc7y5pztg3qJa_94ahXJErPEU",authDomain:"tet-class-register.firebaseapp.com",projectId:"tet-class-register",storageBucket:"tet-class-register.firebasestorage.app",messagingSenderId:"802518030275",appId:"1:802518030275:web:2785ee24ac3455b31fcf76"});
+}catch(e){msg("Could not reach the sign-in service. Check your internet connection and reload.");return}
+const auth=A.getAuth(app);
+let db;
+try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+const WS=["registers","trusted_english_trainers_teacher"];
+const col=F.collection(db,...WS,"students");
+const appDoc=F.doc(db,...WS,"meta","app_data");
+const zoneDoc=F.doc(db,...WS,"meta","clock_settings");
+const S="acad_students",P="acad_placements",L="acad_level_links",Z="acad_zone",FLAG="tet_synced";
+const rawSet=Storage.prototype.setItem;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const stable=v=>Array.isArray(v)?"["+v.map(stable).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+stable(v[k])).join(",")+"}":JSON.stringify(v);
+const byId=list=>Object.fromEntries((list||[]).filter(x=>x&&x.id).map(x=>[String(x.id),x]));
+const strings=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,stable(v)]));
+const parsed=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,JSON.parse(v)]));
+/* what this page last loaded or saved: only its own changes are sent */
+const mine={};
+let failed=false,started=false;
+function status(t){const s=$("acctState");if(s)s.textContent=t}
+function track(promise){
+  status("Saving…");
+  promise.then(()=>{if(!failed)status("Saved to cloud")}).catch(()=>{failed=true;status("⚠ Not saved to cloud. Do not sign out; reload and check.")});
+}
+function push(key,text){
+  try{
+    const val=JSON.parse(text);
+    if(key===Z){track(F.setDoc(zoneDoc,{n:String(val.n||""),tz:String(val.tz||"")},{merge:true}));return}
+    const now=key===L?val:byId(val),next=strings(now),prev=mine[key]||{};
+    const changed=Object.keys(next).filter(k=>next[k]!==prev[k]),gone=Object.keys(prev).filter(k=>!(k in next));
+    mine[key]=next;
+    if(!changed.length&&!gone.length)return;
+    if(key===S){
+      changed.forEach(id=>track(F.setDoc(F.doc(col,id),JSON.parse(JSON.stringify(now[id])))));
+      gone.forEach(id=>track(F.deleteDoc(F.doc(col,id))));
+    }else{
+      const part={};
+      changed.forEach(k=>part[k]=next[k]);
+      gone.forEach(k=>part[k]=F.deleteField());
+      track(F.setDoc(appDoc,{[key]:part},{merge:true}));
+    }
+  }catch(e){failed=true;status("⚠ Not saved to cloud.")}
+}
+async function load(server){
+  const many=server?F.getDocsFromServer:F.getDocs,one=server?F.getDocFromServer:F.getDoc;
+  const snap=await many(col),a=await one(appDoc),z=await one(zoneDoc);
+  const students={};
+  snap.forEach(d=>students[d.id]=Object.assign({},d.data(),{id:d.id}));
+  const data=a.exists()?a.data():{};
+  return{students,placements:parsed(data[P]),links:parsed(data[L]),zone:z.exists()?z.data():null};
+}
+const DEMO={d1:"Sarah",d2:"Shahd",d3:"Karim",d4:"Omar",d5:"Layla",demo_rawan:"Razan",demo_s3:"Omar Khalil"};
+const localStudents=()=>read(S,[]).filter(s=>s&&DEMO[s.id]!==s.name);
+function apply(d){
+  rawSet.call(localStorage,S,JSON.stringify(Object.values(d.students)));
+  rawSet.call(localStorage,P,JSON.stringify(Object.values(d.placements)));
+  rawSet.call(localStorage,L,JSON.stringify(d.links));
+  if(d.zone&&d.zone.tz)rawSet.call(localStorage,Z,JSON.stringify({n:d.zone.n,tz:d.zone.tz}));
+  mine[S]=strings(d.students);mine[P]=strings(d.placements);mine[L]=strings(d.links);
+}
+function backup(){
+  const out={};[S,P,L,Z].forEach(k=>out[k]=localStorage.getItem(k));
+  const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));
+  l.download="register-backup.json";document.body.appendChild(l);l.click();l.remove();
+}
+function start(user){
+  Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===localStorage&&[S,P,L,Z].includes(k))push(k,String(v))};
+  started=true;
+  document.body.classList.remove("locked");
+  document.querySelectorAll("script[data-app]").forEach(old=>{const s=document.createElement("script");s.textContent=old.textContent;document.body.appendChild(s)});
+  const bar=document.createElement("div");bar.id="acct";bar.setAttribute("data-noi18n","");
+  const who=document.createElement("span");who.textContent=user.email;
+  const st=document.createElement("span");st.id="acctState";st.textContent="Synced";
+  const out=document.createElement("button");out.type="button";out.className="btn sm ghost";out.textContent="Sign out";out.onclick=signOut;
+  bar.append(who,st,out);document.body.appendChild(bar);
+  watch();
+}
+async function signOut(){
+  const sent=await Promise.race([F.waitForPendingWrites(db).then(()=>true),new Promise(r=>setTimeout(r,6000,false))]);
+  if(!sent||failed){status("⚠ Some changes are not in the cloud yet. Connect to the internet and reload before signing out.");return}
+  started=false;
+  [S,P,L,FLAG,"acad_pt_alerts"].forEach(k=>localStorage.removeItem(k));
+  await A.signOut(auth);
+  try{await F.terminate(db);await F.clearIndexedDbPersistence(db)}catch(e){}
+  location.reload();
+}
+/* reload when another device changes something, once nothing is being edited */
+function watch(){
+  let stale=false;
+  const differs=(key,obj)=>stable(strings(obj))!==stable(mine[key]||{});
+  const fresh=s=>!s.metadata.hasPendingWrites&&!s.metadata.fromCache;
+  F.onSnapshot(col,s=>{if(!fresh(s))return;const o={};s.forEach(d=>o[d.id]=Object.assign({},d.data(),{id:d.id}));if(differs(S,o))stale=true});
+  F.onSnapshot(appDoc,s=>{if(!fresh(s))return;const d=s.data()||{};if(differs(P,parsed(d[P]))||differs(L,parsed(d[L])))stale=true});
+  setInterval(()=>{if(stale&&started&&!failed&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))location.reload()},3000);
+}
+async function open(user){
+  $("authForm").hidden=true;$("authExtra").textContent="";msg("Loading your records…");
+  const first=localStorage.getItem(FLAG)!==user.uid;
+  try{
+    let cloud;
+    try{cloud=await load(true)}
+    catch(e){if(e.code==="permission-denied"||first)throw e;cloud=await load(false)}
+    const mineS=byId(localStudents()),mineP=byId(read(P,[])),mineL=read(L,{});
+    const count=Object.keys(mineS).length+Object.keys(mineP).length+Object.keys(mineL).length;
+    const go=()=>{apply(cloud);rawSet.call(localStorage,FLAG,user.uid);start(user)};
+    if(!first||!count){go();return}
+    msg("This device has "+Object.keys(mineS).length+" students and "+Object.keys(mineP).length+" placement tests. The database has "+Object.keys(cloud.students).length+" students. They will be combined; where both have the same record, this device's copy is kept. Download a backup first.");
+    btn("Download backup of this device",backup);
+    btn("Combine and continue",()=>{
+      $("authExtra").textContent="";
+      const merged={students:{...cloud.students,...mineS},placements:{...cloud.placements,...mineP},links:{...cloud.links,...mineL},zone:read(Z,null)||cloud.zone};
+      mine[S]=strings(cloud.students);mine[P]=strings(cloud.placements);mine[L]=strings(cloud.links);
+      push(S,JSON.stringify(Object.values(merged.students)));
+      push(P,JSON.stringify(Object.values(merged.placements)));
+      push(L,JSON.stringify(merged.links));
+      if(merged.zone&&merged.zone.tz)push(Z,JSON.stringify(merged.zone));
+      apply(merged);rawSet.call(localStorage,FLAG,user.uid);start(user);
+      track(F.waitForPendingWrites(db));
+    });
+    btn("Cancel",()=>A.signOut(auth));
+  }catch(e){
+    if(e.code==="permission-denied"){
+      msg("Signed in as "+user.email+", but this account does not have access yet. Your User UID is below.");
+      const p=document.createElement("pre");p.textContent=user.uid;$("authExtra").appendChild(p);
+    }else msg("Could not load your records. Check your internet connection and try again.");
+    btn("Try again",()=>open(user));
+    btn("Use another account",()=>A.signOut(auth));
+  }
+}
+const fail=e=>{msg(e.code==="auth/unauthorized-domain"?"This website is not in Firebase's Authorized domains yet.":e.code==="auth/popup-blocked"?"Allow pop-ups for this site, then try again.":"Sign-in failed ("+(e.code||e.message)+").")};
+$("gBtn").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(fail);
+$("eBtn").onclick=()=>A.signInWithEmailAndPassword(auth,$("aEmail").value.trim(),$("aPass").value).catch(fail);
+$("aPass").onkeydown=e=>{if(e.key==="Enter")$("eBtn").click()};
+A.onAuthStateChanged(auth,user=>{
+  if(started){if(!user)location.reload();return}
+  if(user)open(user);
+  else{msg("Please sign in.");$("authExtra").textContent="";$("authForm").hidden=false}
+});
 })();
 </script>
 </body>

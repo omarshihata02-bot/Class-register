@@ -727,6 +727,23 @@ a.ic { text-decoration: none; }
   background: linear-gradient(135deg, transparent 50%, var(--mute) 50% 58%, transparent 58% 70%, var(--mute) 70% 78%, transparent 78%); }
 [dir="rtl"] .fb-rs[data-rs="xy"] { cursor: nesw-resize; transform: scaleX(-1); }
 
+/* Boxes end right under the last line; a box dragged taller keeps that height */
+#dlg4 .fb-pts > .fb-field[open] { height: auto; }
+#dlg4 .fb-field[open] .fb-ed { height: auto; min-height: calc(var(--h, 0px) - 50px); padding-bottom: 4px; }
+#dlg4 .fb-rs[data-rs="x"] { inset-inline-end: -10px; }
+#dlg4 .fb-rs[data-rs="y"] { bottom: -11px; }
+#dlg4 .fb-rs[data-rs="xy"] { width: 16px; height: 16px; }
+#dlg4 .fb-ed, #dlg4 .fb-ed * { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; }
+
+/* Passed / repeated / left: date and customer service status */
+.arch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; grid-column: 1 / -1; }
+.arch-head .stu-toggle { width: auto; }
+.mv-date { font: 600 12px var(--bd); color: var(--mute); margin-inline: 6px; }
+.sent-btn { font: 600 12px var(--bd); padding: 3px 8px; margin-inline-end: 6px; border-radius: 999px; border: 1.5px solid var(--bad); color: var(--bad); background: transparent; cursor: pointer; }
+.sent-btn.on { border-color: var(--gr); color: var(--gr); }
+.mv-edit { font: 500 12px var(--bd); color: var(--mute); }
+.mv-edit input { width: auto; margin-inline-start: 6px; }
+
 /* Color swatch grids */
 .sw-set { display: flex; align-items: center; gap: 6px; margin-inline-end: 8px; font: 600 12px var(--bd); }
 .sw-grid { display: grid; grid-template-columns: repeat(4, 24px) 24px; grid-auto-rows: 22px; gap: 3px; direction: ltr; }
@@ -1674,6 +1691,22 @@ a.ic { text-decoration: none; }
   ];
   var fbId = "", fbIds = null, fbRange = null, fbTimer = null, fbDirty = false;
 
+  // Strip anything in saved text that can block editing, and empty lines at the end
+  function fbClean(html){
+    var t = document.createElement("template");
+    t.innerHTML = html || "";
+    [].forEach.call(t.content.querySelectorAll("script,style,iframe,input,textarea,select"), function(el){ el.remove(); });
+    [].forEach.call(t.content.querySelectorAll("*"), function(el){
+      [].slice.call(el.attributes).forEach(function(a){
+        if(/^(contenteditable|inert|draggable|unselectable|class|id|on.*)$/i.test(a.name)) el.removeAttribute(a.name);
+      });
+      ["user-select", "-webkit-user-select", "-webkit-user-modify", "pointer-events", "position"].forEach(function(p){
+        if(el.style) el.style.removeProperty(p);
+      });
+    });
+    return t.innerHTML.replace(/(\s|&nbsp;|<br>|<(div|p)[^<>]*>(\s|&nbsp;|<br>)*<\/\2>)+$/, "");
+  }
+
   function fbOpen(id){
     var isGroup = id.indexOf("g:") === 0;
     if(isGroup) id = id.slice(2);
@@ -1691,7 +1724,7 @@ a.ic { text-decoration: none; }
         '<div class="fb-all"><button type="button" class="btn sm ghost" data-fold="open">Expand all</button><button type="button" class="btn sm ghost" data-fold="close">Collapse all</button></div><div class="fb-pts">' +
         FB_FIELDS.map(function(f){
           return '<details class="fb-field"><summary><h3>' + f[1] + '</h3></summary><div class="fb-ed" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="Session ' + n + ": " + f[1] +
-            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + (d[f[0]] || "") + "</div>" +
+            '" data-f="' + f[0] + '" data-ph="' + f[2] + '">' + fbClean(d[f[0]]) + "</div>" +
             '<span class="fb-rs" data-rs="x" aria-hidden="true"></span><span class="fb-rs" data-rs="y" aria-hidden="true"></span>' +
             '<button type="button" class="fb-rs" data-rs="xy" title="Drag to resize" aria-label="Resize box (drag or use arrow keys)"></button></details>';
         }).join("") + "</div></div></details>";
@@ -2481,6 +2514,40 @@ a.ic { text-decoration: none; }
       '<div class="cal2">' + renderMonthCard(m1) + renderMonthCard(m2) + "</div></div>";
   }
 
+  function sentBtn(list){
+    var on = list.every(function(s){ return s.sentCS; });
+    return '<button type="button" class="sent-btn' + (on ? " on" : "") + '" data-sent="' + esc(list.map(function(s){ return s.id; }).join(",")) + '" aria-pressed="' + on + '" title="Click to change">' + (on ? "✉ ✓ Sent to customer service" : "✉ ✗ Not sent yet") + "</button>";
+  }
+  function moveDates(list){
+    var d = list.map(function(s){ return s.statusDate || ""; }).filter(Boolean).sort();
+    var text = !d.length ? "Date not recorded" : fmtD(d[0]) + (d[d.length - 1] !== d[0] ? " – " + fmtD(d[d.length - 1]) : "");
+    return '<span class="mv-date">' + esc(text) + "</span>";
+  }
+  function archExtras(list){
+    return moveDates(list) + (list[0].status === "left" ? "" : sentBtn(list));
+  }
+  function byMoveDate(a, b){
+    return (a.statusDate || "9999").localeCompare(b.statusDate || "9999") || a.name.localeCompare(b.name);
+  }
+  function dateEdit(s){
+    return '<label class="mv-edit">Date moved <input type="date" data-mv="' + esc(s.id) + '" value="' + esc(s.statusDate || "") + '"></label>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sent]");
+    if(!b) return;
+    var on = b.getAttribute("aria-pressed") !== "true";
+    b.getAttribute("data-sent").split(",").forEach(function(id){
+      var m = students.find(function(x){ return x.id === id; });
+      if(m){ var c = cloneData(m); c.sentCS = on; save(c); }
+    });
+  });
+  document.addEventListener("change", function(e){
+    var i = e.target.closest("input[data-mv]");
+    if(!i) return;
+    var m = students.find(function(x){ return x.id === i.getAttribute("data-mv"); });
+    if(m){ var c = cloneData(m); c.statusDate = i.value; save(c); }
+  });
+
   function archRow(s){
     var itemKey = s.status + ":" + s.id;
     var isOpen = !!expandedArchItems[itemKey];
@@ -2494,9 +2561,9 @@ a.ic { text-decoration: none; }
 
     if(showExpandable){
       return '<div class="row ' + esc(s.status) + (isOpen ? " ungrouped-expanded" : " ungrouped-collapsed") + '">' +
-        '<button type="button" class="stu-toggle" data-arch-key="' + esc(itemKey) + '" aria-expanded="' + isOpen + '">' +
+        '<div class="arch-head"><button type="button" class="stu-toggle" data-arch-key="' + esc(itemKey) + '" aria-expanded="' + isOpen + '">' +
           '<span class="stu-toggle-left"><span class="stu-chev" aria-hidden="true">' + (isOpen ? "▾" : "▸") + "</span>" + esc(s.name) + levelBadge(s.level) + "</span>" +
-        "</button>" +
+        "</button>" + archExtras([s]) + "</div>" +
         (isOpen
           ? '<div class="stu-body">' +
               "<div>" +
@@ -2506,7 +2573,7 @@ a.ic { text-decoration: none; }
                   "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
                   "<span>Registered " + fmtD(s.reg) + "</span>" +
                 "</div>" +
-              "</div>" + actionsHtml + calHtml +
+              "</div>" + dateEdit(s) + actionsHtml + calHtml +
             "</div>"
           : "") +
       "</div>";
@@ -2514,12 +2581,12 @@ a.ic { text-decoration: none; }
 
     return '<div class="row ' + esc(s.status) + '">' +
       "<div>" +
-        '<div class="nm">' + esc(s.name) + levelBadge(s.level) + noteBtn(s) + "</div>" +
+        '<div class="nm">' + esc(s.name) + levelBadge(s.level) + archExtras([s]) + noteBtn(s) + "</div>" +
         '<div class="meta">' +
           "<span>Attended " + cnt(s, "P") + ", absent " + cnt(s, "A") + " of " + s.total + " paid</span>" +
           "<span>Registered " + fmtD(s.reg) + "</span>" +
         "</div>" +
-      "</div>" + actionsHtml + calHtml +
+      "</div>" + dateEdit(s) + actionsHtml + calHtml +
     "</div>";
   }
 
@@ -2531,9 +2598,7 @@ a.ic { text-decoration: none; }
     ];
     panels.forEach(function(cfg){
       var statusKey = cfg[0];
-      var list = students.filter(function(s){ return s.status === statusKey; }).sort(function(a, b){
-        return a.name.localeCompare(b.name);
-      });
+      var list = students.filter(function(s){ return s.status === statusKey; }).sort(byMoveDate);
       var isOpen = !!expandedArchPanels[statusKey];
       if(!isOpen){
         $(cfg[1]).innerHTML = '<div class="empty">' + list.length + ' student(s) in ' + esc(cfg[3]) + '. Click the ' + esc(cfg[3]) + ' stat icon to show or hide.</div>';
@@ -2541,13 +2606,15 @@ a.ic { text-decoration: none; }
         $(cfg[1]).innerHTML = '<div class="empty">' + esc(cfg[4]) + "</div>";
       } else if(statusKey === "done" || statusKey === "left"){
         var groupPrefix = statusKey === "done" ? "doneGroup:" : "leftGroup:";
-        var groupHtml = groups(list).map(function(g){
+        var items = groups(list).map(function(g){
           var gKey = groupPrefix + g.name;
           var isGroupOpen = !!expandedArchItems[gKey];
-          return gHead(g, false, gKey, !isGroupOpen, true) + (isGroupOpen ? g.list.map(archRow).join("") : "");
-        }).join("");
-        var soloHtml = soloStudents(list).map(archRow).join("");
-        $(cfg[1]).innerHTML = (groupHtml + soloHtml) || '<div class="empty">' + esc(cfg[4]) + "</div>";
+          var members = g.list.slice().sort(byMoveDate);
+          var head = gHead(g, false, gKey, !isGroupOpen, true).replace('<span class="sub">', function(m){ return archExtras(members) + m; });
+          return {s: members[0], html: head + (isGroupOpen ? members.map(archRow).join("") : "")};
+        }).concat(soloStudents(list).map(function(x){ return {s: x, html: archRow(x)}; }));
+        items.sort(function(a, b){ return byMoveDate(a.s, b.s); });
+        $(cfg[1]).innerHTML = items.map(function(x){ return x.html; }).join("") || '<div class="empty">' + esc(cfg[4]) + "</div>";
       } else {
         $(cfg[1]).innerHTML = list.map(archRow).join("");
       }
@@ -2638,6 +2705,8 @@ a.ic { text-decoration: none; }
         var c = cloneData(s);
         var targetStatus = b.getAttribute("data-s");
         c.status = c.status === targetStatus ? "" : targetStatus;
+        c.statusDate = c.status ? iso(new Date()) : "";
+        c.sentCS = false;
         save(c);
       }
       return true;
@@ -3653,7 +3722,7 @@ Social style=الأسلوب الاجتماعي|Confident=واثق|Shy=خجول|T
 Skills=المهارات|Strong listening=استماع قوي|Weak listening=استماع ضعيف|Confident speaker=يتحدث بثقة|Hesitant speaker=يتردد في التحدث|Good speaking=محادثة جيدة|Needs speaking practice=يحتاج إلى التدرب على المحادثة|Good vocabulary=حصيلة مفردات جيدة|Limited vocabulary=مفردات محدودة|Accurate grammar=قواعد سليمة|Frequent grammar errors=أخطاء نحوية متكررة|Good pronunciation=نطق جيد|Weak pronunciation=نطق ضعيف|Reads well=يقرأ جيدًا|Struggles with reading=يجد صعوبة في القراءة|Fast learner=سريع التعلم|Slow learner=يحتاج إلى وقت أطول للتعلم|Progress=التقدم|Ready for next level=جاهز للمستوى التالي|Recommend repeating=يوصى بإعادة المستوى|Strong improvement=تحسن ملحوظ|Little improvement=تحسن محدود|More fluent=أكثر طلاقة|Still hesitant=لا يزال مترددًا|Improved vocabulary=تحسنت مفرداته|Vocabulary needs work=المفردات تحتاج إلى تطوير|Better grammar accuracy=دقة أفضل في القواعد|Grammar needs work=القواعد تحتاج إلى تطوير|Improved listening=تحسن الاستماع|Listening needs work=الاستماع يحتاج إلى تطوير|Improved pronunciation=تحسن النطق|Pronunciation needs work=النطق يحتاج إلى تطوير|Lacks confidence=تنقصه الثقة|Well practised=متدرب جيدًا|Needs more practice=يحتاج إلى مزيد من التدريب|Consistent attendance=حضور منتظم|Irregular attendance=حضور غير منتظم
 Grammar=القواعد|Present simple=المضارع البسيط|Present continuous=المضارع المستمر|Present perfect=المضارع التام|Past simple=الماضي البسيط|Future forms=صيغ المستقبل|Questions and negatives=الاستفهام والنفي|Subject–verb agreement=تطابق الفعل والفاعل|Articles=أدوات التعريف والتنكير|Prepositions=حروف الجر|Countable and uncountable=المعدود وغير المعدود|Gerunds and infinitives=المصدر وصيغة اسم الفعل|Word order=ترتيب الكلمات|Good=جيد|Weak=ضعيف|Pace and flow=السرعة والانسيابية|Pronunciation=النطق|Use of Vocabulary=استخدام المفردات|Grammatical accuracy=الدقة النحوية|Coherence=الترابط|Confidence=الثقة|Participation=المشاركة
 Sat=السبت|Sun=الأحد|Mon=الاثنين|Tue=الثلاثاء|Wed=الأربعاء|Thu=الخميس|Fri=الجمعة|Synced=تمت المزامنة|Saving…=جارٍ الحفظ…|Offline=غير متصل|Sync error=خطأ في المزامنة|Saved locally=محفوظ على هذا الجهاز|(over paid sessions)=(تجاوز الحصص المدفوعة)|Exception given, no session used=استثناء ممنوح، لم تُحتسب حصة|Session not marked=لم تُسجل الحصة|Exception given today=مُنح استثناء اليوم|No sessions left=لا توجد حصص متبقية|Attended=حضر|Absent=غائب|Present=حاضر|Exception=استثناء|Unmarked=غير مسجل|Session date=تاريخ الحصة|Clear=مسح|None / Auto=بلا / تلقائي|Choose the session number if needed, then tap the attendance. It saves right away.=اختر رقم الحصة عند الحاجة، ثم سجّل الحضور. يُحفظ التسجيل فورًا.|Session number=رقم الحصة|Attendance=الحضور|All present=الكل حاضر|All absent=الكل غائب|All exception=استثناء للكل|Clear all=مسح الكل
-Use a web address that starts with http or https.=استخدم عنوانًا يبدأ بـ http أو https.|Saved=تم الحفظ|This browser could not save the link.=تعذر على المتصفح حفظ الرابط.|Good things the student said=عبارات أحسن الطالب في قولها|What went well…=ما أجاده الطالب…|Sentence and structure mistakes=أخطاء الجمل والتراكيب|What was said, then the correction…=ما قيل، ثم التصويب…|Words and sounds to practise…=كلمات وأصوات للتدرب عليها…|Language upgrade=الارتقاء باللغة|Stronger words and expressions…=كلمات وتعبيرات أقوى…|Tasks (if any)=المهام (إن وجدت)|Homework or practice…=واجب أو تدريب…|✓ written=✓ مكتوب|All levels=كل المستويات|All groups=كل المجموعات|Total number of students=إجمالي عدد الطلاب|Celebrating every learner you teach across every class=نحتفي بكل متعلم في جميع فصولك|Active students=الطلاب الحاليون|Records are saved locally in your browser on this device.=تُحفظ السجلات في متصفح هذا الجهاز.|Edit=تعديل|Remove=حذف|No students match your search.=لا يوجد طلاب مطابقون لبحثك.|No students have class days set.=لم تُحدد أيام حصص لأي طالب.|Select passed student=اختر طالبًا ناجحًا|Select repeating student=اختر طالبًا معيدًا|Select student who left=اختر طالبًا منسحبًا|Active=نشط|Scheduled day=يوم مجدول|No day set=لم يُحدد يوم|No days set=لم تُحدد أيام|No active students scheduled yet.=لا يوجد طلاب مجدولون بعد.|No class times are set for active students.=لم تُحدد مواعيد حصص للطلاب الحاليين.|Time=الوقت|End=النهاية|Choose a student to open their calendar:=اختر طالبًا لفتح تقويمه:|View=عرض|Previous=السابق|Next=التالي|Move back to active students=إعادة إلى الطلاب الحاليين|No students have passed yet.=لا يوجد طلاب ناجحون بعد.|No students have repeated a level.=لم يُعد أي طالب المستوى.|No students have left without completing.=لم ينسحب أي طالب.|Edit student=تعديل بيانات الطالب|Select some traits or ratings first=اختر بعض السمات أو التقييمات أولًا|Select some traits or ratings first, then press ✨=اختر بعض السمات أو التقييمات أولًا، ثم اضغط ✨|Enter the student's name.=أدخل اسم الطالب.|Select at least one class day.=اختر يوم حصة واحدًا على الأقل.|Weather unavailable=الطقس غير متاح|No weather data=لا توجد بيانات للطقس|Loading Cairo weather…=جارٍ تحميل طقس القاهرة…|Cairo (Egypt)=القاهرة (مصر)|Cairo=القاهرة|Second clock: type a US state, European, Middle Eastern, or African country=الساعة الثانية: اكتب ولاية أمريكية أو دولة أوروبية أو شرق أوسطية أو أفريقية|Notes=الملاحظات|Done=تم|Repeat=إعادة
+✉ ✓ Sent to customer service=✉ ✓ أُرسل إلى خدمة العملاء|✉ ✗ Not sent yet=✉ ✗ لم يُرسل بعد|Date not recorded=التاريخ غير مسجل|Date moved=تاريخ النقل|Click to change=اضغط للتغيير|Use a web address that starts with http or https.=استخدم عنوانًا يبدأ بـ http أو https.|Saved=تم الحفظ|This browser could not save the link.=تعذر على المتصفح حفظ الرابط.|Good things the student said=عبارات أحسن الطالب في قولها|What went well…=ما أجاده الطالب…|Sentence and structure mistakes=أخطاء الجمل والتراكيب|What was said, then the correction…=ما قيل، ثم التصويب…|Words and sounds to practise…=كلمات وأصوات للتدرب عليها…|Language upgrade=الارتقاء باللغة|Stronger words and expressions…=كلمات وتعبيرات أقوى…|Tasks (if any)=المهام (إن وجدت)|Homework or practice…=واجب أو تدريب…|✓ written=✓ مكتوب|All levels=كل المستويات|All groups=كل المجموعات|Total number of students=إجمالي عدد الطلاب|Celebrating every learner you teach across every class=نحتفي بكل متعلم في جميع فصولك|Active students=الطلاب الحاليون|Records are saved locally in your browser on this device.=تُحفظ السجلات في متصفح هذا الجهاز.|Edit=تعديل|Remove=حذف|No students match your search.=لا يوجد طلاب مطابقون لبحثك.|No students have class days set.=لم تُحدد أيام حصص لأي طالب.|Select passed student=اختر طالبًا ناجحًا|Select repeating student=اختر طالبًا معيدًا|Select student who left=اختر طالبًا منسحبًا|Active=نشط|Scheduled day=يوم مجدول|No day set=لم يُحدد يوم|No days set=لم تُحدد أيام|No active students scheduled yet.=لا يوجد طلاب مجدولون بعد.|No class times are set for active students.=لم تُحدد مواعيد حصص للطلاب الحاليين.|Time=الوقت|End=النهاية|Choose a student to open their calendar:=اختر طالبًا لفتح تقويمه:|View=عرض|Previous=السابق|Next=التالي|Move back to active students=إعادة إلى الطلاب الحاليين|No students have passed yet.=لا يوجد طلاب ناجحون بعد.|No students have repeated a level.=لم يُعد أي طالب المستوى.|No students have left without completing.=لم ينسحب أي طالب.|Edit student=تعديل بيانات الطالب|Select some traits or ratings first=اختر بعض السمات أو التقييمات أولًا|Select some traits or ratings first, then press ✨=اختر بعض السمات أو التقييمات أولًا، ثم اضغط ✨|Enter the student's name.=أدخل اسم الطالب.|Select at least one class day.=اختر يوم حصة واحدًا على الأقل.|Weather unavailable=الطقس غير متاح|No weather data=لا توجد بيانات للطقس|Loading Cairo weather…=جارٍ تحميل طقس القاهرة…|Cairo (Egypt)=القاهرة (مصر)|Cairo=القاهرة|Second clock: type a US state, European, Middle Eastern, or African country=الساعة الثانية: اكتب ولاية أمريكية أو دولة أوروبية أو شرق أوسطية أو أفريقية|Notes=الملاحظات|Done=تم|Repeat=إعادة
 Sunday=الأحد|Monday=الاثنين|Tuesday=الثلاثاء|Wednesday=الأربعاء|Thursday=الخميس|Friday=الجمعة|Saturday=السبت|January=يناير|February=فبراير|March=مارس|April=أبريل|May=مايو|June=يونيو|July=يوليو|August=أغسطس|September=سبتمبر|October=أكتوبر|November=نوفمبر|December=ديسمبر|Jan=يناير|Feb=فبراير|Mar=مارس|Apr=أبريل|Jun=يونيو|Jul=يوليو|Aug=أغسطس|Sep=سبتمبر|Sept=سبتمبر|Oct=أكتوبر|Nov=نوفمبر|Dec=ديسمبر`.split(/[|\n]/).forEach(function(p){ var i = p.indexOf("="); D[p.slice(0, i)] = p.slice(i + 1); });
   var DATE = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Sat|Sun|Mon|Tue|Wed|Thu|Fri)";
   var RULES = [

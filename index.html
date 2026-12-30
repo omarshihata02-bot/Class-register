@@ -756,9 +756,32 @@ a.ic { text-decoration: none; }
 #dlg3 .chip.neg[aria-pressed="true"] { background: #e8001c; border-color: #b00015; color: #fff; font-weight: 700; }
 
 </style>
+<style>
+.topnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.topnav a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;text-decoration:none;text-align:center;font:700 17px/1.2 var(--hd);background:var(--surface);color:var(--head);border:2px solid var(--line);border-bottom:5px solid var(--teal)}
+.topnav a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.topnav a[aria-current="page"]{background:linear-gradient(125deg,#0a57f2,#09359c 55%,#071e5c);color:#fff;border-color:var(--gold)}
+.topnav a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topnav svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.topnav .ar,[dir=rtl] .topnav .en{display:none}
+[dir=rtl] .topnav .ar{display:inline}
+.topnav{max-width:980px;margin:0 auto;padding:20px 16px 0;position:relative;z-index:1}
+.topnav+main,#ptMain{padding-top:0}
+</style>
+<style>
+#pt_dlg.max{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;padding:24px clamp(16px,4vw,48px)}
+#pt_dlg.max #pt_f{max-width:1100px;margin:0 auto}
+#pt_dlg.max #pt_rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 32px;align-items:start}
+#pt_dlg.max #pt_rubric>h3{grid-column:1/-1}
+#pt_dlg #pt_f>.acts{position:sticky;bottom:-22px;background:var(--surface);padding:10px 0}
+</style>
 </head>
 <body>
 <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+  <nav class="topnav" data-noi18n aria-label="Pages">
+    <a href="#register" id="navHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="en">Class register</span><span class="ar" lang="ar">سجل الحصص</span></a>
+    <a href="#placement-tests" id="navPt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg><span class="en">Placement tests</span><span class="ar" lang="ar">اختبارات تحديد المستوى</span></a>
+  </nav>
 <main>
   <header>
     <div class="brand-lockup">
@@ -865,6 +888,38 @@ a.ic { text-decoration: none; }
   <p class="note" id="mode"></p>
 </main>
 
+<main id="ptMain" data-noi18n dir="ltr" hidden>
+  <header>
+    <div><div class="brand-kicker">TRUSTED ENGLISH TRAINERS</div><h1>Placement tests</h1></div>
+    <div class="acts" style="position:relative;margin-inline-start:auto"><button type="button" class="btn" id="pt_add">Add placement test</button>
+    <button type="button" class="ic" id="pt_bell" aria-expanded="false" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span id="pt_count" hidden style="position:absolute;top:-8px;right:-8px;min-width:19px;border-radius:99px;background:var(--bad);color:var(--surface);font:700 11px/19px var(--bd)"></span></button>
+    <div id="pt_panel" hidden style="position:absolute;top:44px;right:0;z-index:20;width:min(320px,80vw);max-height:60vh;overflow:auto;background:var(--surface);border:2px solid var(--gold);border-radius:12px;padding:12px;box-shadow:0 12px 30px rgba(7,20,51,.3)"><strong>Notifications</strong><div class="acts" style="margin:8px 0"><button type="button" class="btn sm" id="pt_perm">Allow browser alerts</button><button type="button" class="btn sm ghost" id="pt_try">Test sound</button></div><div id="pt_alerts"></div></div></div>
+  </header>
+  <div class="stats" id="pt_stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" id="pt_tabList">Students</button><button type="button" class="tab" role="tab" id="pt_tabSched">Schedule</button></div>
+  <div id="pt_listView">
+  <div class="bar">
+    <input type="search" id="pt_q" placeholder="Search by name" aria-label="Search by name">
+    <select id="pt_fs" aria-label="Filter by status"></select>
+  </div>
+  <div id="pt_list"></div>
+  </div>
+  <div id="pt_sched" hidden></div>
+  <p class="note">Create all Assessment Sheets with the official company email, so student records stay in one place.</p>
+  <p class="note" id="pt_msg" role="status">Records are saved in this browser on this device.</p>
+</main>
+<dialog data-noi18n dir="ltr" id="pt_dlg" style="width:min(640px,94vw)">
+  <form id="pt_f">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="pt_dt" style="margin:0"></h2><button type="button" class="btn sm ghost" id="pt_max" aria-pressed="false">⛶ Full screen</button></div>
+    <label for="pt_name">Student name</label><input id="pt_name" required pattern=".*\S.*"><label for="pt_age">Age</label><input id="pt_age" type="number" min="3" max="99"><label for="pt_nat">Nationality</label><input id="pt_nat"><div id="pt_top"></div><label for="pt_occ">Occupation</label><input id="pt_occ"><div class="g2"><div><label for="pt_date">Test date</label><input id="pt_date" type="date" required></div><div><label for="pt_time">Test time (15 minutes)</label><input id="pt_time" type="time"></div><div><label for="pt_status">Status</label><select id="pt_status"></select></div><div><label for="pt_ilevel">Initial level</label><select id="pt_ilevel"></select></div><div><label for="pt_score">Score (%)</label><input id="pt_score" type="number" min="0" max="100" step="any" placeholder="0 to 100"></div><div><label for="pt_level">Final level</label><select id="pt_level"></select></div></div><div id="pt_rubric"></div><label for="pt_notes">Other notes</label><textarea id="pt_notes" rows="2"></textarea>
+    <section style="margin-top:20px;padding:4px 14px 14px;border:2px solid var(--gold);border-radius:12px">
+    <label for="pt_sub">Suggested sublevel</label><select id="pt_sub"></select>
+    <label for="pt_ia">Initial assessment</label><textarea id="pt_ia" rows="9"></textarea>
+    <p class="sub" id="pt_basis"></p><button type="button" class="btn sm ghost" id="pt_regen">Regenerate</button>
+    </section>
+    <div class="acts"><button type="button" class="btn ghost" id="pt_cx">Cancel</button><button class="btn">Save test</button></div>
+  </form>
+</dialog>
 <button type="button" class="theme-fab" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light/dark mode">
   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="4"/>
@@ -3799,6 +3854,291 @@ Sunday=الأحد|Monday=الاثنين|Tuesday=الثلاثاء|Wednesday=ال�
   }
   document.getElementById("langBtn").onclick = function(){ setLang(!on); };
   try{ if(localStorage.getItem("acad_lang") === "ar") setLang(true); }catch(e){}
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById("pt_"+i)},KEY="acad_placements",LEN=15;
+var STATUS=["Scheduled","Completed","Did not attend"];
+var BASE=["A0","A1","A2","B1","B2","C1","C2"],SUB=["A0"];
+BASE.slice(1).forEach(function(l){for(var i=1;i<=3;i++)SUB.push(l+"."+i)});
+var DAYS=["Sat","Sun","Mon","Tue","Wed","Thu","Fri"];
+function sp(s){return s.split("|")}
+var TOP=[["hobbies","Hobbies",sp("Reading|Sports|Music|Movies and series|Travelling|Cooking|Gaming|Drawing|Photography|Swimming|Shopping|Social media"),"text","Other hobbies"],
+ ["goal","Goal",sp("Work or career|Study abroad|Travel|Exams (IELTS, TOEFL)|Everyday conversation|Immigration|School or university|Self-improvement"),"text","Other goals"]];
+var P=[["personality","Personality",sp("Confident|Shy|Talkative|Quiet|Friendly|Reserved|Cooperative|Independent|Calm|Anxious|Hesitant with accuracy|Perfectionist"),"chips"],
+ ["attitude","Learning attitude",sp("Engaged|Passive|Resistant|Curious|Motivated|Hardworking|Focused|Easily distracted|Open to feedback|Needs encouragement"),"chips"]];
+var L=[
+["fluency","Fluency",sp("Speaks smoothly with very few pauses; ideas flow naturally.|Occasionally hesitates but can express basic ideas clearly.|Frequently pauses; struggles to connect sentences.|Speech is broken; requires frequent prompting to continue.|Can speak short sentences only; needs help to expand ideas.")],
+["grammar","Grammar control",sp("Uses tenses and sentence structures accurately most of the time.|Makes occasional errors but meaning is clear.|Frequently mixes tenses or structures; sometimes confusing.|Limited grammar control; only uses basic sentence patterns.|Struggles with grammar; needs constant correction and support.")],
+["vocab","Vocabulary range",sp("Uses a wide range of vocabulary appropriately across topics.|Can describe familiar topics comfortably; vocabulary is moderately varied.|Limited to basic everyday words; struggles with new topics.|Relies on memorized phrases; often repeats the same words.|Vocabulary is extremely limited; communication is difficult.")],
+["pron","Pronunciation",sp("Pronunciation is clear and easily understood; minimal L1 interference.|Pronunciation is mostly clear with occasional mispronounced sounds.|Some pronunciation errors make comprehension difficult at times.|Frequent pronunciation errors; teacher often needs to clarify meaning.|Pronunciation is unclear; L1 interference is strong and affects communication.")],
+["listening","Listening comprehension",sp("Understands instructions and questions easily without repetition.|Understands most questions; occasionally needs repetition.|Needs questions repeated and sometimes simplified.|Struggles to follow instructions; comprehension is limited.|Cannot follow spoken language without significant support.")],
+["functional","Functional ability",sp("Can describe past events, express opinions, and justify ideas clearly.|Can describe simple events and give basic opinions.|Can give short answers but struggles to expand or justify ideas.|Can only respond to direct questions with very short answers.|Cannot convey ideas independently; relies on teacher prompts.")],
+["approach","Recommended teaching approach",sp("Structure-focused: Needs clear lesson frameworks and guidance.|Confidence-building: Needs encouragement to speak more freely.|Challenge-based: Ready for extended tasks and more complex language.|Mixed approach: Requires a balance of structure and flexibility.|Intensive support: Requires step-by-step scaffolding and correction.")]
+].map(function(f){return f.concat("many","Observations and notes")});
+var items=[],editing=null,armed=null,readOk=true,view="list",week=null,marked={};
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){readOk=false;$("msg").textContent="Saved records could not be read. Changes will not be saved."}
+/* carry records saved by the earlier form into the new fields */
+items.forEach(function(x){
+  var a=x.a=x.a||{};
+  if(x.status==="Enrolled")x.status="Completed";
+  Object.keys(a).forEach(function(k){if(/_c$/.test(k))a[k]=[].concat(a[k]||[]).filter(Boolean)});
+  ["personality","attitude"].forEach(function(k){if(a[k]){a[k+"_c"]=(a[k+"_c"]||[]).concat(a[k]);delete a[k]}});
+  [["interests","hobbies"],["goalShort","goal"],["goalLong","goal"]].forEach(function(m){if(a[m[0]]){a[m[1]]=[a[m[1]],a[m[0]]].filter(Boolean).join("; ");delete a[m[0]]}});
+});
+function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function opts(a){return a.map(function(v){return"<option>"+esc(v)+"</option>"}).join("")}
+function store(){if(!readOk)return;try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$("msg").textContent="This browser could not save your changes."}}
+function byId(id){return items.filter(function(i){return i.id===id})[0]}
+function val(x,f){var a=x.a||{};return[].concat(a[f[0]+"_c"]||[],a[f[0]]||[]).join("; ")}
+function complete(x){return !!x.level&&TOP.concat(P,L).every(function(f){return val(x,f)})}
+function mins(t){var p=String(t||"").split(":"),m=+p[0]*60+ +p[1];return t&&!isNaN(m)?m:null}
+function clock(m){m%=1440;var h=Math.floor(m/60),n=m%60;return(h%12||12)+":"+(n<10?"0":"")+n+(h<12?" AM":" PM")}
+function range(t){var m=mins(t);return m===null?"No time set":clock(m)+" – "+clock(m+LEN)}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function day(s){return new Date(s+"T12:00:00")}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
+function weekStart(d){return add(d,-((d.getDay()+1)%7))}
+function sheet(x){
+  var td='<td style="border:1px solid #555;padding:6px;vertical-align:top">';
+  function row(a){return"<tr>"+a.map(function(v){return td+(v||"&nbsp;")+"</td>"}).join("")+"</tr>"}
+  function table(title,fields,final){return"<h2>"+title+'</h2><table style="border-collapse:collapse;width:100%">'+row(["<b>Area</b>","<b>Initial (placement)</b>"].concat(final?"<b>Final (end of level)</b>":[]))+
+    fields.map(function(f){return row([f[1],esc(val(x,f))].concat(final?(f[0]==="approach"?"—":""):[]))}).join("")+"</table>"}
+  var a=x.a||{};
+  return"<h1>Assessment Sheet</h1><p><b>Student’s full name:</b> "+esc(x.name)+"<br><b>Age:</b> "+esc(x.age)+"<br><b>Nationality:</b> "+esc(x.nat)+"<br><b>Occupation:</b> "+esc(x.occ)+
+    "<br><b>Initial level:</b> "+esc(x.ilevel)+(x.score?" ("+esc(x.score)+"%)":"")+"<br><b>Suggested sublevel:</b> "+esc(x.sub)+"<br><b>Assigned (final) level:</b> "+esc(x.level)+"<br><b>Placement date:</b> "+esc(x.date)+"</p>"+
+    table("Category one: the student (profile and motivation)",TOP.concat(P))+table("Category two: language assessment",L,true)+(x.ia?"<h2>Initial assessment</h2><p>"+esc(x.ia).replace(/\n/g,"<br>")+"</p>":"")+
+    (x.notes?"<p><b>Placement notes:</b> "+esc(x.notes)+"</p>":"")+"<h2>Teacher’s final comments</h2><p>&nbsp;</p><p>&nbsp;</p>";
+}
+function say(t){$("msg").textContent=t;$("msg").scrollIntoView({block:"nearest"})}
+function download(x){
+  var l=document.createElement("a");
+  l.href=URL.createObjectURL(new Blob(['<html><head><meta charset="utf-8"></head><body>'+sheet(x)+"</body></html>"],{type:"application/msword"}));
+  l.download="Assessment Sheet - "+x.name.replace(/[\\/:*?"<>|]/g,"")+".doc";
+  document.body.appendChild(l);l.click();l.remove();
+}
+function copy(x){
+  var fail=function(){say("Copying didn’t work in this browser. Use Download sheet instead.")};
+  try{navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([sheet(x)],{type:"text/html"})})])
+    .then(function(){say("Sheet copied. Paste it into a new Google Doc under the company email.")},fail)}catch(e){fail()}
+}
+function card(x){
+  var b=function(k,t,cls){return'<button type="button" class="btn sm'+(cls||" ghost")+'" data-'+k+'="'+x.id+'">'+t+"</button>"};
+  var next=x.status==="Completed"?"Scheduled":x.status==="Scheduled"?"Completed":"Scheduled";
+  var look=x.status==="Completed"?' style="background:var(--gr-bg);color:var(--gr);border-color:var(--gr)"':x.status==="Did not attend"?' style="background:var(--bad-bg);color:var(--bad);border-color:var(--bad)"':"";
+  return'<div class="row"><div><div class="nm"><span dir="auto">'+esc(x.name)+'</span><button type="button" class="mk sm"'+look+' data-tg="'+x.id+'" title="Change to '+next+'">'+x.status+" ⇄</button>"+
+    (x.ilevel?'<span class="lvl-badge">Initial '+x.ilevel+(x.score?" · "+esc(x.score)+"%":"")+"</span>":"")+(x.sub?'<span class="lvl-badge">Suggested '+x.sub+"</span>":"")+(x.level?'<span class="lvl-badge">Final '+x.level+"</span>":"")+"</div>"+
+    '<div class="meta"><span>'+esc(x.date)+'</span><span class="sess-time">'+range(x.time)+"</span>"+
+    [x.age&&"Age "+x.age,x.nat,x.occ].filter(Boolean).map(function(v){return"<span>"+esc(v)+"</span>"}).join("")+"</div>"+
+    (x.sent?'<div class="meta">Sent to Sohila on '+x.sent+"</div>":"")+
+    (complete(x)?'<div class="sb">'+b("copy","Copy for Google Docs"," ")+b("dl","Download sheet")+b("sent",x.sent?"Undo sent":"Mark sent to Sohila")+"</div>":'<div class="meta">Fill in the final level and every assessment item to create the Assessment Sheet.</div>')+
+    '</div><div class="acts">'+b("e","Edit")+b("d",armed===x.id?"Confirm remove":"Remove")+"</div></div>";
+}
+/* same grid, classes and colours as the class register schedule */
+function schedule(){
+  var booked=items.filter(function(x){return x.status==="Scheduled"&&x.date});
+  if(!week){var today=iso(new Date());var next=booked.map(function(x){return x.date}).filter(function(d){return d>=today}).sort()[0];week=weekStart(next?day(next):new Date())}
+  var dates=DAYS.map(function(d,i){return iso(add(week,i))}),blocks=[],untimed=[],min=1440,max=0;
+  booked.forEach(function(x){
+    var i=dates.indexOf(x.date),m=mins(x.time);if(i<0)return;
+    if(m===null){untimed.push(x.name);return}
+    var b={day:i,start:m,from:Math.floor(m/15)*15,to:Math.ceil((m+LEN)/15)*15,x:x};
+    min=Math.min(min,Math.floor((b.from+15)/30)*30);max=Math.max(max,Math.floor(b.to/30)*30);blocks.push(b);
+  });
+  var nav='<div class="bar" style="justify-content:space-between"><button type="button" class="btn sm ghost" data-wk="-7">Previous week</button><strong>'+dates[0]+" to "+dates[6]+'</strong><button type="button" class="btn sm ghost" data-wk="7">Next week</button></div>';
+  if(!blocks.length)return nav+'<div class="empty">'+(untimed.length?"Scheduled without a time: "+esc(untimed.join(", ")):"No scheduled tests this week.")+"</div>";
+  var lanes=DAYS.map(function(d,i){
+    var ends=[],list=blocks.filter(function(b){return b.day===i}).sort(function(a,b){return a.from-b.from});
+    list.forEach(function(b){var n=0;while(n<ends.length&&ends[n]>b.from)n++;b.lane=n;ends[n]=b.to});
+    list.forEach(function(b){b.alone=!list.some(function(o){return o!==b&&o.from<b.to&&b.from<o.to});if(b.alone)b.lane=0});
+    return Math.max(1,ends.length);
+  });
+  var th=document.documentElement.getAttribute("data-theme"),dark=th?th==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  function bar(q){
+    return DAYS.map(function(d,i){
+      var live=blocks.filter(function(b){return b.day===i&&b.from<=q&&q<b.to});
+      if(!live.length)return'<td class="sched-empty" colspan="'+lanes[i]+'"></td>';
+      var out="";
+      for(var n=0;n<lanes[i];n++){
+        var k=live.filter(function(b){return b.lane===n})[0];
+        if(!k){if(!live.some(function(b){return b.alone}))out+='<td class="sched-empty"></td>';continue}
+        if(k.from!==q)continue;
+        var h=Math.round((items.indexOf(k.x)*137.508+210)%360);
+        var c=dark?["hsl("+h+",48%,22%)","hsl("+h+",75%,62%)","#fff"]:["hsl("+h+",75%,87%)","hsl("+h+",70%,40%)","hsl("+h+",70%,13%)"];
+        out+='<td class="sched-cell" rowspan="'+((k.to-k.from)/15)+'" colspan="'+(k.alone?lanes[i]:1)+'" style="background:'+c[0]+";border-color:"+c[1]+";color:"+c[2]+'"><div class="sched-block" data-open="'+k.x.id+'" title="Click to open this test"><div class="sched-block-nm">'+esc(k.x.name)+'</div><div class="sched-block-time">'+range(k.x.time)+"</div>"+(k.x.ilevel?'<div class="sched-block-lvl">'+k.x.ilevel+"</div>":"")+"</div></td>";
+      }
+      return out;
+    }).join("");
+  }
+  var rows="";
+  for(var m=min;m<=max;m+=30){
+    var tr='<tr class="'+(marked[m]?"sched-row-marked":"")+'">';
+    rows+=tr+'<td class="sched-slot-lbl" rowspan="2"><button type="button" class="sched-time-btn" data-slot="'+m+'" aria-pressed="'+!!marked[m]+'">'+clock(m)+"</button></td>"+bar(m-15)+"</tr>"+tr+bar(m)+"</tr>";
+  }
+  return nav+'<div class="sched-wrap"><table class="sched-grid" aria-label="Placement test schedule"><thead><tr><th class="sched-time-col">Time</th>'+
+    DAYS.map(function(d,i){return'<th colspan="'+lanes[i]+'">'+d+"</th>"}).join("")+"</tr></thead><tbody>"+rows+'<tr class="sched-footer-row"><td class="sched-slot-lbl">End</td>'+
+    DAYS.map(function(d,i){return'<td class="sched-empty" colspan="'+lanes[i]+'"></td>'}).join("")+"</tr></tbody></table></div>"+
+    (untimed.length?'<p class="note">Scheduled without a time: '+esc(untimed.join(", "))+"</p>":"");
+}
+function render(){
+  var f=$("fs").value,cls=["stat-active","stat-passed","stat-left"],col=["teal","gr","bad"];
+  $("stats").innerHTML=STATUS.map(function(s,i){return'<button type="button" class="stat '+cls[i]+'" data-st="'+s+'" aria-pressed="'+(f===s)+'" style="border-left-color:var(--'+col[i]+')'+(f===s?";outline:3px solid var(--gold)":"")+'"><div class="stat-passed-top"><b>'+items.filter(function(x){return x.status===s}).length+'</b><span class="'+cls[i]+'-icon" aria-hidden="true">'+["◷","✓","✕"][i]+"</span></div><span>"+s+"</span></button>"}).join("");
+  $("tabList").setAttribute("aria-selected",view==="list");$("tabSched").setAttribute("aria-selected",view==="sched");
+  $("listView").hidden=view!=="list";$("sched").hidden=view!=="sched";
+  var q=$("q").value.trim().toLowerCase();
+  $("list").innerHTML=items.filter(function(x){return(!f||x.status===f)&&x.name.toLowerCase().indexOf(q)>-1})
+    .sort(function(a,b){return(b.date+b.time).localeCompare(a.date+a.time)}).map(card).join("")||
+    '<div class="empty">'+(items.length?"No students match this view.":"No placement tests yet. Select Add placement test to record your first one.")+"</div>";
+  if(view==="sched")$("sched").innerHTML=schedule();
+}
+function field(f,a){
+  var k=f[0],type=f[3],got=a[k+"_c"]||[];
+  var all=f[2].concat(got.filter(function(v){return f[2].indexOf(v)<0}));
+  var box=function(v){return'<input type="checkbox" data-c="'+k+'" value="'+esc(v)+'"'+(got.indexOf(v)>-1?" checked":"")+">"};
+  var h="<div><label>"+f[1]+"</label>";
+  if(type==="chips"||type==="text")h+='<div class="days">'+all.map(function(v){return"<label>"+box(v)+"<span>"+esc(v)+"</span></label>"}).join("")+"</div>";
+  if(type==="many")h+=all.map(function(v){return'<label style="display:flex;gap:8px;font-weight:400;margin:6px 0">'+box(v)+"<span>"+esc(v)+"</span></label>"}).join("");
+  if(type==="one")h+='<select data-c="'+k+'" aria-label="'+f[1]+'"><option value="">Choose one</option>'+all.map(function(v){return"<option"+(got[0]===v?" selected":"")+">"+esc(v)+"</option>"}).join("")+"</select>";
+  if(type!=="chips")h+='<input data-t="'+k+'" aria-label="'+f[1]+' notes" placeholder="'+f[4]+'" value="'+esc(a[k])+'" style="margin-top:6px">';
+  return h+"</div>";
+}
+var KEYS=["name","age","nat","occ","date","time","status","ilevel","score","level","notes","sub","ia"];
+function open(x){
+  editing=x;$("f").reset();$("dt").textContent=x?"Edit placement test":"Add placement test";
+  var a=x&&x.a||{};
+  var h=function(c){return'<h3 style="margin:18px 0 0;font-family:var(--hd);color:var(--head)">'+c+"</h3>"};
+  $("top").innerHTML=TOP.map(function(f){return field(f,a)}).join("");
+  $("rubric").innerHTML=h("Category one: the student (profile and motivation)")+P.map(function(f){return field(f,a)}).join("")+h("Category two: language assessment (choose one or more)")+L.map(function(f){return field(f,a)}).join("");
+  if(x)KEYS.forEach(function(k){$(k).value=x[k]||""});else{$("date").value=iso(new Date());$("status").value="Scheduled"}
+  ["sub","ia"].forEach(function(k){if(x&&x[k+"Edited"])$(k).dataset.edited="1";else delete $(k).dataset.edited});
+  auto();$("dlg").showModal();$("dlg").scrollTop=0;
+}
+$("status").innerHTML=opts(STATUS);$("fs").innerHTML='<option value="">All statuses</option>'+opts(STATUS);
+$("ilevel").innerHTML='<option value="">Not yet set</option>'+opts(BASE);
+$("level").innerHTML='<option value="">Not yet set</option>'+opts(SUB);$("sub").innerHTML='<option value="">Not yet filled</option>'+opts(SUB);
+$("add").onclick=function(){open(null)};$("cx").onclick=function(){$("dlg").close()};
+$("q").oninput=render;$("fs").onchange=function(){view="list";render()};
+$("tabList").onclick=function(){view="list";render()};$("tabSched").onclick=function(){view="sched";week=null;render()};
+$("f").onsubmit=function(e){
+  e.preventDefault();var x=editing||{id:"p"+Date.now()};
+  KEYS.forEach(function(k){x[k]=$(k).value.trim()});
+  x.a={};
+  [].forEach.call($("f").querySelectorAll("[data-c]"),function(el){var k=el.getAttribute("data-c")+"_c";x.a[k]=x.a[k]||[];if(el.value&&(el.type!=="checkbox"||el.checked))x.a[k].push(el.value)});
+  [].forEach.call($("f").querySelectorAll("[data-t]"),function(el){x.a[el.getAttribute("data-t")]=el.value.trim()});
+  ["sub","ia"].forEach(function(k){x[k+"Edited"]=!!$(k).dataset.edited});
+  if(!editing)items.push(x);store();render();$("dlg").close();
+};
+document.getElementById("ptMain").addEventListener("click",function(e){
+  var b=e.target.closest("button,[data-open]");if(!b)return;var d=b.dataset;
+  if(d.st){$("fs").value=$("fs").value===d.st?"":d.st;view="list";$("q").value="";return render()}
+  if(d.wk){week=add(week,+d.wk);return render()}
+  if(d.slot){marked[d.slot]=!marked[d.slot];return render()}
+  if(d.open||d.e)return open(byId(d.open||d.e));
+  if(d.copy)return copy(byId(d.copy));
+  if(d.dl)return download(byId(d.dl));
+  if(d.tg){var x=byId(d.tg);x.status=x.status==="Scheduled"?"Completed":"Scheduled"}
+  else if(d.sent){var y=byId(d.sent);y.sent=y.sent?"":new Date().toLocaleDateString("en-GB")}
+  else if(d.d){if(armed!==d.d){armed=d.d;return render()}items=items.filter(function(i){return i.id!==armed});armed=null}
+  else return;
+  store();render();
+});
+document.getElementById("themeToggle").addEventListener("click",function(){setTimeout(render,0)});
+/* initial assessment, built only from Category Two */
+var SAY={
+fluency:["{n} speaks smoothly, pausing very little, and ideas flow naturally.","{n} hesitates from time to time but is able to express basic ideas clearly.","{n} pauses frequently and finds it challenging to connect sentences.","{n}’s speech is currently broken, and regular prompting helps the conversation continue.","{n} speaks in short sentences at present and benefits from help to expand ideas."],
+listening:["Instructions and questions are understood easily, without repetition.","Most questions are understood, with occasional repetition needed.","Questions often need to be repeated and sometimes simplified.","Following instructions is still difficult, and comprehension remains limited.","Significant support is currently needed to follow spoken English."],
+functional:["{n} can describe past events, express opinions and justify ideas clearly.","{n} can describe simple events and offer basic opinions.","{n} gives short answers but finds it difficult to expand on or justify them.","At this stage, {n} responds mainly to direct questions, using very short answers.","{n} currently relies on the teacher’s prompts to convey ideas."],
+grammar:["Tenses and sentence structures are used accurately most of the time.","There are occasional grammatical errors, although the meaning remains clear.","Tenses and structures are often mixed, which can cause some confusion.","Grammar control is limited to basic sentence patterns.","Grammar is a clear area of need, requiring consistent correction and support."],
+vocab:["Vocabulary is wide-ranging and used appropriately across topics.","Familiar topics are discussed comfortably, with a moderately varied vocabulary.","Vocabulary centres on basic everyday words, and new topics prove challenging.","There is noticeable reliance on memorised phrases and repeated words.","Vocabulary is very limited at present, which makes communication difficult."],
+pron:["Pronunciation is clear and easy to understand, with minimal first-language interference.","Pronunciation is mostly clear, with occasional mispronounced sounds.","Some pronunciation errors make parts of the speech harder to understand.","Frequent pronunciation errors mean that meaning often needs to be clarified.","Strong first-language interference currently affects the clarity of communication."],
+approach:["clear lesson frameworks and structured guidance","regular encouragement to build confidence in speaking","extended tasks that introduce more complex language","a balance of structure and flexibility","intensive, step-by-step support with careful correction"]};
+var CUTS=[[1,"C1.3"],[1.15,"C1.2"],[1.3,"C1.1"],[1.45,"B2.3"],[1.65,"B2.2"],[1.9,"B2.1"],[2.15,"B1.3"],[2.4,"B1.2"],[2.7,"B1.1"],[3,"A2.3"],[3.3,"A2.2"],[3.6,"A2.1"],[3.9,"A1.3"],[4.2,"A1.2"],[4.6,"A1.1"],[5,"A0"]];
+function picked(f){return[].map.call($("rubric").querySelectorAll('[data-c="'+f[0]+'"]:checked'),function(el){return f[2].indexOf(el.value)}).filter(function(i){return i>-1})}
+function auto(){
+  var scores=[],got={},n=$("name").value.trim().split(/\s+/)[0]||"The student";
+  L.forEach(function(f){
+    var p=picked(f);got[f[0]]=p;
+    if(f[0]!=="approach"&&p.length)scores.push(p.reduce(function(t,i){return t+i+1},0)/p.length);
+  });
+  var avg=scores.reduce(function(t,v){return t+v},0)/scores.length;
+  var sub=scores.length?CUTS.filter(function(c){return avg<=c[0]+1e-9})[0][1]:"";
+  function para(keys){return keys.map(function(k){return got[k].map(function(i){return SAY[k][i].replace("{n}",function(){return n})}).join(" ")}).filter(Boolean).join(" ")}
+  var text="";
+  if(scores.length){
+    var rec=got.approach.map(function(i){return SAY.approach[i]});
+    text=[n+" completed the oral placement assessment. "+para(["fluency","listening","functional"]),para(["grammar","vocab","pron"]),
+      (rec.length?"To support steady progress, we recommend "+rec.join(", as well as ")+". ":"")+"We look forward to building on "+n+"’s current abilities throughout the course."].filter(Boolean).join("\n\n");
+  }
+  if(!$("sub").dataset.edited)$("sub").value=sub;
+  if(!$("ia").dataset.edited)$("ia").value=text;
+  $("basis").textContent=scores.length?"Based on "+scores.length+" of 6 language skills. Please review before saving.":"Tick comments in Category Two to fill these in.";
+}
+$("rubric").addEventListener("change",auto);$("name").addEventListener("input",auto);
+$("sub").onchange=function(){this.dataset.edited="1"};$("ia").oninput=function(){this.dataset.edited="1"};
+$("regen").onclick=function(){delete $("sub").dataset.edited;delete $("ia").dataset.edited;auto()};
+function setMax(on){$("dlg").classList.toggle("max",on);$("max").textContent=on?"❐ Restore size":"⛶ Full screen";$("max").setAttribute("aria-pressed",on)}
+$("max").onclick=function(){setMax(!$("dlg").classList.contains("max"))};
+$("dlg").addEventListener("close",function(){setMax(false)});
+
+/* alerts one minute before each scheduled test */
+var NKEY="acad_pt_alerts",alerts=[],audio=null;
+try{alerts=JSON.parse(localStorage.getItem(NKEY)||"[]")}catch(e){}
+function keep(){try{localStorage.setItem(NKEY,JSON.stringify(alerts))}catch(e){}}
+function unlock(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume()}catch(e){}}
+document.addEventListener("pointerdown",unlock);document.addEventListener("keydown",unlock);
+function chime(){
+  unlock();if(!audio)return;
+  [0,.3,.6].forEach(function(t,i){
+    var o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+t;
+    o.frequency.value=[660,880,1100][i];o.connect(g);g.connect(audio.destination);
+    g.gain.setValueAtTime(.3,at);g.gain.exponentialRampToValueAtTime(.001,at+.28);o.start(at);o.stop(at+.3);
+  });
+}
+function bell(){
+  var unread=alerts.filter(function(a){return!a.read}).length;
+  $("count").textContent=unread;$("count").hidden=!unread;
+  $("bell").setAttribute("aria-label","Notifications, "+unread+" unread");
+  var can="Notification" in window;
+  $("perm").hidden=!can||Notification.permission==="granted";
+  $("alerts").innerHTML=alerts.map(function(a,i){return'<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-weight:'+(a.read?400:700)+'">'+esc(a.text)+'</div><button type="button" class="btn sm ghost" data-rd="'+i+'">Mark as '+(a.read?"unread":"read")+"</button></div>"}).join("")||'<p class="sub">No notifications yet.</p>';
+}
+function check(){
+  var now=Date.now(),added=false;
+  items.forEach(function(x){
+    if(x.status!=="Scheduled"||!x.date||!x.time)return;
+    var left=new Date(x.date+"T"+x.time).getTime()-now,k=x.id+"|"+x.date+"|"+x.time;
+    if(!(left<=60000&&left>-60000)||alerts.some(function(a){return a.k===k}))return;
+    var text="Placement test with "+x.name+" at "+clock(mins(x.time))+" on "+x.date+" is about to start.";
+    alerts.unshift({k:k,text:text,read:false});alerts=alerts.slice(0,50);added=true;
+    try{if("Notification" in window&&Notification.permission==="granted")new Notification("Placement test in 1 minute",{body:text,tag:k})}catch(e){}
+  });
+  if(added){keep();bell();chime()}
+}
+$("bell").onclick=function(){var p=$("panel");p.hidden=!p.hidden;this.setAttribute("aria-expanded",!p.hidden);bell()};
+$("perm").onclick=function(){var r=Notification.requestPermission(bell);if(r&&r.then)r.then(bell)};
+$("try").onclick=chime;
+$("alerts").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;e.stopPropagation();var a=alerts[b.dataset.rd];a.read=!a.read;keep();bell()};
+bell();check();setInterval(check,5000);
+render();
+})();
+</script>
+<script>
+(function(){
+  var home=document.querySelector("main:not(#ptMain)"),pt=document.getElementById("ptMain");
+  var title=document.title;
+  function show(){
+    var on=location.hash==="#placement-tests";
+    home.hidden=on; pt.hidden=!on;
+    document.getElementById(on?"navPt":"navHome").setAttribute("aria-current","page");
+    document.getElementById(on?"navHome":"navPt").removeAttribute("aria-current");
+    document.title=on?title.replace("Class register","Placement tests"):title;
+    [].forEach.call(document.querySelectorAll("dialog[open]"),function(d){d.close()});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);
+  show();
 })();
 </script>
 </body>

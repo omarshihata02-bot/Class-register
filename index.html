@@ -893,7 +893,7 @@ a.ic { text-decoration: none; }
     <div><div class="brand-kicker">TRUSTED ENGLISH TRAINERS</div><h1>Placement tests</h1></div>
     <div class="acts" style="position:relative;margin-inline-start:auto"><button type="button" class="btn" id="pt_add">Add placement test</button>
     <button type="button" class="ic" id="pt_bell" aria-expanded="false" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span id="pt_count" hidden style="position:absolute;top:-8px;right:-8px;min-width:19px;border-radius:99px;background:var(--bad);color:var(--surface);font:700 11px/19px var(--bd)"></span></button>
-    <div id="pt_panel" hidden style="position:absolute;top:44px;right:0;z-index:20;width:min(320px,80vw);max-height:60vh;overflow:auto;background:var(--surface);border:2px solid var(--gold);border-radius:12px;padding:12px;box-shadow:0 12px 30px rgba(7,20,51,.3)"><strong>Notifications</strong><div class="acts" style="margin:8px 0"><button type="button" class="btn sm" id="pt_perm">Allow browser alerts</button><button type="button" class="btn sm ghost" id="pt_try">Test sound</button></div><div id="pt_alerts"></div></div></div>
+    <div id="pt_panel" hidden style="position:absolute;top:44px;right:0;z-index:20;width:min(320px,80vw);max-height:60vh;overflow:auto;background:var(--surface);border:2px solid var(--gold);border-radius:12px;padding:12px;box-shadow:0 12px 30px rgba(7,20,51,.3)"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Notifications</strong><button type="button" class="ic" id="pt_all"></button></div><div class="acts" style="margin:8px 0"><button type="button" class="btn sm" id="pt_perm">Allow browser alerts</button><button type="button" class="btn sm ghost" id="pt_try">Test sound</button></div><label for="pt_snd">Notification sound</label><select id="pt_snd"><option value="chime">Chime</option><option value="bell">Bell</option><option value="beep">Double beep</option><option value="marimba">Marimba</option><option value="none">Silent</option></select><div id="pt_alerts"></div></div></div>
   </header>
   <div class="stats" id="pt_stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" id="pt_tabList">Students</button><button type="button" class="tab" role="tab" id="pt_tabSched">Schedule</button></div>
@@ -911,7 +911,7 @@ a.ic { text-decoration: none; }
 <dialog data-noi18n dir="ltr" id="pt_dlg" style="width:min(640px,94vw)">
   <form id="pt_f">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="pt_dt" style="margin:0"></h2><button type="button" class="btn sm ghost" id="pt_max" aria-pressed="false">⛶ Full screen</button></div>
-    <label for="pt_name">Student name</label><input id="pt_name" required pattern=".*\S.*"><label for="pt_age">Age</label><input id="pt_age" type="number" min="3" max="99"><label for="pt_nat">Nationality</label><input id="pt_nat"><div id="pt_top"></div><label for="pt_occ">Occupation</label><input id="pt_occ"><div class="g2"><div><label for="pt_date">Test date</label><input id="pt_date" type="date" required></div><div><label for="pt_time">Test time (15 minutes)</label><input id="pt_time" type="time"></div><div><label for="pt_status">Status</label><select id="pt_status"></select></div><div><label for="pt_ilevel">Initial level</label><select id="pt_ilevel"></select></div><div><label for="pt_score">Score (%)</label><input id="pt_score" type="number" min="0" max="100" step="any" placeholder="0 to 100"></div><div><label for="pt_level">Final level</label><select id="pt_level"></select></div></div><div id="pt_rubric"></div><label for="pt_notes">Other notes</label><textarea id="pt_notes" rows="2"></textarea>
+    <label for="pt_name">Student name</label><input id="pt_name" required pattern=".*\S.*"><div class="g2"><div><label for="pt_date">Test date</label><input id="pt_date" type="date" required></div><div><label for="pt_time">Test time (15 minutes)</label><input id="pt_time" type="time"></div><div><label for="pt_status">Status</label><select id="pt_status"></select></div><div><label for="pt_ilevel">Initial level</label><select id="pt_ilevel"></select></div><div><label for="pt_score">Written test score (%)</label><input id="pt_score" type="number" min="0" max="100" step="any" placeholder="0 to 100"></div><div><label for="pt_level">Final level</label><select id="pt_level"></select></div></div><label for="pt_age">Age</label><input id="pt_age" type="number" min="3" max="99"><label for="pt_nat">Nationality</label><input id="pt_nat"><div id="pt_top"></div><label for="pt_occ">Occupation</label><input id="pt_occ"><div id="pt_rubric"></div><label for="pt_notes">Other notes</label><textarea id="pt_notes" rows="2"></textarea>
     <section style="margin-top:20px;padding:4px 14px 14px;border:2px solid var(--gold);border-radius:12px">
     <label for="pt_sub">Suggested sublevel</label><select id="pt_sub"></select>
     <label for="pt_ia">Initial assessment</label><textarea id="pt_ia" rows="9"></textarea>
@@ -3917,7 +3917,7 @@ function card(x){
   var next=x.status==="Completed"?"Scheduled":x.status==="Scheduled"?"Completed":"Scheduled";
   var look=x.status==="Completed"?' style="background:var(--gr-bg);color:var(--gr);border-color:var(--gr)"':x.status==="Did not attend"?' style="background:var(--bad-bg);color:var(--bad);border-color:var(--bad)"':"";
   return'<div class="row"><div><div class="nm"><span dir="auto">'+esc(x.name)+'</span><button type="button" class="mk sm"'+look+' data-tg="'+x.id+'" title="Change to '+next+'">'+x.status+" ⇄</button>"+
-    (x.ilevel?'<span class="lvl-badge">Initial '+x.ilevel+(x.score?" · "+esc(x.score)+"%":"")+"</span>":"")+(x.sub?'<span class="lvl-badge">Suggested '+x.sub+"</span>":"")+(x.level?'<span class="lvl-badge">Final '+x.level+"</span>":"")+"</div>"+
+    (x.ilevel?'<span class="lvl-badge">Initial '+x.ilevel+(x.score?" · "+esc(x.score)+"%":"")+"</span>":"")+(x.level?'<span class="lvl-badge">Final '+x.level+"</span>":"")+"</div>"+
     '<div class="meta"><span>'+esc(x.date)+'</span><span class="sess-time">'+range(x.time)+"</span>"+
     [x.age&&"Age "+x.age,x.nat,x.occ].filter(Boolean).map(function(v){return"<span>"+esc(v)+"</span>"}).join("")+"</div>"+
     (x.sent?'<div class="meta">Sent to Sohila on '+x.sent+"</div>":"")+
@@ -3976,9 +3976,9 @@ function render(){
   $("tabList").setAttribute("aria-selected",view==="list");$("tabSched").setAttribute("aria-selected",view==="sched");
   $("listView").hidden=view!=="list";$("sched").hidden=view!=="sched";
   var q=$("q").value.trim().toLowerCase();
-  $("list").innerHTML=items.filter(function(x){return(!f||x.status===f)&&x.name.toLowerCase().indexOf(q)>-1})
+  $("list").innerHTML=items.filter(function(x){return(f?x.status===f:x.status!=="Completed")&&x.name.toLowerCase().indexOf(q)>-1})
     .sort(function(a,b){return(b.date+b.time).localeCompare(a.date+a.time)}).map(card).join("")||
-    '<div class="empty">'+(items.length?"No students match this view.":"No placement tests yet. Select Add placement test to record your first one.")+"</div>";
+    '<div class="empty">'+(items.length?"No students in this view. Completed students are under the Completed counter.":"No placement tests yet. Select Add placement test to record your first one.")+"</div>";
   if(view==="sched")$("sched").innerHTML=schedule();
 }
 function field(f,a){
@@ -3998,12 +3998,12 @@ function open(x){
   var a=x&&x.a||{};
   var h=function(c){return'<h3 style="margin:18px 0 0;font-family:var(--hd);color:var(--head)">'+c+"</h3>"};
   $("top").innerHTML=TOP.map(function(f){return field(f,a)}).join("");
-  $("rubric").innerHTML=h("Category one: the student (profile and motivation)")+P.map(function(f){return field(f,a)}).join("")+h("Category two: language assessment (choose one or more)")+L.map(function(f){return field(f,a)}).join("");
+  $("rubric").innerHTML=P.map(function(f){return field(f,a)}).join("")+h("Category two: language assessment (choose one or more)")+L.map(function(f){return field(f,a)}).join("");
   if(x)KEYS.forEach(function(k){$(k).value=x[k]||""});else{$("date").value=iso(new Date());$("status").value="Scheduled"}
   ["sub","ia"].forEach(function(k){if(x&&x[k+"Edited"])$(k).dataset.edited="1";else delete $(k).dataset.edited});
   auto();$("dlg").showModal();$("dlg").scrollTop=0;
 }
-$("status").innerHTML=opts(STATUS);$("fs").innerHTML='<option value="">All statuses</option>'+opts(STATUS);
+$("status").innerHTML=opts(STATUS);$("fs").innerHTML='<option value="">All except completed</option>'+opts(STATUS);
 $("ilevel").innerHTML='<option value="">Not yet set</option>'+opts(BASE);
 $("level").innerHTML='<option value="">Not yet set</option>'+opts(SUB);$("sub").innerHTML='<option value="">Not yet filled</option>'+opts(SUB);
 $("add").onclick=function(){open(null)};$("cx").onclick=function(){$("dlg").close()};
@@ -4026,44 +4026,62 @@ document.getElementById("ptMain").addEventListener("click",function(e){
   if(d.open||d.e)return open(byId(d.open||d.e));
   if(d.copy)return copy(byId(d.copy));
   if(d.dl)return download(byId(d.dl));
-  if(d.tg){var x=byId(d.tg);x.status=x.status==="Scheduled"?"Completed":"Scheduled"}
+  if(d.tg){var x=byId(d.tg);x.status=x.status==="Scheduled"?"Completed":"Scheduled";if(x.status==="Completed")$("msg").textContent=x.name+" moved to Completed. Select the Completed counter to see them."}
   else if(d.sent){var y=byId(d.sent);y.sent=y.sent?"":new Date().toLocaleDateString("en-GB")}
   else if(d.d){if(armed!==d.d){armed=d.d;return render()}items=items.filter(function(i){return i.id!==armed});armed=null}
   else return;
   store();render();
 });
 document.getElementById("themeToggle").addEventListener("click",function(){setTimeout(render,0)});
-/* initial assessment, built only from Category Two */
-var SAY={
-fluency:["{n} speaks smoothly, pausing very little, and ideas flow naturally.","{n} hesitates from time to time but is able to express basic ideas clearly.","{n} pauses frequently and finds it challenging to connect sentences.","{n}’s speech is currently broken, and regular prompting helps the conversation continue.","{n} speaks in short sentences at present and benefits from help to expand ideas."],
-listening:["Instructions and questions are understood easily, without repetition.","Most questions are understood, with occasional repetition needed.","Questions often need to be repeated and sometimes simplified.","Following instructions is still difficult, and comprehension remains limited.","Significant support is currently needed to follow spoken English."],
-functional:["{n} can describe past events, express opinions and justify ideas clearly.","{n} can describe simple events and offer basic opinions.","{n} gives short answers but finds it difficult to expand on or justify them.","At this stage, {n} responds mainly to direct questions, using very short answers.","{n} currently relies on the teacher’s prompts to convey ideas."],
-grammar:["Tenses and sentence structures are used accurately most of the time.","There are occasional grammatical errors, although the meaning remains clear.","Tenses and structures are often mixed, which can cause some confusion.","Grammar control is limited to basic sentence patterns.","Grammar is a clear area of need, requiring consistent correction and support."],
-vocab:["Vocabulary is wide-ranging and used appropriately across topics.","Familiar topics are discussed comfortably, with a moderately varied vocabulary.","Vocabulary centres on basic everyday words, and new topics prove challenging.","There is noticeable reliance on memorised phrases and repeated words.","Vocabulary is very limited at present, which makes communication difficult."],
-pron:["Pronunciation is clear and easy to understand, with minimal first-language interference.","Pronunciation is mostly clear, with occasional mispronounced sounds.","Some pronunciation errors make parts of the speech harder to understand.","Frequent pronunciation errors mean that meaning often needs to be clarified.","Strong first-language interference currently affects the clarity of communication."],
-approach:["clear lesson frameworks and structured guidance","regular encouragement to build confidence in speaking","extended tasks that introduce more complex language","a balance of structure and flexibility","intensive, step-by-step support with careful correction"]};
+/* assessment, written to the student: strengths first, then what we will work on */
+var GOOD={
+fluency:["you speak smoothly, with very few pauses, and your ideas flow naturally","you can express your basic ideas clearly, even when you pause to think"],
+listening:["you understand instructions and questions easily","you understand most questions well"],
+functional:["you can describe past events, share your opinions and explain your ideas clearly","you can describe simple events and give your opinion"],
+grammar:["you use tenses and sentence structures accurately most of the time","your meaning comes across clearly, even with an occasional grammar slip"],
+vocab:["you use a wide range of vocabulary appropriately","you can talk about familiar topics comfortably, using a good variety of words"],
+pron:["your pronunciation is clear and easy to understand","your pronunciation is mostly clear"]};
+var WORK={
+fluency:["connecting your sentences with fewer pauses","keeping your speech going with less prompting","building on your short sentences to express fuller ideas"],
+listening:["following questions without needing them repeated or simplified","following spoken instructions with more confidence","understanding spoken English step by step, with full support from us"],
+functional:["expanding and justifying your ideas beyond short answers","giving longer answers to questions","expressing your ideas more independently"],
+grammar:["keeping your tenses and sentence structures consistent","widening the sentence patterns you use","strengthening your grammar foundations, with regular guidance"],
+vocab:["learning new words for a wider range of topics","using your own words more freely, beyond memorised phrases","building a solid base of everyday vocabulary"],
+pron:["refining the sounds that can make your speech harder to understand","practising your pronunciation so that your meaning is clear the first time","developing clearer pronunciation through focused practice"]};
+var PLAN=["clear lesson frameworks and guidance","plenty of encouragement, so that you feel confident speaking","longer tasks that introduce you to more advanced language","a balance of structure and flexibility","step-by-step support with careful, friendly correction"];
 var CUTS=[[1,"C1.3"],[1.15,"C1.2"],[1.3,"C1.1"],[1.45,"B2.3"],[1.65,"B2.2"],[1.9,"B2.1"],[2.15,"B1.3"],[2.4,"B1.2"],[2.7,"B1.1"],[3,"A2.3"],[3.3,"A2.2"],[3.6,"A2.1"],[3.9,"A1.3"],[4.2,"A1.2"],[4.6,"A1.1"],[5,"A0"]];
 function picked(f){return[].map.call($("rubric").querySelectorAll('[data-c="'+f[0]+'"]:checked'),function(el){return f[2].indexOf(el.value)}).filter(function(i){return i>-1})}
+function mean(a){return a.reduce(function(t,v){return t+v},0)/a.length}
+function list(a){return a.length<2?a.join(""):a.slice(0,-1).join("; ")+"; and "+a[a.length-1]}
 function auto(){
-  var scores=[],got={},n=$("name").value.trim().split(/\s+/)[0]||"The student";
+  var scores=[],good=[],work=[],plan=[],n=$("name").value.trim().split(/\s+/)[0];
   L.forEach(function(f){
-    var p=picked(f);got[f[0]]=p;
-    if(f[0]!=="approach"&&p.length)scores.push(p.reduce(function(t,i){return t+i+1},0)/p.length);
+    var k=f[0],p=picked(f);
+    if(k==="approach"){plan=p.map(function(i){return PLAN[i]});return}
+    if(!p.length)return;
+    scores.push(mean(p)+1);
+    p.forEach(function(i){if(i<2)good.push(GOOD[k][i]);else work.push(WORK[k][i-2])});
   });
-  var avg=scores.reduce(function(t,v){return t+v},0)/scores.length;
-  var sub=scores.length?CUTS.filter(function(c){return avg<=c[0]+1e-9})[0][1]:"";
-  function para(keys){return keys.map(function(k){return got[k].map(function(i){return SAY[k][i].replace("{n}",function(){return n})}).join(" ")}).filter(Boolean).join(" ")}
+  /* initial level sets the level; written score and speaking decide .1, .2 or .3 */
+  var base=$("ilevel").value,w=parseFloat($("score").value),parts=[],sub="";
+  if(!isNaN(w))parts.push(Math.max(0,Math.min(100,w)));
+  if(scores.length)parts.push((5-mean(scores))/4*100);
+  if(base==="A0")sub="A0";
+  else if(base&&parts.length){var m=mean(parts);sub=base+"."+(m<45?1:m<75?2:3)}
+  else if(!base&&scores.length){var avg=mean(scores);sub=CUTS.filter(function(c){return avg<=c[0]+1e-9})[0][1]}
   var text="";
-  if(scores.length){
-    var rec=got.approach.map(function(i){return SAY.approach[i]});
-    text=[n+" completed the oral placement assessment. "+para(["fluency","listening","functional"]),para(["grammar","vocab","pron"]),
-      (rec.length?"To support steady progress, we recommend "+rec.join(", as well as ")+". ":"")+"We look forward to building on "+n+"’s current abilities throughout the course."].filter(Boolean).join("\n\n");
+  if(scores.length||plan.length){
+    text=["Dear "+(n||"student")+",","Thank you for completing your placement assessment. It was a pleasure to hear you speak English.",
+      good.length?"Your strengths: "+list(good)+". Well done, this gives you a strong base to build on.":"You have taken an important first step by joining the assessment and trying your best, and that is something to be proud of.",
+      work.length?"What we will work on together: "+list(work)+".":scores.length?"Our next step together is to build on these strengths and take your English further.":"",
+      plan.length?"To support you, your lessons will offer "+list(plan)+".":"",
+      "With regular practice, we are confident that you will make steady progress. We look forward to learning with you."].filter(Boolean).join("\n\n");
   }
   if(!$("sub").dataset.edited)$("sub").value=sub;
   if(!$("ia").dataset.edited)$("ia").value=text;
-  $("basis").textContent=scores.length?"Based on "+scores.length+" of 6 language skills. Please review before saving.":"Tick comments in Category Two to fill these in.";
+  $("basis").textContent=(base?"Sublevel is based on the initial level, written test score and "+scores.length+" of 6 language skills.":"Choose an initial level to base the sublevel on it. "+scores.length+" of 6 language skills ticked.")+" Please review before saving.";
 }
-$("rubric").addEventListener("change",auto);$("name").addEventListener("input",auto);
+$("rubric").addEventListener("change",auto);["name","score"].forEach(function(k){$(k).addEventListener("input",auto)});$("ilevel").addEventListener("change",auto);
 $("sub").onchange=function(){this.dataset.edited="1"};$("ia").oninput=function(){this.dataset.edited="1"};
 $("regen").onclick=function(){delete $("sub").dataset.edited;delete $("ia").dataset.edited;auto()};
 function setMax(on){$("dlg").classList.toggle("max",on);$("max").textContent=on?"❐ Restore size":"⛶ Full screen";$("max").setAttribute("aria-pressed",on)}
@@ -4076,17 +4094,25 @@ try{alerts=JSON.parse(localStorage.getItem(NKEY)||"[]")}catch(e){}
 function keep(){try{localStorage.setItem(NKEY,JSON.stringify(alerts))}catch(e){}}
 function unlock(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume()}catch(e){}}
 document.addEventListener("pointerdown",unlock);document.addEventListener("keydown",unlock);
+var SOUNDS={chime:["sine",[[660,0,.28],[880,.3,.28],[1100,.6,.28]]],bell:["sine",[[880,0,1.4],[1760,0,.7],[2640,0,.35]]],
+  beep:["square",[[950,0,.14],[950,.24,.14]]],marimba:["triangle",[[523,0,.22],[659,.14,.22],[784,.28,.22],[1047,.42,.45]]],none:["sine",[]]};
 function chime(){
   unlock();if(!audio)return;
-  [0,.3,.6].forEach(function(t,i){
-    var o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+t;
-    o.frequency.value=[660,880,1100][i];o.connect(g);g.connect(audio.destination);
-    g.gain.setValueAtTime(.3,at);g.gain.exponentialRampToValueAtTime(.001,at+.28);o.start(at);o.stop(at+.3);
+  var s=SOUNDS[$("snd").value]||SOUNDS.chime,vol=s[0]==="square"?.12:.3;
+  s[1].forEach(function(n){
+    var o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+n[1];
+    o.type=s[0];o.frequency.value=n[0];o.connect(g);g.connect(audio.destination);
+    g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+n[2]);o.start(at);o.stop(at+n[2]+.02);
   });
 }
+try{var saved=localStorage.getItem("acad_pt_sound");if(SOUNDS[saved])$("snd").value=saved}catch(e){}
+$("snd").onchange=function(){try{localStorage.setItem("acad_pt_sound",this.value)}catch(e){}chime()};
 function bell(){
   var unread=alerts.filter(function(a){return!a.read}).length;
   $("count").textContent=unread;$("count").hidden=!unread;
+  var all=$("all"),label=unread||!alerts.length?"Mark all as read":"Mark all as unread";
+  all.disabled=!alerts.length;all.title=label;all.setAttribute("aria-label",label);
+  all.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(unread||!alerts.length?'<path d="M2 13l5 5L18 7M12 17l1 1L23 7"/>':'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>')+"</svg>";
   $("bell").setAttribute("aria-label","Notifications, "+unread+" unread");
   var can="Notification" in window;
   $("perm").hidden=!can||Notification.permission==="granted";
@@ -4107,6 +4133,10 @@ function check(){
 $("bell").onclick=function(){var p=$("panel");p.hidden=!p.hidden;this.setAttribute("aria-expanded",!p.hidden);bell()};
 $("perm").onclick=function(){var r=Notification.requestPermission(bell);if(r&&r.then)r.then(bell)};
 $("try").onclick=chime;
+$("all").onclick=function(){var read=alerts.some(function(a){return!a.read});alerts.forEach(function(a){a.read=read});keep();bell()};
+function closePanel(){$("panel").hidden=true;$("bell").setAttribute("aria-expanded","false")}
+document.addEventListener("pointerdown",function(e){if(!$("panel").hidden&&!$("panel").contains(e.target)&&!$("bell").contains(e.target))closePanel()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("panel").hidden)closePanel()});
 $("alerts").onclick=function(e){var b=e.target.closest("[data-rd]");if(!b)return;e.stopPropagation();var a=alerts[b.dataset.rd];a.read=!a.read;keep();bell()};
 bell();check();setInterval(check,5000);
 render();
@@ -4156,6 +4186,13 @@ const $=id=>document.getElementById(id);
 const msg=t=>{$("authMsg").textContent=t};
 function btn(text,fn){const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=fn;$("authExtra").appendChild(b);return b}
 (async()=>{
+/* Preview mode: anywhere except the live website, open without sign-in and without the database */
+if(!/\.(github\.io|web\.app|firebaseapp\.com)$/.test(location.hostname)){
+  document.body.classList.remove("locked");
+  document.querySelectorAll("script[data-app]").forEach(old=>{const s=document.createElement("script");s.textContent=old.textContent;document.body.appendChild(s)});
+  const note=document.createElement("div");note.id="acct";note.setAttribute("data-noi18n","");note.textContent="Preview mode: not signed in, nothing is synced to the cloud.";document.body.appendChild(note);
+  return;
+}
 let A,F,app;
 try{
   const [core,a,f]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
